@@ -229,7 +229,7 @@ It provides features such as:
 
 ### 7.1 JIRA
 
-JIRA is the most widely used ticketing tool in software companies.
+Jira is a widely used issue tracking tool.
 
 It supports:
 
@@ -328,7 +328,7 @@ Common branch naming conventions:
 9.6 `hotfix/PROJECT-999-prod-crash-fix`  
 9.7 `refactor/PROJECT-333-cleanup-student-service`  
 
-Branch naming should always include the ticket ID.
+Include the ticket ID when required by team policy.
 
 ---
 
@@ -364,11 +364,11 @@ A PR is used for:
 11.4 Automated testing verification  
 11.5 Safe merging into shared codebase  
 
-In professional teams, PR is mandatory.
+Many teams require pull requests through repository policy.
 
 ---
 
-## 12. Why PR Review is Mandatory in Real Projects
+## 12. Why PR Review Is Useful in Collaborative Projects
 
 PR review prevents:
 
@@ -447,7 +447,7 @@ Example:
 
 ### 16.1 Sprint
 
-A sprint is a fixed time window (usually 1 or 2 weeks) where selected tickets must be completed.
+In Scrum, a Sprint is a fixed-length event of one month or less. The team works toward a Sprint Goal; the Sprint Backlog can evolve and completion of every selected item is not guaranteed.
 
 ---
 
@@ -471,7 +471,7 @@ Kanban is a continuous workflow board where tickets move through stages like:
 
 ## 17. Common Beginner Mistakes (Must Avoid)
 
-Most junior developers fail in professional teams due to these mistakes:
+Common mistakes to avoid in collaborative development:
 
 17.1 Working without a ticket reference  
 17.2 Mixing multiple tickets in one PR  
