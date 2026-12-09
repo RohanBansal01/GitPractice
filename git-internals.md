@@ -54,7 +54,7 @@ At a high level, `.git/` contains:
 * **Config** → behavior settings (light gray)  
 * **Temp** → short-lived operational files (gray)  
 
-Everything Git does touches one of these.
+Git also maintains an index and may update the working tree. Linked worktrees can use a .git file pointing to administrative storage.
 
 ---
 
@@ -139,11 +139,7 @@ This is why Git is space-efficient.
 
 **Refs name objects or refer symbolically to other refs. Branch refs point to commits.**
 
-Located in:
-
-```
-.git/refs/
-```
+Loose refs commonly live in .git/refs; refs may also be packed. Use Git commands rather than relying on their physical layout.
 
 Examples:
 
@@ -272,7 +268,7 @@ Rules:
 * They can be updated by fetch, push and explicit ref operations  
 
 `git fetch` = update remote refs  
-`git pull` = fetch + merge/rebase  
+`git pull` = fetch followed by integration (fast-forward, merge or rebase, depending on options and configuration)  
 
 ---
 
@@ -345,7 +341,7 @@ This mindset prevents panic.
 
 * Commits still exist as objects  
 * Refs, index and working tree updated  
-* Reflog recorded the movement  
+* Reflog may have recorded the movement if enabled  
 
 **Correct response:**
 
@@ -457,7 +453,7 @@ Mental model:
 **Why (internals):**
 
 * Objects are garbage-collected lazily  
-* Only unreachable objects are eligible  
+* Pruning considers reachability from retaining roots such as refs and reflogs, plus configured expiry and maintenance rules  
 * Pruning timing depends on configuration and maintenance commands  
 
 This is why recovery usually works.
