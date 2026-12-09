@@ -1,0 +1,46 @@
+# GitPractice
+
+> Free MIT-licensed Git and GitHub learning material, from fundamentals to advanced workflows, troubleshooting and reproducible labs.
+
+Maintained by Rohan Bansal. Examples have version and environment constraints; consult official Git and GitHub documentation for current behavior. Automated tests cover selected examples only.
+
+## Learning documents
+
+- [GitPractice learning guide](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/README.md)
+- [basic commands](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/basic-commands.md)
+- [branching](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/branching.md)
+- [conflicts](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/conflicts.md)
+- [disaster recovery](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/disaster-recovery.md)
+- [git internals](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/git-internals.md)
+- [git workflow](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/git-workflow.md)
+- [gitpractice roadmap](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/gitpractice-roadmap.md)
+- [rebasing](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/rebasing.md)
+- [stashing](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/stashing.md)
+- [advanced curriculum](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/advanced-curriculum.md)
+- [github tricks](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/github-tricks.md)
+- [quality assurance](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/quality-assurance.md)
+- [advanced git](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/advanced-git/README.md)
+- [debugging](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/debugging/README.md)
+- [repository management](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/repository-management/README.md)
+- [internals](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/internals/README.md)
+- [github](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/github/README.md)
+- [real world scenarios](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/real-world-scenarios/README.md)
+- [docs](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/README.md)
+- [resources](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/README.md)
+- [docs / engineering foundations](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/engineering-foundations.md)
+- [docs / engineering vocabulary](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/engineering-vocabulary.md)
+- [docs / git github shortcuts](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/git-github-shortcuts.md)
+- [docs / git tools industry guide](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/git-tools-industry-guide.md)
+- [docs / github markdown](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/github-markdown.md)
+- [docs / pull request guidelines](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/pull-request-guidelines.md)
+- [docs / tickets and issue tracking](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/docs/tickets-and-issue-tracking.md)
+- [resources / cheat sheets](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/cheat-sheets.md)
+- [resources / git tools](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/git-tools.md)
+- [resources / interactive platforms](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/interactive-platforms.md)
+- [resources / official documentation](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/official-documentation.md)
+- [resources / youtube playlists](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/resources/youtube-playlists.md)
+
+## Optional
+
+- [Repository](https://github.com/RohanBansal01/GitPractice)
+- [License](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/LICENSE)
