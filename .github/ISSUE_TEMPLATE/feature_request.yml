@@ -1,0 +1,8 @@
+name: Learning improvement
+description: Suggest a focused improvement
+body:
+  - type: textarea
+    attributes:
+      label: Learning goal and proposed change
+    validations:
+      required: true
