@@ -60,3 +60,8 @@ header.header {
 @media (min-width: 72rem) { .main-pane .content-panel:first-child { padding-top: 2rem; } }
 @media (prefers-reduced-motion: no-preference) { .sidebar-content a, .pagination-links a { transition: background-color .18s, border-color .18s; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* Keep controls usable on narrow screens and preserve code scrolling. */
+@media (max-width: 50rem) { .sl-markdown-content { font-size: 1rem; } .sl-container h1 { font-size: clamp(1.85rem, 8vw, 2.75rem); } }
+.sl-markdown-content pre { overflow-x:auto; }
+::selection { background:var(--sl-color-accent-low); color:var(--sl-color-accent-high); }
