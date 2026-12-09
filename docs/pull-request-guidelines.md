@@ -224,7 +224,7 @@ They **do not** nitpick style endlessly.
 5. Review edge cases  
 6. Review tests last
 
-> Never start line-by-line without context.
+> Understand the change's context before detailed review where practical.
 
 <img width="939" height="956" alt="image" src="https://github.com/user-attachments/assets/5f324872-fa44-4853-b6c2-2d56ff037b7b" />
 
@@ -282,7 +282,7 @@ Senior behavior:
 * Prefer data over opinion  
 * Escalate design decisions early
 
-> Never argue style endlessly.
+> Use agreed style conventions and automated formatting to resolve style disagreements.
 
 ---
 
