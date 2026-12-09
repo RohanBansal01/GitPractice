@@ -1,29 +1,54 @@
 ---
 title: Master Git. Build with confidence.
-description: Free Git and GitHub learning guide, from your first commit to advanced engineering workflows.
+description: Learn Git and GitHub through a free, open-source curriculum, visual explanations and hands-on practice.
 template: splash
 hero:
-  tagline: Your open-source guide to version control, GitHub tricks, internals and hands-on practice.
+  tagline: From your first commit to the workflows behind production software. Learn by doing, at your own pace.
   actions:
     - text: Start learning
       link: /GitPractice/basic-commands/
       icon: right-arrow
-    - text: Star on GitHub
-      link: https://github.com/RohanBansal01/GitPractice
-      icon: github
+    - text: Try the playground
+      link: /GitPractice/playground/
       variant: minimal
 ---
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Choose your learning path
+<div class="gp-showcase not-content">
+  <div class="gp-showcase-copy">
+    <p class="gp-eyebrow">VERSION CONTROL, EXPLAINED</p>
+    <h2>Understand the history.<br />Own the workflow.</h2>
+    <p>Explore how Git thinks, not just what to type. Build a mental model that stays with you through every project.</p>
+    <a href="/GitPractice/git-internals/">Explore Git internals →</a>
+  </div>
+  <div class="gp-terminal">
+    <div class="gp-terminal-bar"><span>Terminal</span><span>git log</span></div>
+    <pre><code>{'$ git log --oneline --graph --all\n*   Merge feature branch\n|\\\n| * Add a new feature\n|/\n*   Initial commit'}</code></pre>
+    <p>Illustrative history · Learn how commits connect.</p>
+  </div>
+</div>
 
-<CardGrid stagger>
-  <LinkCard title="Git fundamentals" description="Start from zero and learn the essential commands." href="/GitPractice/basic-commands/" />
-  <LinkCard title="Advanced Git" description="Master branching, recovery and repository internals." href="/GitPractice/advanced-curriculum/" />
-  <LinkCard title="GitHub tricks" description="Discover shortcuts and developer productivity tools." href="/GitPractice/github-tricks/" />
-  <LinkCard title="Production scenarios" description="Solve practical engineering problems." href="/GitPractice/real-world-scenarios/" />
-  <LinkCard title="Learning roadmap" description="Follow a structured curriculum." href="/GitPractice/gitpractice-roadmap/" />
-  <LinkCard title="Hands-on labs" description="Explore reproducible Git exercises." href="/GitPractice/quality-assurance/" />
+<div class="gp-metrics not-content">
+  <div><strong>Learn</strong><span>Structured guides</span></div>
+  <div><strong>Visualize</strong><span>Git history and diagrams</span></div>
+  <div><strong>Practice</strong><span>Interactive exercises</span></div>
+</div>
+
+## Find your next step
+
+<CardGrid>
+  <LinkCard title="01 · Git fundamentals" description="Start with the working tree, staging area and your first commit." href="/GitPractice/basic-commands/" />
+  <LinkCard title="02 · Advanced Git" description="Build confidence with branching, recovery and repository internals." href="/GitPractice/advanced-curriculum/" />
+  <LinkCard title="03 · GitHub tricks" description="Discover shortcuts, URL tools and developer productivity workflows." href="/GitPractice/github-tricks/" />
+  <LinkCard title="04 · Production scenarios" description="Work through real engineering problems and recovery decisions." href="/GitPractice/real-world-scenarios/" />
+  <LinkCard title="05 · Learning roadmap" description="Follow a structured path from beginner to advanced." href="/GitPractice/gitpractice-roadmap/" />
+  <LinkCard title="06 · Hands-on labs" description="Explore reproducible exercises and their validation scope." href="/GitPractice/quality-assurance/" />
 </CardGrid>
 
-Free to learn, share and contribute under the MIT license.
+<div class="gp-closing not-content">
+  <p class="gp-eyebrow">OPEN SOURCE. OPEN TO EVERYONE.</p>
+  <h2>Good engineering starts with understanding.</h2>
+  <p>Free to learn, share and contribute under the MIT license.</p>
+  <a href="/GitPractice/">Read the complete project guide →</a>
+  <a href="https://github.com/RohanBansal01/GitPractice">Explore on GitHub →</a>
+</div>
