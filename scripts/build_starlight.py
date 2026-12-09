@@ -22,9 +22,7 @@ def main():
         if directory.exists():
             shutil.rmtree(directory)
         directory.mkdir(parents=True)
-    for name in PATHS:
-        if name == "README.md":
-            continue
+    for name in PATHS + ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "DISCOVERABILITY.md", "AGENTS.md"]:
         source = (ROOT / name).read_text(encoding="utf-8")
         title_match = re.search(r"^# +(.+)$", source, re.M)
         title = title_match.group(1).strip().strip("#").strip() if title_match else slug(name).replace("-", " ").title()
@@ -34,8 +32,8 @@ def main():
             if parsed.scheme or parsed.netloc or not parsed.path or link.startswith("/"):
                 return match.group(0)
             target = posixpath.normpath(posixpath.join(posixpath.dirname(name), parsed.path))
-            if target in PATHS:
-                url = BASE if target == "README.md" else BASE + slug(target) + "/"
+            if target in PATHS + ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "DISCOVERABILITY.md", "AGENTS.md"]:
+                url = BASE if target == "README.md" else BASE + slug(target).lower() + "/"
             elif (ROOT / target).is_file():
                 url = GITHUB + target
             else:
@@ -44,10 +42,12 @@ def main():
         # Do not rewrite examples inside fenced code blocks.
         chunks = re.split(r"(^[ \t]*`{3,}[^\n]*\n.*?^[ \t]*`{3,}[ \t]*$)", source, flags=re.M | re.S)
         source = "".join(chunk if i % 2 else re.sub(r"\]\(([^)\s]+)\)", rewrite, chunk) for i, chunk in enumerate(chunks))
-        dest = DOCS / (slug(name) + ".md")
+        dest = DOCS / ("index.md" if name == "README.md" else slug(name).lower() + ".md")
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if title_match:
+            source = source[:title_match.start()] + '<a id="' + re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") + '"></a>\n' + source[title_match.end():]
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps("Learn " + title + " with GitPractice, a free Git and GitHub guide.") + "\n---\n\n" + source, encoding="utf-8")
-    shutil.copyfile(WEB / "home.mdx", DOCS / "index.mdx")
+    assert len(list(DOCS.rglob("*.md"))) == len(PATHS) + 5
     for name in ["llms.txt", "llms-full.txt", "codemeta.json", "CITATION.cff", "LICENSE", "social-preview.svg"]:
         shutil.copyfile(SOURCE / name, PUBLIC / name)
 

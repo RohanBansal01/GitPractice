@@ -7,3 +7,18 @@
 .card:hover { border-color: var(--sl-color-accent); transform: translateY(-2px); }
 .sl-markdown-content pre { border-radius: .75rem; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+/* Documentation-first layout with a high-contrast neutral palette. */
+:root { --sl-color-bg: #101114; --sl-color-bg-nav: #15161a; --sl-color-bg-sidebar: #131418; --sl-color-hairline: #303139; --sl-content-width: 54rem; --sl-sidebar-width: 18rem; }
+:root[data-theme='light'] { --sl-color-bg: #ffffff; --sl-color-bg-nav: #fafafa; --sl-color-bg-sidebar: #f8f9fb; --sl-color-hairline: #e3e5e9; }
+header.header { border-bottom: 1px solid var(--sl-color-hairline); }
+.site-title { font-weight: 750; letter-spacing: -.035em; }
+.sidebar-content a { border-radius: .45rem; padding-block: .4rem; }
+.sidebar-content a[aria-current='page'] { font-weight: 650; }
+.sl-markdown-content { line-height: 1.8; }
+.sl-markdown-content h2 { letter-spacing: -.035em; border-bottom: 1px solid var(--sl-color-hairline); padding-bottom: .55rem; }
+.sl-markdown-content img { max-width: 100%; height: auto; border-radius: .6rem; }
+.sl-markdown-content table { display: block; overflow-x: auto; }
+.sl-markdown-content blockquote { border-inline-start-color: var(--sl-color-accent); }
+.mermaid { overflow-x: auto; padding: 1rem; }
+.mermaid svg { max-width: 100%; height: auto; }
