@@ -22,9 +22,16 @@ Use Git 2.28+ in Bash or Git Bash, in a new disposable directory. For local exam
 Binary search ancestry for a regression using known good and bad commits.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Bisect operation"] --> C["Inspect result and validate"]
+flowchart TD
+ G[Known good] --> M[Candidate midpoint] --> B[Known bad]
+ M -->|Test| R{Result}
+ R -->|Good| G2[Move good boundary]
+ R -->|Bad| B2[Move bad boundary]
 ```
+
+### Internal behavior and edge cases
+
+Bisect assumes a useful good/bad classification along ancestry. Nonmonotonic failures or flaky tests can mislead. `git bisect run` interprets exit 0 as good, 125 as skip, and ordinary nonzero test failure as bad (see manual for exact range). Confirm the candidate against its parent.
 
 ### Practical example
 
@@ -48,9 +55,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Attribute surviving lines to commits, not necessarily original authorship or responsibility.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Blame operation"] --> C["Inspect result and validate"]
+flowchart TD
+ F[Current file lines] --> B[Blame attribution] --> C[Commit] --> D[Inspect patch and context]
 ```
+
+### Internal behavior and edge cases
+
+`git blame -L 1,5 -- example.txt` narrows the range. Renames and copied lines may require additional options. Attribution identifies a revision, not fault or intent.
 
 ### Practical example
 
@@ -71,9 +82,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Filter reachable history by author, date, path or content changes.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Advanced log operation"] --> C["Inspect result and validate"]
+flowchart TD
+ R[Reachable commits] --> F[Filter author or path] --> P[Patch or graph output]
 ```
+
+### Internal behavior and edge cases
+
+`git log --all` starts from refs, not every object. `--first-parent` follows integration history; `--ancestry-path` restricts ancestry within a range. `-S` and `-G` answer different questions.
 
 ### Practical example
 
@@ -96,9 +111,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Compare snapshots or working state; two-dot diff compares endpoints and three-dot uses merge base on the left.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Advanced diff operation"] --> C["Inspect result and validate"]
+flowchart TD
+ H[HEAD] -->|git diff cached| I[Index]
+ I -->|git diff| W[Working tree]
+ H -->|git diff HEAD| W
 ```
+
+### Internal behavior and edge cases
+
+For a PR-style comparison use `git diff main...feature` (merge base to feature). `git diff main feature` compares endpoint trees. Reverse order reverses the patch. Untracked files are not shown by ordinary diff.
 
 ### Practical example
 
@@ -121,9 +142,17 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Find best common ancestors for history comparison.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Merge base operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Common ancestor] --> M[Main tip]
+ A --> F[Feature tip]
+ M --> B[Merge base query]
+ F --> B
+ B --> A
 ```
+
+### Internal behavior and edge cases
+
+A best common ancestor is not necessarily the most recent by timestamp. Criss-cross merges can yield multiple bases. Use `--is-ancestor` for fast-forward eligibility, not equality of trees.
 
 ### Practical example
 
@@ -145,9 +174,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Name commits through refs, ancestry and reflogs; ranges describe reachable sets.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Revision syntax operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Ancestor] --> B[First parent] --> M[Merge]
+ C[Second parent] --> M
 ```
+
+### Internal behavior and edge cases
+
+`HEAD^1` selects first parent; `HEAD^2` selects second parent only if present. `HEAD~2` follows first parents twice. Reflog selectors refer to local recorded ref values and may expire.
 
 ### Practical example
 
@@ -169,9 +203,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Search tracked content in working tree or a named tree.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Grep operation"] --> C["Inspect result and validate"]
+flowchart TD
+ W[Tracked working files] --> Q[Pattern match]
+ I[Index] -->|cached| Q
+ T[Named tree] --> Q
 ```
+
+### Internal behavior and edge cases
+
+Use `git grep -F` for literal strings and `-i` for case-insensitive matching. Quote patterns to avoid shell expansion. Untracked files require explicit options and are not included by default.
 
 ### Practical example
 
@@ -193,9 +233,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Record and reuse conflict resolutions locally.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Rerere operation"] --> C["Inspect result and validate"]
+flowchart TD
+ C[Conflict preimage] --> R[Manual resolution] --> S[Recorded resolution]
+ N[Equivalent later conflict] --> S --> V[Review reused result]
 ```
+
+### Internal behavior and edge cases
+
+Rerere is local and does not replace tests. `git rerere diff` shows resolution progress; `git rerere forget path` forgets the recorded resolution for a current conflict. Automatic index updates depend on configuration.
 
 ### Practical example
 
