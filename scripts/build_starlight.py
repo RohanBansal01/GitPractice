@@ -76,7 +76,7 @@ def main():
     shutil.copyfile(WEB / "home.mdx", DOCS / "index.mdx")
     (DOCS / "learn.mdx").write_text("---\ntitle: Learning experience\ntemplate: splash\n---\n\n[Visit the GitPractice homepage](/GitPractice/)\n", encoding="utf-8")
     shutil.copyfile(WEB / "playground.mdx", DOCS / "playground.mdx")
-    for asset in ["favicon.svg", "git-cheat-sheet.txt"]:
+    for asset in ["favicon.svg", "git-cheat-sheet.txt", "googlec00729fd92996018.html"]:
         shutil.copyfile(WEB / "assets" / asset, PUBLIC / asset)
     (PUBLIC / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap-index.xml\n", encoding="utf-8")
     for name in ["llms.txt", "llms-full.txt", "codemeta.json", "CITATION.cff", "LICENSE", "social-preview.svg"]:
