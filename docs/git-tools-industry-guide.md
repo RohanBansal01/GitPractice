@@ -40,6 +40,7 @@ Everything else (Git Bash, GitHub CLI, IDEs) **wrap or integrate Git**.
 
 ```bash
 git clone https://github.com/org/repo.git
+cd repo
 git checkout -b feature/login
 git add .
 git commit -m "Add login feature"
@@ -323,3 +324,8 @@ gh pr create
 > “I use Git via CLI (usually WSL or native terminal) and GitHub CLI for PRs, combined with IDE Git tools for daily work.”
 
 ---
+
+
+## Technical qualifications
+
+GitHub CLI requires installation and authentication for authenticated operations. After cloning, change into the cloned repository. apt is specific to Debian-derived distributions. WSL is not necessarily equivalent to production. Tool preferences depend on team and task.
