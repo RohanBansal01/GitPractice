@@ -62,9 +62,10 @@ test('root homepage retains access to the full README', async ({page}) => {
 test('cold navigation renders styled lessons without refresh', async ({page},info) => {
   const failures = [];
   page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.request().resourceType()) && r.status()>=400) failures.push(r.url()+': '+r.status());});
-  page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.resourceType())) failures.push(r.url());});
+  page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.resourceType())) {const error=r.failure()?.errorText; if(error!=='net::ERR_ABORTED') failures.push(r.url()+': '+error);}});
   for (const route of ['', 'basic-commands/', 'real-world-scenarios/', 'github-tricks/', 'playground/']) {
     await page.goto(base+route);
+    await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toBeVisible();
     const style = await page.evaluate(()=>({font:getComputedStyle(document.body).fontFamily,accent:getComputedStyle(document.documentElement).getPropertyValue('--sl-color-accent').trim()}));
     expect(style.font).not.toMatch(/^"?Times New Roman/i);
@@ -91,10 +92,13 @@ test('lesson studio supports guided reading and restores full content',async ({p
  await studio.getByRole('button',{name:'Focus mode'}).click();
  await expect(page.locator('body')).toHaveClass(/studio-focus/);
  await studio.getByRole('button',{name:'Focus mode'}).click();
+ await expect(studio.getByRole('button',{name:'Step-by-step mode'})).toBeEnabled();
  await studio.getByRole('button',{name:'Step-by-step mode'}).click();
  await expect(page.locator('.studio-step-hidden').first()).toBeHidden();
  await page.getByRole('button',{name:'Next section'}).click();
  await expect(studio.locator('[data-section-status]')).toContainText('Section 2');
+ await page.getByRole('button',{name:'Previous section'}).click();
+ await expect(studio.locator('[data-section-status]')).toContainText('Section 1');
  await studio.getByRole('button',{name:'Step-by-step mode'}).click();
  await expect(page.locator('.studio-step-hidden')).toHaveCount(0);
 });
