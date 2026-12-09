@@ -407,3 +407,10 @@ git rebase --abort
 <img width="218" height="231" alt="image" src="https://github.com/user-attachments/assets/d1dd88c9-89ca-400d-afa9-53d91155c6ad" />
 
 > **Branches are pointers, commits are immutable, merges reconcile truth, and CI enforces discipline.**
+
+
+## Technical qualifications and practice prerequisites
+
+A branch points to a commit, not an exclusive set of commits. Branch creation requires a starting commit. Switching may preserve compatible edits or refuse conflicting ones. A merge can fast-forward without creating a merge commit; use --no-ff when a merge commit is intended. Recreate deleted branches in independent exercises. Direct pushes to main are only appropriate in disposable exercises or when team policy permits.
+
+Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).

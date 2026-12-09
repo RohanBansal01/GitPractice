@@ -103,7 +103,7 @@ git status
 ## 6. Saving Changes to Stash
 
 ```bash
-git stash
+git stash push -u -m "Temporary work"
 ```
 
 **Explanation:**
@@ -135,11 +135,11 @@ git stash list
 ```
 
 ```bash
-git stash show stash@{0}
+git stash show "stash@{0}"
 ```
 
 ```bash
-git stash show -p stash@{0}
+git stash show -p "stash@{0}"
 ```
 
 **Explanation:**
@@ -244,7 +244,7 @@ git add temp.txt
 
 ### 13.1 Drop one stash
 ```bash
-git stash drop stash@{0}
+git stash drop "stash@{0}"
 ```
 
 ### 13.2 Clear all stashes
@@ -287,3 +287,10 @@ git stash clear
 ## 🧠 One-Line Summary
 
 > **Git stash saves time, not history — use it briefly and deliberately.**
+
+
+## Technical qualifications and practice prerequisites
+
+Default stash excludes untracked and ignored files. Use git stash push -u to include untracked files, or -a to include ignored files too. The index remains populated. Stash entries are internal commits. Use git stash apply --index to attempt restoration of staged state. A conflicting pop retains the stash. Clearing all stashes is destructive; inspect and drop individual entries instead.
+
+Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).

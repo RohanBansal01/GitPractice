@@ -321,3 +321,8 @@ owner/repo#45
 
 ---
 
+
+
+## Technical qualifications
+
+Example URLs are placeholders. GitHub rendering varies by context; use meaningful image alternative text. Double slashes are not Markdown comments. See [GFM specification](https://github.github.com/gfm/).

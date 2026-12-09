@@ -253,3 +253,8 @@ See the [LICENSE](LICENSE) file for details.
 
 Git is safest when you understand how to recover, not just how to commit.
 
+
+
+## Technical qualifications
+
+Use Git 2.23 or newer for switch examples. Fork and clone your fork before contributing if you lack write access. Pull requests are a collaboration policy, not a Git requirement. Replace sample paths and branch names with actual values.

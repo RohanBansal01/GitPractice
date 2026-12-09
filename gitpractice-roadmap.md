@@ -34,7 +34,7 @@ The goal is not memorizing commands, but **understanding what Git is doing and h
 
 ### 1.2 Practice From Repo
 
-* `basic-commands/`
+* `basic-commands.md`
 
 ### 1.3 Must-Know Commands
 
@@ -67,9 +67,9 @@ git diff
 
 ### 2.2 Practice From Repo
 
-* `branching/`
-* `rebasing/`
-* `conflicts/`
+* `branching.md`
+* `rebasing.md`
+* `conflicts.md`
 
 ### 2.3 Must-Know Commands
 
@@ -105,7 +105,7 @@ git cherry-pick
 
 ### 3.2 Practice From Repo
 
-* `git-workflow/`
+* `git-workflow.md`
 
 ### 3.3 Must-Know Commands
 
@@ -142,7 +142,7 @@ git push
 
 ### 4.2 Practice From Repo
 
-* `git-internals/`
+* `git-internals.md`
 
 ### 4.3 Key Insight
 
@@ -167,13 +167,13 @@ git push
 
 ### 5.2 Practice From Repo
 
-* `disaster-recovery/`
+* `disaster-recovery.md`
 
 ### 5.3 Must-Know Commands
 
 ```bash
 git reflog
-git reset --hard
+# Study hard reset only in a disposable repository.
 git revert
 ```
 
@@ -298,3 +298,8 @@ Once this clicks, Git stops being scary.
 This is how real Git mastery is built.
 
 ---
+
+
+## Technical qualifications
+
+Command names are study topics, not a runnable script; supply required arguments. Study stashing, restore, revert and cherry-pick in separate disposable repositories. Git has four object types including annotated tags.

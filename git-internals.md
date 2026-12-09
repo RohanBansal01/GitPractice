@@ -250,7 +250,7 @@ You can recover:
 
 ```bash
 git reflog
-git reset --hard HEAD@{n}
+# Inspect the reflog and preserve the verified commit before resetting.
 ```
 
 If it happened locally, **reflog knows**.
@@ -350,7 +350,7 @@ This mindset prevents panic.
 
 ```bash
 git reflog
-git reset --hard HEAD@{n}
+# Inspect the reflog and preserve the verified commit before resetting.
 ```
 
 Reset is reversible because **objects are immutable**.
@@ -529,3 +529,10 @@ If you respect those five layers:
 * You won’t fear Git internals  
 
 You’ll **reason about Git instead of memorizing commands**.
+
+
+## Technical qualifications and practice prerequisites
+
+Git has four fundamental object types: blob, tree, commit and annotated tag. Trees store names, modes and object IDs. A linked worktree may have a .git file. Refs can be packed and tags can move. Detached HEAD commits are not immediately unreachable. Reflogs are local, configurable and expire. Hard reset changes index and working tree; uncommitted work may be lost. Rebase creates replacement commits. Recovery is not guaranteed.
+
+Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).

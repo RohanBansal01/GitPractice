@@ -72,3 +72,8 @@ These resources are highly recommended for beginners as well as developers who w
 4. GitHub Skills  
 
 ---
+
+
+## Additional guidance
+
+Learn Git Branching is a simulator rather than a complete Git implementation. Platform availability and features may change; use real disposable repositories to verify command behavior.

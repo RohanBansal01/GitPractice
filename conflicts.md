@@ -334,3 +334,10 @@ feature-branch (HEAD)
 
 > **A conflict is Git asking you to choose the source of truth.  
 > Git never guesses — humans decide.**
+
+
+## Technical qualifications and practice prerequisites
+
+Changes to the same file need not conflict. Edit conflict markers before staging: git add marks a path resolved but does not remove markers. Merge abort may not reconstruct pre-existing edits. Start each merge or rebase conflict exercise independently with divergent edits to the same lines.
+
+Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).

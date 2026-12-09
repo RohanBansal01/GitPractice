@@ -109,7 +109,8 @@ git branch recovered d4e5f6
 
 ```bash
 git reflog
-git reset --hard HEAD@{3}
+git reflog --all
+# Inspect the actual recovery commit and preserve it with a recovery branch.
 ```
 
 * HEAD@{3} = state before rebase  
@@ -132,7 +133,8 @@ git merge --abort
 If already committed:
 
 ```bash
-git reset --hard HEAD@{1}
+git reflog --all
+# Inspect the actual recovery commit and preserve it with a recovery branch.
 ```
 
 > Always check reflog first.
@@ -144,8 +146,9 @@ git reset --hard HEAD@{1}
 Scenario: branch points to wrong commit
 
 ```bash
-git reset --hard <correct-commit-hash>
-git push --force-with-lease origin broken-branch
+git status
+git branch -vv
+git reflog --all
 ```
 
 > Ensures teammates are not overwritten blindly.
@@ -180,7 +183,7 @@ Even a branch deleted days ago can often be restored.
 ```bash
 git fetch origin
 git reflog show origin/main
-git reset --hard <good-commit>
+# Preserve the verified candidate with a recovery branch first.
 ```
 
 > `--force-with-lease` prevents accidental overwrite next time.
@@ -232,3 +235,8 @@ git branch recovered <commit-hash>
 > Reset/recover/rebase carefully, never blindly.**
 
 With this, even catastrophic mistakes are recoverable.
+
+
+## Recovery safety
+
+Reflog positions vary and entries expire. Inspect the actual commit with `git show` and create a recovery branch before resetting. Back up uncommitted work. Prefer revert for published history. Force-with-lease is a push option, not a reset option; background fetches can weaken implicit leases. Remote-tracking reflogs may not exist. Uncommitted edits may never have become Git objects. Recovery is not guaranteed.
