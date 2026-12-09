@@ -38,3 +38,5 @@ See [quality assurance](quality-assurance.md) for eight isolated Git labs and th
 ## GitHub tricks and developer productivity
 
 Explore [GitHub tricks](github-tricks.md) for URL transformations, search, shortcuts, CLI recipes and hosted developer tools.
+
+For baseline exercises use Git 2.28 or newer; newer features have individual requirements (SSH signing 2.34, rebase --update-refs 2.38). Prefer a supported release.
