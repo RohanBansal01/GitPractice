@@ -29,11 +29,14 @@ Configure protected branch rules to require reviews or checks and restrict updat
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Branch protection"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ P[Push or PR update] --> R[Branch protection checks] --> A{Allowed?}
+ A -->|Yes| M[Update ref]
+ A -->|No| B[Reject]
 ```
+
+### Internal behavior and edge cases
+
+Rules may require status checks, approvals and up-to-date branches. Administrators may have bypass rights; inspect effective policy.
 
 ### Example and prerequisites
 
@@ -45,7 +48,7 @@ gh api repos/OWNER/REPO/branches/main/protection
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches) · [Back to contents](#table-of-contents)
+[Branch protection reference](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches) · [Back to contents](#table-of-contents)
 
 ## 2. Rulesets
 
@@ -53,11 +56,14 @@ Rulesets apply rules to matching refs and may layer with other rulesets and bran
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Rulesets"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ R[Matching rulesets] --> E[Effective restrictions]
+ B[Branch protection] --> E
+ E --> U[Ref update decision]
 ```
+
+### Internal behavior and edge cases
+
+Multiple matching rulesets can apply. Evaluate mode and bypass actors depend on plan and configuration.
 
 ### Example and prerequisites
 
@@ -69,7 +75,7 @@ gh api repos/OWNER/REPO/rulesets
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets) · [Back to contents](#table-of-contents)
+[Rulesets reference](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets) · [Back to contents](#table-of-contents)
 
 ## 3. Actions
 
@@ -77,11 +83,12 @@ Workflows respond to events; jobs run on runners and steps execute commands or a
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Actions"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ E[Event] --> W[Workflow] --> J[Job on runner] --> S[Steps] --> C[Check result]
 ```
+
+### Internal behavior and edge cases
+
+Jobs run independently unless linked by needs. Use explicit minimal permissions and pin third-party actions to trusted commit IDs. The sample is only a smoke check.
 
 ### Example and prerequisites
 
@@ -99,7 +106,7 @@ jobs:
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/actions) · [Back to contents](#table-of-contents)
+[Actions reference](https://docs.github.com/en/actions) · [Back to contents](#table-of-contents)
 
 ## 4. Secrets and variables
 
@@ -107,11 +114,14 @@ Secrets hold sensitive values; variables hold non-sensitive configuration. Scope
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Secrets and variables"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ S[Secret store] --> J[Authorized job]
+ V[Variables] --> J
+ J --> L[Logs: avoid secret output]
 ```
+
+### Internal behavior and edge cases
+
+Use environment-scoped secrets for deployments when appropriate. Do not execute untrusted PR code with privileged secrets.
 
 ### Example and prerequisites
 
@@ -123,7 +133,7 @@ gh secret set PRACTICE_TOKEN
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/actions/security-for-github-actions) · [Back to contents](#table-of-contents)
+[Secrets and variables reference](https://docs.github.com/en/actions/security-for-github-actions) · [Back to contents](#table-of-contents)
 
 ## 5. CODEOWNERS
 
@@ -131,11 +141,13 @@ Path patterns request owners for review; required owner approval needs separate 
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["CODEOWNERS"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ P[Changed path] --> M[Last matching ownership pattern] --> R[Review request]
+ B[Protection rule] --> A[Required owner approval]
 ```
+
+### Internal behavior and edge cases
+
+Ownership and required approval are distinct. Protect CODEOWNERS itself and ensure owners have appropriate access.
 
 ### Example and prerequisites
 
@@ -147,7 +159,7 @@ Illustrative CODEOWNERS entry; replace OWNER with eligible user or team. Last ma
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [Back to contents](#table-of-contents)
+[CODEOWNERS reference](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [Back to contents](#table-of-contents)
 
 ## 6. Merge queues
 
@@ -155,11 +167,14 @@ Queue validates proposed integrations against an evolving target branch before m
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Merge queues"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ P[Approved PR] --> Q[Queue] --> G[Merge group] --> C{Checks pass?}
+ C -->|Yes| M[Merge]
+ C -->|No| R[Remove or retry]
 ```
+
+### Internal behavior and edge cases
+
+Required workflows need merge_group support. Queue validates a proposed integration, not merely the isolated PR head.
 
 ### Example and prerequisites
 
@@ -171,7 +186,7 @@ gh pr checks 123
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [Back to contents](#table-of-contents)
+[Merge queues reference](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [Back to contents](#table-of-contents)
 
 ## 7. PR merge strategies
 
@@ -179,11 +194,14 @@ Merge commit preserves branch ancestry; squash creates one combined commit; GitH
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["PR merge strategies"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ F[Feature commits] --> M[Merge commit]
+ F --> S[Squashed commit]
+ F --> R[Replayed commits]
 ```
+
+### Internal behavior and edge cases
+
+Choose strategy according to history and release policy. Squash does not preserve original commit ancestry; rebase merge changes IDs.
 
 ### Example and prerequisites
 
@@ -195,7 +213,7 @@ gh pr view 123
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges) · [Back to contents](#table-of-contents)
+[PR merge strategies reference](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges) · [Back to contents](#table-of-contents)
 
 ## 8. Releases
 
@@ -203,11 +221,12 @@ GitHub releases attach notes and assets to tags; tags themselves are Git refs.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Releases"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ T[Git tag] --> R[GitHub release] --> A[Assets and notes]
 ```
+
+### Internal behavior and edge cases
+
+A release is hosting metadata, not a Git object. Verify tag target and asset integrity before publishing.
 
 ### Example and prerequisites
 
@@ -219,7 +238,7 @@ gh release list
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/repositories/releasing-projects-on-github) · [Back to contents](#table-of-contents)
+[Releases reference](https://docs.github.com/en/repositories/releasing-projects-on-github) · [Back to contents](#table-of-contents)
 
 ## 9. Environments
 
@@ -227,11 +246,14 @@ Deployment environments can scope secrets and require approvals or branch restri
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Environments"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ J[Deployment job] --> E[Environment] --> P{Protection satisfied?}
+ P -->|Yes| D[Deploy]
+ P -->|No| W[Wait or reject]
 ```
+
+### Internal behavior and edge cases
+
+Environment secrets become available according to protection rules. Approval is not a substitute for testing.
 
 ### Example and prerequisites
 
@@ -243,7 +265,7 @@ gh api repos/OWNER/REPO/environments
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/actions/deployment/targeting-different-environments) · [Back to contents](#table-of-contents)
+[Environments reference](https://docs.github.com/en/actions/deployment/targeting-different-environments) · [Back to contents](#table-of-contents)
 
 ## 10. Security
 
@@ -251,11 +273,14 @@ Dependabot, code scanning and secret scanning address different risks; availabil
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Security"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ D[Dependency alerts] --> T[Triage]
+ C[Code scanning] --> T
+ S[Secret scanning] --> T --> F[Remediate]
 ```
+
+### Internal behavior and edge cases
+
+Treat findings according to risk; rotate leaked credentials before history cleanup. Scanner coverage is not proof of security.
 
 ### Example and prerequisites
 
@@ -267,7 +292,7 @@ gh api repos/OWNER/REPO
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/code-security) · [Back to contents](#table-of-contents)
+[Security reference](https://docs.github.com/en/code-security) · [Back to contents](#table-of-contents)
 
 ## 11. Authentication
 
@@ -275,11 +300,15 @@ HTTPS tokens or credential managers and SSH keys authenticate Git operations; au
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Authentication"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ C[Git client] --> H[HTTPS credentials]
+ C --> S[SSH key]
+ H --> A[GitHub authorization]
+ S --> A
 ```
+
+### Internal behavior and edge cases
+
+Prefer scoped credentials, expiry and credential managers. Authentication proves identity; repository permissions determine allowed operations.
 
 ### Example and prerequisites
 
@@ -292,7 +321,7 @@ ssh -T git@github.com
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/authentication) · [Back to contents](#table-of-contents)
+[Authentication reference](https://docs.github.com/en/authentication) · [Back to contents](#table-of-contents)
 
 ## 12. GitHub CLI
 
@@ -300,11 +329,13 @@ gh manages GitHub resources while git manages repository history.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["GitHub CLI"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ U[Developer] --> G[gh CLI] --> A[GitHub API]
+ U --> L[git CLI] --> R[Local repository]
 ```
+
+### Internal behavior and edge cases
+
+Use `gh auth status` and `gh repo view` to confirm account and target before writes. GitHub CLI is not a replacement for local Git.
 
 ### Example and prerequisites
 
@@ -318,7 +349,7 @@ gh run list
 
 ### Reference
 
-[Further explanation](https://cli.github.com/manual/) · [Back to contents](#table-of-contents)
+[GitHub CLI reference](https://cli.github.com/manual/) · [Back to contents](#table-of-contents)
 
 ## 13. Webhooks
 
@@ -326,11 +357,14 @@ GitHub delivers event payloads to configured endpoints; verify signatures before
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Webhooks"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ E[GitHub event] --> P[Signed HTTP payload] --> V{Signature valid?}
+ V -->|Yes| Q[Deduplicate and process]
+ V -->|No| R[Reject]
 ```
+
+### Internal behavior and edge cases
+
+Validate raw bytes before parsing, use HTTPS and acknowledge quickly. Retry handling should be idempotent.
 
 ### Example and prerequisites
 
@@ -342,7 +376,7 @@ X-Hub-Signature-256
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/webhooks) · [Back to contents](#table-of-contents)
+[Webhooks reference](https://docs.github.com/en/webhooks) · [Back to contents](#table-of-contents)
 
 ## 14. REST and GraphQL APIs
 
@@ -350,11 +384,15 @@ REST uses resource endpoints; GraphQL requests selected fields. Both require app
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["REST and GraphQL APIs"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ C[API client] --> R[REST resources]
+ C --> G[GraphQL selected fields]
+ R --> P[Pagination and limits]
+ G --> P
 ```
+
+### Internal behavior and edge cases
+
+GraphQL can return errors alongside data; inspect both. REST and GraphQL have distinct rate-limit accounting. See [GraphQL documentation](https://docs.github.com/en/graphql).
 
 ### Example and prerequisites
 
@@ -367,5 +405,5 @@ gh api graphql -f query='{ viewer { login } }'
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/rest) · [Back to contents](#table-of-contents)
+[REST and GraphQL APIs reference](https://docs.github.com/en/rest) · [Back to contents](#table-of-contents)
 
