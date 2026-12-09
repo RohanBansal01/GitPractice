@@ -146,3 +146,8 @@ This document helps you understand **real-world engineering delivery pipelines**
 
 > 💡 **Tip:** Treat this `docs/` folder like an internal engineering wiki.  
 > Strong documentation skills are a **career multiplier** for software engineers.
+
+
+## Technical qualifications
+
+Engineering workflows vary by team and repository policy; these guides describe common practices, not universal requirements.
