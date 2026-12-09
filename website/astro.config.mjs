@@ -12,7 +12,7 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     sidebar: [
       { label: 'Overview', items: [{ label: 'Home', link: '/' }, { label: 'README — Introduction', link: '/introduction/' }] },
-      { label: 'Practice', items: ['playground'] },
+      { label: 'Practice', items: ['course','playground'] },
       { label: 'Start learning', items: ['basic-commands','gitpractice-roadmap','branching','git-workflow'] },
       { label: 'Core Git', items: ['rebasing','stashing','conflicts','disaster-recovery','git-internals'] },
       { label: 'Advanced learning', items: ['advanced-curriculum','advanced-git','debugging','repository-management','internals','github','real-world-scenarios'] },
