@@ -27,3 +27,8 @@ home = (dist / "index.html").read_text(encoding="utf-8")
 for marker in ["Project Overview", "Repository Structure", "Installation and Setup", "Table of Contents"]:
     assert marker in home, f"README homepage missing {marker}"
 print("Verified README homepage and single H1 on all learning pages.")
+
+assert (dist / "playground/index.html").is_file()
+assert (dist / "favicon.svg").is_file()
+assert (dist / "git-cheat-sheet.txt").is_file()
+assert "Interactive Git playground" in (dist / "playground/index.html").read_text(encoding="utf-8")

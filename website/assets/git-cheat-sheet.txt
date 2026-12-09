@@ -1,0 +1,13 @@
+GitPractice — Git quick reference (MIT)
+https://rohanbansal01.github.io/GitPractice/
+
+Inspect: git status; git diff; git diff --staged; git log --oneline --graph --all
+Stage: git add <path>; git restore --staged <path>
+Commit: git commit -m "Describe change"
+Branch: git switch -c feature; git switch main; git branch
+Merge: git merge feature; git merge --abort (during conflicted merge)
+Remote: git fetch origin; git push -u origin feature
+Recovery: git reflog; git revert <commit>; git rebase --abort (during rebase)
+Stash: git stash push -m "work"; git stash list; git stash apply
+Inspect before modifying history. Never practice destructive commands in valuable repositories.
+Read the full tutorials for preconditions, conflicts and version requirements.

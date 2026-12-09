@@ -5,11 +5,13 @@ export default defineConfig({
   base: '/GitPractice/',
   integrations: [starlight({
     title: 'GitPractice',
+    favicon: '/GitPractice/favicon.svg',
     description: 'Learn Git and GitHub from fundamentals to production workflows.',
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/RohanBansal01/GitPractice' }],
     customCss: ['./src/styles/custom.css'],
     sidebar: [
       { label: 'Overview', items: [{ label: 'README — Introduction', link: '/' }] },
+      { label: 'Practice', items: ['playground'] },
       { label: 'Start learning', items: ['basic-commands','gitpractice-roadmap','branching','git-workflow'] },
       { label: 'Core Git', items: ['rebasing','stashing','conflicts','disaster-recovery','git-internals'] },
       { label: 'Advanced learning', items: ['advanced-curriculum','advanced-git','debugging','repository-management','internals','github','real-world-scenarios'] },

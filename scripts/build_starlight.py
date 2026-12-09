@@ -49,6 +49,9 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps("Learn " + title + " with GitPractice, a free Git and GitHub guide.") + "\n---\n\n" + source, encoding="utf-8")
     assert len(list(DOCS.rglob("*.md"))) == len(PATHS) + 5
+    shutil.copyfile(WEB / "playground.mdx", DOCS / "playground.mdx")
+    for asset in ["favicon.svg", "git-cheat-sheet.txt"]:
+        shutil.copyfile(WEB / "assets" / asset, PUBLIC / asset)
     for name in ["llms.txt", "llms-full.txt", "codemeta.json", "CITATION.cff", "LICENSE", "social-preview.svg"]:
         shutil.copyfile(SOURCE / name, PUBLIC / name)
 
