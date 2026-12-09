@@ -59,7 +59,7 @@ Without committing unfinished work.
 
 ## 3. What Git Stash Is NOT
 
-❌ Not part of commit history  
+❌ Not normally part of ordinary branch history  
 ❌ Not pushed to remote  
 ❌ Not safe forever  
 ❌ Not visible to teammates  
@@ -88,6 +88,17 @@ Stash creates internal commits without advancing ordinary branch history.
 
 ## 5. Creating Uncommitted Changes
 
+Start in a fresh disposable directory (Git 2.28+, Bash/Git Bash):
+
+```bash
+git init -b main
+git config user.name "Practice"
+git config user.email "practice@example.com"
+printf 'Original\n' > temp.txt
+git add temp.txt
+git commit -m "Initial commit"
+```
+
 ```bash
 echo "Temporary work" >> temp.txt
 git status
@@ -108,10 +119,10 @@ git stash push -u -m "Temporary work"
 
 **Explanation:**
 - Saves staged + unstaged changes
-- Clears working directory
+- Restores saved paths to their baseline
 - Creates a stash entry
 
-Working directory becomes **clean**.
+Saved paths are restored; ignored or excluded changes may remain.
 
 ---
 
@@ -119,8 +130,8 @@ Working directory becomes **clean**.
 
 Internally Git:
 ```
-1. Creates two commits (index + working tree)
-2. Stores them in refs/stash
+1. Creates index and working-tree commits, plus an additional commit when saving untracked files
+2. Updates refs/stash to the stash commit; its reflog tracks earlier entries
 3. Resets working directory to HEAD
 ```
 
@@ -163,7 +174,7 @@ git stash apply
 git stash pop
 ```
 ✔ Restores changes  
-✔ Deletes stash  
+✔ Drops the selected stash on successful application  
 
 > Use **apply** if you’re unsure.
 
@@ -232,6 +243,7 @@ Stashed change
 ```
 
 ### 12.1 Resolve manually
+Edit temp.txt to the intended contents and remove conflict markers before staging.
 ```bash
 git add temp.txt
 ```
@@ -252,7 +264,7 @@ git stash drop "stash@{0}"
 git stash clear
 ```
 
-⚠️ **Irreversible operation**
+⚠️ **Destructive operation: recovery is not guaranteed**
 
 ---
 
@@ -272,8 +284,8 @@ git stash clear
 ✔ Stash only short-lived work  
 ✔ Use stash messages  
 ✔ Prefer commits over stash  
-✔ Clear stash regularly  
-✔ Use apply before pop  
+✔ Inspect and drop only entries you no longer need  
+✔ Use apply to retain the stash, then drop it after verification; do not apply the same changes twice  
 
 ### 15.2 Final Mental Model
 
