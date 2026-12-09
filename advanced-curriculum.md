@@ -34,3 +34,7 @@ This curriculum covers 68 topics with topic-specific diagrams and expanded techn
 ## Automated practice
 
 See [quality assurance](quality-assurance.md) for eight isolated Git labs and the scope of automated checks.
+
+## GitHub tricks and developer productivity
+
+Explore [GitHub tricks](github-tricks.md) for URL transformations, search, shortcuts, CLI recipes and hosted developer tools.
