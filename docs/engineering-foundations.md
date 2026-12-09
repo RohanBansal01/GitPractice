@@ -265,3 +265,8 @@ Senior phrases:
 > Judgment keeps everything running.**
 
 This is the layer that turns developers into engineers.
+
+
+## Technical qualifications
+
+Deployment and release are distinct: deployed functionality may remain disabled. Rollback may involve artifacts, configuration or data; Git revert alone does not roll back a running system. Database migrations may require roll-forward or a tested recovery plan. Semantic versioning applies when adopted for a declared public API.
