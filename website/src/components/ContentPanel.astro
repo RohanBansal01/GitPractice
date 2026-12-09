@@ -1,0 +1,72 @@
+---
+import Default from '@astrojs/starlight/components/ContentPanel.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lesson = Astro.url.pathname !== base && !/\/(learn|playground|introduction|contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname);
+---
+<Default>
+  {lesson && <div class="studio" data-studio>
+    <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span><a href={base+'playground/'}>Practice in playground ↗</a></div>
+    <div class="studio-controls" hidden>
+      <button type="button" data-focus aria-pressed="false">Focus mode</button>
+      <button type="button" data-step aria-pressed="false">Step-by-step mode</button>
+      <span data-section-status aria-live="polite"></span>
+    </div>
+    <div class="studio-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  </div>}
+  <slot />
+</Default>
+<script>
+  const studio = document.querySelector<HTMLElement>('[data-studio]');
+  const article = document.querySelector<HTMLElement>('.sl-markdown-content');
+  if(studio && article){
+    const controls = studio.querySelector<HTMLElement>('.studio-controls')!;
+    controls.hidden=false;
+    const focus=studio.querySelector<HTMLButtonElement>('[data-focus]')!;
+    const step=studio.querySelector<HTMLButtonElement>('[data-step]')!;
+    const status=studio.querySelector<HTMLElement>('[data-section-status]')!;
+    const headings=Array.from(article.querySelectorAll<HTMLElement>(':scope > h2'));
+    const groups: HTMLElement[][] = [];
+    let current: HTMLElement[] | undefined;
+    for(const el of Array.from(article.children) as HTMLElement[]){
+      if(headings.includes(el)){current=[];groups.push(current);}
+      if(current)current.push(el);
+    }
+    let index=0, active=false;
+    const nav=document.createElement('nav');
+    nav.className='studio-step-nav';nav.setAttribute('aria-label','Lesson steps');nav.hidden=true;
+    const prev=document.createElement('button'),next=document.createElement('button');
+    prev.textContent='Previous section';next.textContent='Next section';nav.append(prev,next);article.after(nav);
+    function render(){
+      groups.forEach((group,i)=>group.forEach(el=>el.classList.toggle('studio-step-hidden',active&&i!==index)));
+      nav.hidden=!active;prev.disabled=index===0;next.disabled=index===groups.length-1;
+      status.textContent=active?'Section '+(index+1)+' of '+groups.length:'';
+      step.setAttribute('aria-pressed',String(active));
+    }
+    step.disabled=groups.length<2;
+    step.addEventListener('click',()=>{active=!active;render();});
+    function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();groups[index]?.[0]?.scrollIntoView({block:'start'});}
+    prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+    focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
+    document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
+    const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
+    function progress(){const rect=article!.getBoundingClientRect();const total=Math.max(1,rect.height-innerHeight);const value=Math.round(Math.max(0,Math.min(1,-rect.top/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
+    addEventListener('scroll',progress,{passive:true});progress();
+  }
+</script>
+<style is:global>
+.studio{border:1px solid var(--sl-color-hairline);border-radius:1rem;padding:1.2rem;margin-block:1rem 2rem;background:var(--gp-panel);}
+.studio-top,.studio-controls,.studio-step-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+.studio-top span{font-size:.72rem;letter-spacing:.1em;font-weight:700;}
+.studio-controls{justify-content:flex-start;margin-top:1rem;}
+.studio button,.studio-step-nav button{font:inherit;border:1px solid var(--sl-color-hairline);border-radius:.65rem;padding:.65rem 1rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer;}
+.studio button[aria-pressed=true]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);}
+.studio button:disabled,.studio-step-nav button:disabled{opacity:.5;cursor:default;}
+.studio-progress{height:4px;background:var(--sl-color-hairline);margin-top:1rem;border-radius:4px;overflow:hidden;}
+.studio-progress span{display:block;width:var(--read,0%);height:100%;background:var(--sl-color-accent);}
+.studio-step-hidden,.studio-controls[hidden],.studio-step-nav[hidden]{display:none!important;}
+.studio-step-nav{margin-block:2rem;}
+.studio-focus .right-sidebar{display:none;}
+.studio-focus .main-pane{width:100%;}
+.sl-markdown-content img{max-width:100%;height:auto;border-radius:.75rem;}
+.sl-markdown-content h2{scroll-margin-top:5rem;}
+</style>
