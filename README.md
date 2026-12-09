@@ -1,7 +1,7 @@
 # GitPractice 📚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repo-black?logo=github)](https://github.com/YourUsername/GitPractice)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repo-black?logo=github)](https://github.com/RohanBansal01/GitPractice)
 
 **GitPractice** is a hands-on repository for learning, practicing, and mastering **Git and GitHub**, from fundamentals to advanced real-world workflows.
 
@@ -53,15 +53,15 @@ GitPractice/
 │   ├── github-markdown.md
 │   └── tickets-and-issue-tracking.md
 │
-├── gitpractice-roadmap/
-├── basic-commands/
-├── git-workflow/
-├── git-internals/
-├── branching/
-├── rebasing/
-├── stashing/
-├── conflicts/
-├── disaster-recovery/
+├── gitpractice-roadmap.md
+├── basic-commands.md
+├── git-workflow.md
+├── git-internals.md
+├── branching.md
+├── rebasing.md
+├── stashing.md
+├── conflicts.md
+├── disaster-recovery.md
 │
 ├── resources/
 │   ├── README.md
@@ -171,11 +171,11 @@ If you understand Git deeply, switching between GitHub, GitLab, or any future to
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YourUsername/GitPractice.git
+git clone https://github.com/RohanBansal01/GitPractice.git
 cd GitPractice
 ```
 
-2. Navigate into any folder and follow the examples or README files inside.
+2. Open the Markdown lessons and run exercises in a disposable repository.
 
 ---
 
@@ -183,12 +183,12 @@ cd GitPractice
 
 This repository is structured to help you learn Git step by step:
 
-1. Each folder focuses on a single Git concept (example: `branching/`, `rebasing/`, `disaster-recovery/`)
+1. Each lesson focuses on a single Git concept (example: [branching](branching.md), [rebasing](rebasing.md), [disaster recovery](disaster-recovery.md))
 2. Start by following the GitPractice roadmap:
 
    * [GitPractice Roadmap](gitpractice-roadmap.md)
 3. Run Git commands locally to experiment with the examples and exercises
-4. Modify files, commit changes, and break things on purpose, then recover them
+4. Modify files and practice recovery only in disposable repositories, never in a repository containing valuable work.
 
 > Tip: Don’t just memorize commands — understand what Git is doing behind the scenes.
 
@@ -222,6 +222,9 @@ git checkout -b feature-name
 3. Make your changes and commit:
 
 ```bash
+git status
+git add README.md # Replace with the files you actually edited.
+git diff --cached
 git commit -m "Add feature"
 ```
 
