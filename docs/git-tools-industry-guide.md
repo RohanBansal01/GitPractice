@@ -329,3 +329,14 @@ gh pr create
 ## Technical qualifications
 
 GitHub CLI requires installation and authentication for authenticated operations. After cloning, change into the cloned repository. apt is specific to Debian-derived distributions. WSL is not necessarily equivalent to production. Tool preferences depend on team and task.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Developer task"] --> B["Local history: Git CLI or GUI"]
+ A --> C["Conflict resolution: merge tool"]
+ A --> D["Hosting collaboration: browser or gh"]
+ A --> E["Automation: CI runner"]
+```
