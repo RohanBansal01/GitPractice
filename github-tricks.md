@@ -16,6 +16,7 @@ A practical reference for discovering less obvious GitHub features. Uppercase na
 8. [CLI and API recipes](#cli-and-api-recipes)
 9. [Advanced Git productivity](#advanced-git-productivity)
 10. [Cloud development and AI](#cloud-development-and-ai)
+12. [Additional power-user recipes](#additional-power-user-recipes)
 11. [Verification and retired features](#verification-and-retired-features)
 
 ## Repository URL tools
@@ -302,5 +303,38 @@ flowchart TD
 ```
 
 This guide is an independently written reference organized by practical tasks. Example URLs and commands are illustrative; they have not all been live-tested. Existing automated Git labs cover only their stated exercises, not these hosted features. See [quality assurance](quality-assurance.md) for validation scope. For a daily workflow, open a PR diff with whitespace hidden, pin a source permalink, inspect checks with gh, and review changes in a disposable worktree before running code.
+
+[Back to contents](#table-of-contents)
+
+## Additional power-user recipes
+
+These examples supplement the existing sections. Check installed CLI help and feature availability before use.
+
+| Recipe | Purpose or limitation |
+|---|---|
+| gh pr checks 123 --required | Inspect required checks; pending may return a distinct exit code |
+| gh pr diff 123 --exclude '*.lock' | Filter generated noise if supported by installed CLI |
+| gh pr checkout 123 --worktree ../review-123 | Separate review worktree on CLI versions supporting the flag |
+| gh api 'repos/{owner}/{repo}/git/trees/master?recursive=1' | Inventory tree; check truncated flag |
+| gh api graphql -f query='{rateLimit(dryRun:true){cost}}' | Inspect query-cost behavior; dry-run is not a data fetch |
+| gh api 'users/USERNAME/ssh_signing_keys' | Inspect public signing keys, not automatic trust |
+| gh cache list --sort size_in_bytes --order desc | Inspect cache size |
+| gh ruleset check BRANCH | Inspect applicable rules |
+| gh run view RUN_ID --log-failed | Read failed job logs |
+| gh run rerun RUN_ID --failed | Re-execute failed jobs; changes run state |
+| gh secret set -f .env | Upload secrets only after reviewing file and target |
+| gh secret set KEY --app dependabot | Select separate secret store |
+| gh extension install OWNER/REPO --pin TAG | Review extension source before installation |
+| git fetch origin pull/123/head:pr-123 | Create a local PR review branch |
+| git ls-remote origin 'refs/pull/*/head' | Inspect advertised PR refs |
+| git clone --filter=tree:0 --depth=1 URL | Specialized shallow treeless clone |
+| git rebase --update-refs main | May move multiple local branches |
+| git push --force-with-lease --force-if-includes origin feature | History rewrite; coordinate first |
+| git config gpg.format ssh | Select SSH signing for this repository |
+| git config gpg.ssh.allowedSignersFile FILE | Configure independently trusted signers |
+
+For GitHub Markdown, try a Mermaid info block to inspect the renderer version, a math fence for equations, and a four-backtick outer fence to demonstrate nested code blocks. Compare rendered files with issue comments rather than assuming identical behavior. For profiles, use a picture element with light/dark sources and a static JSON endpoint badge. Review the current contribution eligibility rules before diagnosing missing commits.
+
+For automation, use workflow summaries, typed dispatch inputs, explicit permissions, merge_group triggers for required merge-queue checks and unique matrix artifacts. For API clients, handle 202 responses, pagination, conditional requests, secondary throttling and incomplete search results. For Codespaces, inspect core-hour consumption, storage, lifecycle hooks and retention before creating environments. For Copilot, consult current documentation for path-scoped instructions, agent setup, review setup, model retirement, billing, plugins and MCP access; these details change independently of Git releases.
 
 [Back to contents](#table-of-contents)
