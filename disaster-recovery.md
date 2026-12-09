@@ -35,7 +35,7 @@ This guide explains **how to recover from catastrophic Git mistakes**, so you:
 ## 1. Why Disaster Recovery Matters
 
 Git rarely deletes commits instantly.  
-Most “lost” work is **just dangling pointers**.
+Lost commits may remain recoverable; uncommitted edits may never have been stored.
 
 > Knowledge of internals + reflog = confidence under pressure.
 
@@ -113,8 +113,8 @@ git reflog --all
 # Inspect the actual recovery commit and preserve it with a recovery branch.
 ```
 
-* HEAD@{3} = state before rebase  
-* Never panic, reflog keeps all previous refs
+* Identify the actual pre-rebase commit from the reflog.  
+* Reflog entries are local and can expire.
 
 ---
 
@@ -160,10 +160,10 @@ git reflog --all
 | Reset                | Revert                     |
 | -------------------- | -------------------------- |
 | Moves branch pointer | Creates new commit to undo |
-| Dangerous on shared  | Safe on shared branches    |
-| Local only           | Public safe                |
+| Dangerous on shared  | Usually preferred for published history    |
+| Local only           | Creates a new commit                |
 
-> Senior rule: **never reset shared branches without `--force-with-lease`.**
+> Prefer revert for published history. Force-with-lease is a push option, not a reset option.
 
 ---
 
@@ -223,7 +223,7 @@ git branch recovered <commit-hash>
 ❌ Forgetting reflog exists  
 ❌ Ignoring backup forks
 
-> Git almost always lets you recover if you stay calm.
+> Recovery depends on retained objects, references and backups.
 
 ---
 
