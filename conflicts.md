@@ -326,14 +326,14 @@ feature-branch (HEAD)
 ✔ Pull latest `main` before merging  
 ✔ Resolve conflicts locally  
 ✔ Use merge for shared branches  
-✔ Rebase only personal branches
+✔ Prefer rebasing unpublished commits; coordinate published rewrites
 
 ### 15.2 Final Mental Model
 
 <img width="277" height="182" alt="image" src="https://github.com/user-attachments/assets/b1062db7-f24b-46e7-b8b1-448687268baa" />
 
 > **A conflict is Git asking you to choose the source of truth.  
-> Git never guesses — humans decide.**
+> Git merges non-conflicting changes automatically; unresolved conflicts require resolution.**
 
 
 ## Technical qualifications and practice prerequisites
