@@ -32,3 +32,7 @@ Verify ownership in Google Search Console and Bing Webmaster Tools and submit th
 ## Release checklist
 
 Review CI, check site navigation, Mermaid rendering, metadata and source links, then publish a curriculum release with actual changes and known limitations. Do not claim verification before it is performed.
+
+## Published discovery checks
+
+The Starlight build publishes robots.txt at the project path with the sitemap-index.xml URL. This is informational, not a host-level crawler policy. Submit the sitemap index directly to search consoles. Verify canonical URLs and page descriptions in generated HTML before deployment. Search inclusion and AI recommendations are not guaranteed; no verification tokens are fabricated.
