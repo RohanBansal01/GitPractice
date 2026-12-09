@@ -1,0 +1,68 @@
+site_name: GitPractice — Learn Git and GitHub
+site_description: Free Git and GitHub tutorials, commands, diagrams, troubleshooting and practical labs.
+site_url: https://rohanbansal01.github.io/GitPractice/
+repo_url: https://github.com/RohanBansal01/GitPractice
+repo_name: RohanBansal01/GitPractice
+edit_uri: edit/master/
+docs_dir: site-source
+site_dir: site-output
+use_directory_urls: false
+theme:
+  name: material
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - search.suggest
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - "GitPractice learning guide": index.md
+  - "basic commands": basic-commands.md
+  - "branching": branching.md
+  - "conflicts": conflicts.md
+  - "disaster recovery": disaster-recovery.md
+  - "git internals": git-internals.md
+  - "git workflow": git-workflow.md
+  - "gitpractice roadmap": gitpractice-roadmap.md
+  - "rebasing": rebasing.md
+  - "stashing": stashing.md
+  - "advanced curriculum": advanced-curriculum.md
+  - "github tricks": github-tricks.md
+  - "quality assurance": quality-assurance.md
+  - "advanced git": advanced-git/README.md
+  - "debugging": debugging/README.md
+  - "repository management": repository-management/README.md
+  - "internals": internals/README.md
+  - "github": github/README.md
+  - "real world scenarios": real-world-scenarios/README.md
+  - "docs": docs/README.md
+  - "resources": resources/README.md
+  - "docs / engineering foundations": docs/engineering-foundations.md
+  - "docs / engineering vocabulary": docs/engineering-vocabulary.md
+  - "docs / git github shortcuts": docs/git-github-shortcuts.md
+  - "docs / git tools industry guide": docs/git-tools-industry-guide.md
+  - "docs / github markdown": docs/github-markdown.md
+  - "docs / pull request guidelines": docs/pull-request-guidelines.md
+  - "docs / tickets and issue tracking": docs/tickets-and-issue-tracking.md
+  - "resources / cheat sheets": resources/cheat-sheets.md
+  - "resources / git tools": resources/git-tools.md
+  - "resources / interactive platforms": resources/interactive-platforms.md
+  - "resources / official documentation": resources/official-documentation.md
+  - "resources / youtube playlists": resources/youtube-playlists.md
