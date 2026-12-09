@@ -314,3 +314,12 @@ flowchart TD
 ## GitHub tricks and developer productivity
 
 Explore [GitHub tricks](github-tricks.md) for URL transformations, search, shortcuts, CLI recipes and hosted developer tools.
+
+## Cite, share and explore
+
+GitPractice is a free Git and GitHub learning resource for students and developers. If it helps you, consider starring the repository to bookmark it and sharing a useful lesson with others.
+
+- [AI-readable learning index](llms.txt)
+- [Citation metadata](CITATION.cff)
+- [Project metadata](codemeta.json)
+- [Publishing and discovery guide](DISCOVERABILITY.md)
