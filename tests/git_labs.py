@@ -97,14 +97,25 @@ class GitLabs(unittest.TestCase):
         bad = self.commit("bug")
         tip = self.commit("still broken")
         self.git("bisect", "start", tip, good)
+        # Stop when the bad boundary's parent is a classified good commit.
+        # Do not depend on version-specific human-readable output.
         for _ in range(5):
-            value = (self.repo / "example.txt").read_text().strip()
-            out = self.git("bisect", "bad" if value in ("bug", "still broken") else "good")
-            if "is the first bad commit" in out:
-                self.assertIn(bad, out)
+            boundary = self.git("rev-parse", "refs/bisect/bad")
+            parent = self.git("rev-parse", boundary + "^")
+            # for-each-ref matches whole path components, so enumerate
+            # the namespace and filter by the actual ref name instead.
+            good_refs = [
+                line.split()[0]
+                for line in self.git("for-each-ref", "--format=%(objectname) %(refname)", "refs/bisect").splitlines()
+                if line.split()[1].startswith("refs/bisect/good-")
+            ]
+            if parent in good_refs:
+                self.assertEqual(boundary, bad)
                 break
+            value = (self.repo / "example.txt").read_text().strip()
+            self.git("bisect", "bad" if value in ("bug", "still broken") else "good")
         else:
-            self.fail("bisect did not finish")
+            self.fail("bisect boundaries did not converge")
         self.git("bisect", "reset")
         self.assertEqual(self.git("rev-parse", "HEAD"), tip)
 
