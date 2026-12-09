@@ -313,3 +313,19 @@ Rebase can turn a **single logical conflict** into **many sequential conflicts**
 Rebase creates replacement commits, not modifications of existing objects. A no-op rebase need not change hashes. During a rebase, ours refers to the upstream plus already replayed commits, and theirs to the commit being replayed. Different files generally merge without conflict; create divergent edits to the same lines in a fresh exercise. Coordinate rewriting published history.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ subgraph Before
+ A["A"] --> M["M: main"]
+ A --> F["F1"] --> G["F2: feature"]
+ end
+ subgraph After
+ X["A"] --> Y["M: main"] --> Z["F1 prime"] --> Q["F2 prime: feature"]
+ end
+```
+
+[Back to top](#git-rebase--step-by-step)
