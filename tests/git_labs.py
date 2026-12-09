@@ -13,7 +13,7 @@ class GitLabs(unittest.TestCase):
         self.repo = self.root / "repo"
         self.repo.mkdir()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(self.root / "empty-config"), GIT_TERMINAL_PROMPT="0", GIT_EDITOR="true")
+        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(self.root / "empty-config"), GIT_TERMINAL_PROMPT="0", GIT_EDITOR="true", LC_ALL="C", LANG="C")
         self.git("init", "-b", "main")
         self.git("config", "user.name", "Practice")
         self.git("config", "user.email", "practice@example.invalid")
@@ -98,7 +98,6 @@ class GitLabs(unittest.TestCase):
         tip = self.commit("still broken")
         self.git("bisect", "start", tip, good)
         for _ in range(5):
-            current = self.git("rev-parse", "HEAD")
             value = (self.repo / "example.txt").read_text().strip()
             out = self.git("bisect", "bad" if value in ("bug", "still broken") else "good")
             if "is the first bad commit" in out:
