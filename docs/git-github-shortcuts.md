@@ -9,13 +9,13 @@ Designed for daily developer workflows and onboarding.
 
 ## 📚 Index
 
-1. [Git Aliases (Recommended – Industry Standard)](#1-git-aliases-recommended--industry-standard)
-2. [Shell Aliases (Bash / Zsh)](#2-shell-aliases-bash--zsh)
-3. [Popular Community Shortcut Sets](#3-popular-community-shortcut-sets)
-4. [GitHub Web UI Keyboard Shortcuts](#4-github-web-ui-keyboard-shortcuts)
-5. [Git CLI vs Git Bash vs GitHub CLI](#5-git-cli-vs-git-bash-vs-github-cli)
-6. [Advanced (Power Users)](#6-advanced-power-users)
-7. [Best Practices (Enterprise)](#7-best-practices-enterprise)
+1. [Git Aliases (Recommended – Industry Standard)](#-1-git-aliases-recommended--industry-standard)
+2. [Shell Aliases (Bash / Zsh)](#-2-shell-aliases-bash--zsh)
+3. [Popular Community Shortcut Sets](#-3-popular-community-shortcut-sets)
+4. [GitHub Web UI Keyboard Shortcuts](#-4-github-web-ui-keyboard-shortcuts)
+5. [Git CLI vs Git Bash vs GitHub CLI](#-5-git-cli-vs-git-bash-vs-github-cli)
+6. [Advanced (Power Users)](#-6-advanced-power-users)
+7. [Best Practices (Enterprise)](#-7-best-practices-enterprise)
 
 ---
 
@@ -113,7 +113,6 @@ gup  → git pull --rebase
 ```bash
 less ~/.oh-my-zsh/plugins/git/git.plugin.zsh
 ```
-Perfect idea 👍 — a **single clarifying line** is exactly what’s needed here.
 
 Put this **one line directly below** the command:
 
@@ -205,3 +204,8 @@ git amend
 ✅ Share via onboarding docs
 
 ---
+
+
+## Technical qualifications
+
+Shell aliases require Bash or Zsh; Git config aliases work across shells. Global configuration locations vary. Undo and amend aliases can rewrite history; avoid rewriting published commits without coordination.
