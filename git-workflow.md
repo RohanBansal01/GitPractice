@@ -106,11 +106,11 @@ git fetch origin
 
 Internally:
 
-1. Downloads new commit objects  
-2. Updates `refs/remotes/origin/*`  
-3. Does **not** touch your branches  
+1. Downloads missing objects needed for fetched refs  
+2. Updates remote-tracking refs according to configured refspecs  
+3. Normally does not update the checked-out local branch  
 
-Fetch is **pure observation**.
+Fetch changes repository metadata and objects, but normally does not integrate changes into your working tree.
 
 ---
 
@@ -138,7 +138,7 @@ Internally:
 
 ```bash
 git fetch
-git merge   # or rebase
+git merge FETCH_HEAD   # conceptual example; pull may instead rebase or require fast-forward
 ```
 
 Meaning:
@@ -154,7 +154,7 @@ Meaning:
 ### 8.1 Merge pull
 
 * Preserves history  
-* Adds merge commits  
+* Fast-forwards when possible or creates a merge commit when needed  
 * Safe for shared branches
 
 ### 8.2 Rebase pull
@@ -172,7 +172,7 @@ Avoid rewriting published commits without coordination.
 A tracking branch tells Git:
 
 * Where to pull from  
-* Where to push to  
+* An input to default push behavior; push destination also depends on configuration  
 
 Check:
 
@@ -180,7 +180,7 @@ Check:
 git branch -vv
 ```
 
-Without tracking, Git can’t automate.
+Without an upstream, argument-free pull may fail; explicit remote and branch arguments remain usable.
 
 ---
 
@@ -195,7 +195,7 @@ git branch --set-upstream-to=origin/main
 Why this matters:
 
 * `git pull` knows what to merge  
-* `git push` knows where to publish
+* `git push` may use upstream depending on push.default and remote settings
 
 ---
 
@@ -241,26 +241,19 @@ Git refuses to overwrite `D`.
 git push --force-with-lease
 ```
 
-This checks:
-
-> “Has the remote changed since I last fetched?”
-
-If yes → abort  
-If no → push  
-
-This protects teammates’ work.
+An implicit lease compares the remote ref with the corresponding local remote-tracking ref. A mismatch rejects the update. A match permits the request subject to server rules; background fetch can change the expected value. Coordinate any rewrite and prefer an explicit expected commit ID.
 
 ---
 
 ## 14. Common Remote Workflow Mistakes
 
-❌ Pulling without fetching  
+❌ Pulling without understanding the integration mode  
 ❌ Force pushing shared branches  
-❌ Rebasing after pulling team commits  
+❌ Rewriting published commits without coordination  
 ❌ Committing to outdated branches  
 ❌ Ignoring rejected push warnings  
 
-All of these break **shared refs**.
+These practices can increase integration risk; not all of them modify shared refs.
 
 ---
 

@@ -90,15 +90,16 @@ Reflog records local ref updates when enabled; it is not a universal undo log.
 
 ## 5. Recovering a Lost Commit
 
+The hashes below are illustrative; substitute the actual verified commit ID from your reflog. Creating a branch preserves the commit without switching or overwriting your working files.
 ```bash
-git checkout d4e5f6
-git switch -c recovered-branch
+git show a1b2c3
+git branch recovered-branch a1b2c3
 ```
 
 Or restore branch:
 
 ```bash
-git branch recovered d4e5f6
+git branch recovered a1b2c3
 ```
 
 > A retained dangling commit may be recovered; pruning or repository damage can remove it.
@@ -108,9 +109,10 @@ git branch recovered d4e5f6
 ## 6. Undoing a Bad Rebase
 
 ```bash
-git reflog
 git reflog --all
-# Inspect the actual recovery commit and preserve it with a recovery branch.
+# Replace a1b2c3 with the verified pre-rebase commit ID.
+git show a1b2c3
+git branch before-rebase a1b2c3
 ```
 
 * Identify the actual pre-rebase commit from the reflog.  
@@ -130,7 +132,7 @@ git merge --abort
 
 ### 7.2 Reset After Merge
 
-If already committed:
+If already committed, preserve the current tip and identify the pre-merge commit. For a published merge, prefer a reviewed revert; reverting a merge requires selecting the appropriate mainline parent. For an unpublished merge, reset only after backing up uncommitted work and verifying the target.
 
 ```bash
 git reflog --all
@@ -169,9 +171,10 @@ git reflog --all
 
 ## 10. Recovering Deleted Branches
 
+Substitute the actual commit ID for a1b2c3 in this and subsequent examples.
 ```bash
 git reflog
-git branch recovered <commit-hash>
+git branch recovered a1b2c3
 ```
 
 Even a branch deleted days ago can often be restored.
@@ -206,8 +209,8 @@ git fsck --lost-found
 ## 13. Recovering Orphaned Commits
 
 ```bash
-git show <commit-hash>
-git branch recovered <commit-hash>
+git show a1b2c3
+git branch recovered a1b2c3
 ```
 
 * Unreachable commits are not reachable from the relevant roots; ancestors, tags and reflogs may retain commits  

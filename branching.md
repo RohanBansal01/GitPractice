@@ -36,6 +36,15 @@ This document is a **team-ready guide** covering:
 
 ## 1. View Current Branch
 
+For sections 1–7, start in a new disposable directory using Git 2.28+ and Bash (Git Bash on Windows).
+
+```bash
+git init -b main
+git config user.name "Practice"
+git config user.email "practice@example.com"
+git commit --allow-empty -m "Initial commit"
+```
+
 ```bash
 git branch
 ```
@@ -44,7 +53,7 @@ git branch
 
 * Lists all local branches
 * `*` marks the active branch
-* Default branch is usually `main`
+* Initial branch name depends on configuration; this exercise explicitly uses `main`
 
 <img width="275" height="184" alt="image" src="https://github.com/user-attachments/assets/3000020f-c43f-4b12-ad38-7b79fb2d97d5" />
 
@@ -78,7 +87,7 @@ git switch feature-branch
 
 **Explanation:**
 
-* Working directory switches to feature branch
+* Git updates the index and working tree to the selected branch, preserving compatible edits or refusing incompatible ones
 * New commits go here
 
 ---
@@ -119,7 +128,7 @@ git merge feature-branch
 **Explanation:**
 
 * Integrates feature work
-* Creates merge commit if histories diverged
+* With default merge behavior, fast-forwards in this exercise; divergent histories normally require a merge commit
 
 ---
 
@@ -131,7 +140,7 @@ git branch -d feature-branch
 
 **Explanation:**
 
-* Safe cleanup after merge
+* Deletes the local branch if fully merged into its upstream, or HEAD if no upstream is configured
 
 ---
 
@@ -139,7 +148,7 @@ git branch -d feature-branch
 
 ```bash
 git branch      # Local
-git branch -a   # Local + Remote
+git branch -a   # Local + remote-tracking refs
 ```
 
 ---
@@ -157,21 +166,13 @@ main (HEAD)
 ### 9.2 Feature Branch Created
 
 ```
-main
-*
-| Initial commit
- \
-  feature-branch (HEAD)
+A (main, feature-branch, HEAD)
 ```
 
 ### 9.3 Commit on Feature Branch
 
 ```
-main
-*
-| Initial commit
- \
-  feature-branch (HEAD)
+A (main, feature-branch, HEAD)
   *
   | Added feature.txt
 ```
@@ -179,19 +180,14 @@ main
 ### 9.4 Merge into Main
 
 ```
-main (HEAD)
-*
-| Merge commit
-|\
-| * Added feature.txt
-|/
-* Initial commit
+A --- B (main, feature-branch, HEAD)
 ```
 
 ---
 
 ## 10. Fast-Forward vs Merge Commit
 
+These are independent examples; recreate the feature branch if you deleted it in section 7. A fast-forward requires the current tip to be an ancestor of the incoming tip.
 ### 10.1 Fast-Forward
 
 ```bash
@@ -251,13 +247,14 @@ git rebase main
 
 ## 12. Real-World Developer Workflow
 
+This direct-push example assumes a configured writable origin and a team policy permitting direct updates to main. Otherwise use the PR workflow in section 13. Edit and inspect the intended files before staging.
 ```bash
 git checkout -b login-feature
 git add .
 git commit -m "Add login validation"
 
 git checkout main
-git pull origin main
+git pull --ff-only origin main
 
 git merge login-feature
 git push origin main
@@ -271,7 +268,7 @@ git branch -d login-feature
 
 ```bash
 git checkout -b feature/api-timeout
-git push origin feature/api-timeout
+git push -u origin feature/api-timeout
 ```
 
 **Typical PR Flow:**
@@ -300,6 +297,8 @@ git push origin feature/api-timeout
 
 ### 14.2 Example CI Rule
 
+This is only a GitHub Actions trigger fragment, not a complete workflow. Jobs and steps must be defined separately.
+
 ```yaml
 on:
   push:
@@ -316,6 +315,7 @@ on:
 
 ## 15. Real Merge Conflict Scenario
 
+In a fresh repository, follow sections 3–4 of [conflicts.md](conflicts.md), using config.yml with an initial timeout of 45 and divergent values of 30 on main and 60 on feature-branch. Then merge while on main.
 ```bash
 git merge feature-branch
 ```
@@ -345,6 +345,7 @@ git commit -m "Resolve merge conflict"
 
 ## 16. Real Rebase Conflict Scenario
 
+Repeat the divergent setup from section 15 in a separate repository, without merging first. Edit the conflicted file before staging; abort is an alternative to continuing.
 ```bash
 git checkout feature-branch
 git rebase main
@@ -382,7 +383,7 @@ git rebase --abort
 ✔ Small, frequent merges  
 ✔ PRs with CI checks  
 ✔ Delete merged branches  
-✔ Merge > Rebase for teams
+✔ Choose merge or rebase according to history and collaboration policy
 
 ---
 

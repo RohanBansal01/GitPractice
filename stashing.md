@@ -47,7 +47,7 @@ Without committing unfinished work.
 ## 2. When Git Stash Is Used
 
 ✔ Quick context switch  
-✔ Pull latest changes safely  
+✔ Temporarily set aside work before integrating updates (conflicts may still occur)  
 ✔ Fix urgent production issue  
 ✔ Save experimental work briefly  
 
@@ -156,7 +156,7 @@ git stash show -p "stash@{0}"
 **Explanation:**
 - `list` → shows stash stack
 - `show` → summary
-- `-p` → full diff
+- `-p` → patch for saved tracked changes; use `--include-untracked` to include saved untracked content
 
 ---
 
@@ -166,7 +166,7 @@ git stash show -p "stash@{0}"
 ```bash
 git stash apply
 ```
-✔ Restores changes  
+✔ Attempts to restore changes; conflicts are possible  
 ✔ Keeps stash  
 
 ### 9.2 Pop
@@ -217,7 +217,8 @@ Commit History unchanged
 
 ## 11. Real Stash Conflict Scenario
 
-Conflict occurs when:
+In a fresh repository repeat the initialization in section 5, replace temp.txt with a single line `Stashed change`, and stash it. Create a new branch from the same base, replace the line with `Main branch change`, stage and commit it. Applying the stash now produces a content conflict under default behavior.
+A conflict may occur when:
 - You stash changes
 - Switch branch
 - That branch changed the same lines

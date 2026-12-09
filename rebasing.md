@@ -144,7 +144,7 @@ git rebase main
 **Explanation:**
 
 * Git finds the common ancestor  
-* Temporarily removes feature commits  
+* Selects feature commits for replay without deleting original objects  
 * Replays them on top of latest `main`  
 * Replayed commits generally receive new IDs; no-op rebases may preserve IDs
 
@@ -156,9 +156,9 @@ Internally Git does:
 
 ```
 1. Save feature commits
-2. Move branch pointer to main
+2. Check out the new base in detached HEAD
 3. Re-apply commits one by one
-4. Create NEW commits
+4. Create replacement commits and update the feature branch on success
 ```
 
 Old commits may become unreachable if no other refs or reflogs retain them.
@@ -168,17 +168,9 @@ Old commits may become unreachable if no other refs or reflogs retain them.
 ## 9. Visual Diagram – Before Rebase
 
 ```
-main (HEAD)
-*
-| Main commit 1
-*
-| Initial commit
- \
-  feature-branch
-  *
-  | Feature commit 2
-  *
-  | Feature commit 1
+      M (main)
+     /
+A --- F1 --- F2 (feature-branch, HEAD)
 ```
 
 ---
@@ -186,17 +178,7 @@ main (HEAD)
 ## 10. Visual Diagram – After Rebase (History Rewritten)
 
 ```
-main
-*
-| Main commit 1
-*
-| Initial commit
- \
-  feature-branch (HEAD)
-  *
-  | Feature commit 2'
-  *
-  | Feature commit 1'
+A --- M (main) --- F1' --- F2' (feature-branch, HEAD)
 ```
 
 ⚠️ Apostrophe (`'`) means **new commit hash**
@@ -228,6 +210,8 @@ Feature branch change
 ```
 
 ### Resolve manually:
+
+During rebase, HEAD represents the new base plus already replayed commits; the incoming side is the commit being replayed. Edit conflict.txt to the intended contents and remove markers before staging.
 
 ```text
 Main branch change
@@ -285,8 +269,8 @@ Rebase can turn a **single logical conflict** into **many sequential conflicts**
 
 **Why this happens:**
 
-* Merge compares **final branch states**  
-* Rebase compares **every intermediate commit**  
+* Merge combines changes from the merge base to both branch tips  
+* Rebase applies selected commits individually against the evolving new base  
 * Fixes in later commits are **unknown during earlier conflict resolution**
 
 **Result:**
@@ -298,7 +282,7 @@ Rebase can turn a **single logical conflict** into **many sequential conflicts**
 
 > **Mental Model:**  
 > Merge resolves *what matters*.  
-> Rebase replays *everything*, even mistakes that were already fixed.
+> Rebase may replay intermediate changes that were corrected by later commits.
 
 **Rule of Thumb:**
 
