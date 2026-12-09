@@ -1,9 +1,9 @@
 ---
-title: Master Git. Build with confidence.
-description: Learn Git and GitHub through a free, open-source curriculum, visual explanations and hands-on practice.
+title: Great developers master their tools.
+description: Master Git and GitHub with free visual guides, interactive practice and production engineering scenarios.
 template: splash
 hero:
-  tagline: From your first commit to the workflows behind production software. Learn by doing, at your own pace.
+  tagline: From your first commit to your next production release. Understand Git, not just its commands.
   actions:
     - text: Start learning
       link: /GitPractice/basic-commands/
@@ -12,43 +12,40 @@ hero:
       link: /GitPractice/playground/
       variant: minimal
 ---
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-
-<div class="gp-showcase not-content">
-  <div class="gp-showcase-copy">
-    <p class="gp-eyebrow">VERSION CONTROL, EXPLAINED</p>
-    <h2>Understand the history.<br />Own the workflow.</h2>
-    <p>Explore how Git thinks, not just what to type. Build a mental model that stays with you through every project.</p>
-    <a href="/GitPractice/git-internals/">Explore Git internals →</a>
+<div class="gp-landing not-content">
+  <div class="gp-graph">
+    <svg viewBox="0 0 720 220" role="img" aria-label="Illustrative Git commit graph with a feature branch and a merge">
+      <path d="M45 120 H675 M150 120 C200 120 190 45 250 45 H420 C480 45 470 120 525 120 M300 120 C350 120 340 185 400 185 H580" fill="none" stroke="currentColor" strokeWidth="3"/>
+      <g fill="var(--gp-panel)" stroke="currentColor" strokeWidth="3">
+        <circle cx="45" cy="120" r="8"/><circle cx="150" cy="120" r="8"/><circle cx="300" cy="120" r="8"/><circle cx="525" cy="120" r="8"/><circle cx="675" cy="120" r="8"/><circle cx="250" cy="45" r="8"/><circle cx="420" cy="45" r="8"/><circle cx="400" cy="185" r="8"/><circle cx="580" cy="185" r="8"/>
+      </g>
+      <g fill="currentColor" fontSize="14"><text x="250" y="25">feature</text><text x="535" y="100">main</text><text x="400" y="212">experiment</text></g>
+    </svg>
+    <p>Every commit tells a story. Learn to read yours.</p>
   </div>
-  <div class="gp-terminal">
-    <div class="gp-terminal-bar"><span>Terminal</span><span>git log</span></div>
-    <pre><code>{'$ git log --oneline --graph --all\n*   Merge feature branch\n|\\\n| * Add a new feature\n|/\n*   Initial commit'}</code></pre>
-    <p>Illustrative history · Learn how commits connect.</p>
+  <div class="gp-metrics">
+    <div><strong>Learn.</strong><span>Structured curriculum</span></div>
+    <div><strong>Visualize.</strong><span>Diagrams and mental models</span></div>
+    <div><strong>Practice.</strong><span>Hands-on exercises</span></div>
   </div>
-</div>
-
-<div class="gp-metrics not-content">
-  <div><strong>Learn</strong><span>Structured guides</span></div>
-  <div><strong>Visualize</strong><span>Git history and diagrams</span></div>
-  <div><strong>Practice</strong><span>Interactive exercises</span></div>
-</div>
-
-## Find your next step
-
-<CardGrid>
-  <LinkCard title="01 · Git fundamentals" description="Start with the working tree, staging area and your first commit." href="/GitPractice/basic-commands/" />
-  <LinkCard title="02 · Advanced Git" description="Build confidence with branching, recovery and repository internals." href="/GitPractice/advanced-curriculum/" />
-  <LinkCard title="03 · GitHub tricks" description="Discover shortcuts, URL tools and developer productivity workflows." href="/GitPractice/github-tricks/" />
-  <LinkCard title="04 · Production scenarios" description="Work through real engineering problems and recovery decisions." href="/GitPractice/real-world-scenarios/" />
-  <LinkCard title="05 · Learning roadmap" description="Follow a structured path from beginner to advanced." href="/GitPractice/gitpractice-roadmap/" />
-  <LinkCard title="06 · Hands-on labs" description="Explore reproducible exercises and their validation scope." href="/GitPractice/quality-assurance/" />
-</CardGrid>
-
-<div class="gp-closing not-content">
-  <p class="gp-eyebrow">OPEN SOURCE. OPEN TO EVERYONE.</p>
-  <h2>Good engineering starts with understanding.</h2>
-  <p>Free to learn, share and contribute under the MIT license.</p>
-  <a href="/GitPractice/">Read the complete project guide →</a>
-  <a href="https://github.com/RohanBansal01/GitPractice">Explore on GitHub →</a>
+  <section class="gp-section" aria-labelledby="paths-title">
+    <p class="gp-eyebrow">YOUR NEXT STEP</p>
+    <h2 id="paths-title">From curious to confident.</h2>
+    <div class="gp-bento">
+      <a class="gp-tile gp-feature" href="/GitPractice/basic-commands/"><span>01 / FOUNDATIONS</span><h3>Start with the essentials.</h3><p>Understand the working tree, staging area and commits.</p><code>git add → git commit</code><span>Learn fundamentals →</span></a>
+      <a class="gp-tile" href="/GitPractice/playground/"><span>02 / INTERACTIVE</span><h3>Learn by doing.</h3><p>Experiment with a simulated Git workflow.</p><span>Open playground →</span></a>
+      <a class="gp-tile" href="/GitPractice/advanced-curriculum/"><span>03 / ADVANCED</span><h3>Go beyond the basics.</h3><p>Explore rebasing, recovery and internals.</p><span>Explore curriculum →</span></a>
+      <a class="gp-tile" href="/GitPractice/github-tricks/"><span>04 / TOOLKIT</span><h3>Work smarter.</h3><p>Discover GitHub shortcuts and productivity recipes.</p><span>Explore tricks →</span></a>
+      <a class="gp-tile" href="/GitPractice/real-world-scenarios/"><span>05 / PRODUCTION</span><h3>Handle the unexpected.</h3><p>Practice real engineering recovery decisions.</p><span>Explore scenarios →</span></a>
+      <a class="gp-tile" href="/GitPractice/gitpractice-roadmap/"><span>06 / ROADMAP</span><h3>Find your direction.</h3><p>Follow a structured path at your own pace.</p><span>View roadmap →</span></a>
+    </div>
+  </section>
+  <section class="gp-closing">
+    <p class="gp-eyebrow">BUILT FOR DEVELOPERS</p>
+    <h2>Knowledge should be open.</h2>
+    <p>Free to learn, share and contribute. No account required.</p>
+    <a href="/GitPractice/introduction/">Read the complete project guide →</a>
+    <a href="/GitPractice/quality-assurance/">See how we validate examples →</a>
+    <a href="https://github.com/RohanBansal01/GitPractice">Explore on GitHub →</a>
+  </section>
 </div>

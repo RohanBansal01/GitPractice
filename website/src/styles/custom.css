@@ -97,3 +97,28 @@ header.header {
 .sl-markdown-content .sl-link-card { border-radius:1.25rem; padding:1.5rem; }
 @media (prefers-reduced-motion:no-preference) { .sl-link-card { transition:border-color .2s,transform .2s; } .sl-link-card:hover { transform:translateY(-2px); } }
 @media (max-width:50rem) { .gp-showcase,.gp-metrics { grid-template-columns:1fr; } .gp-metrics div { padding:.75rem 0; } .hero h1 { font-size:clamp(2.5rem,10vw,4rem); } }
+
+/* Root product experience: scoped to the landing page, no remote assets. */
+.gp-landing { --gp-tile-bg:var(--gp-panel); }
+.hero:has(+ *) h1 { text-wrap:balance; }
+body:has(.gp-landing) .hero { padding-block:clamp(3rem,9vw,8rem) 2rem; text-align:center; }
+body:has(.gp-landing) .hero .stack { align-items:center; }
+body:has(.gp-landing) .hero h1 { max-width:15ch; font-size:clamp(3rem,8vw,7rem); margin-inline:auto; }
+body:has(.gp-landing) .hero .tagline { margin-inline:auto; }
+body:has(.gp-landing) .hero .actions { justify-content:center; }
+.gp-graph { color:var(--sl-color-accent-high); padding:clamp(1rem,4vw,3rem); background:var(--gp-panel); border:1px solid var(--gp-line); border-radius:2rem; text-align:center; }
+.gp-graph svg { display:block; width:100%; height:auto; }
+.gp-graph p { color:var(--gp-muted); margin:1rem 0 0; }
+.gp-section { margin-block:clamp(3rem,8vw,6rem); }
+.gp-section h2 { font-size:clamp(2rem,5vw,4rem); letter-spacing:-.055em; line-height:1.1; margin:.5rem 0 2rem; }
+.gp-bento { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.gp-tile { display:flex; flex-direction:column; gap:.8rem; min-width:0; min-height:15rem; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid var(--gp-line); border-radius:1.5rem; background:var(--gp-tile-bg); color:var(--sl-color-white); text-decoration:none; }
+.gp-tile h3 { font-size:clamp(1.5rem,3vw,2.4rem); letter-spacing:-.045em; line-height:1.12; margin:0; }
+.gp-tile p { color:var(--gp-muted); line-height:1.6; margin:0; }
+.gp-tile span { font-size:.85rem; color:var(--sl-color-accent-high); font-weight:600; }
+.gp-tile span:last-child { margin-top:auto; }
+.gp-tile code { white-space:normal; overflow-wrap:anywhere; font-size:1.1rem; }
+.gp-feature { background:var(--sl-color-accent-low); }
+.gp-tile:hover { border-color:var(--sl-color-accent); }
+@media(prefers-reduced-motion:no-preference) { .gp-tile { transition:transform .2s,border-color .2s; } .gp-tile:hover { transform:translateY(-3px); } }
+@media(max-width:50rem) { .gp-bento { grid-template-columns:1fr; } .gp-tile { min-height:12rem; } }

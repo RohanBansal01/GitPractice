@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const base = '/GitPractice/';
 test('README and native theme switch', async ({page}) => {
-  await page.goto(base);
+  await page.goto(base+'introduction/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByRole('heading', {name:'Project Overview',exact:false}).first()).toBeVisible();
   const theme = page.locator('starlight-theme-select select').first();
@@ -37,10 +37,8 @@ test('mobile layout and accessibility report', async ({page}, info) => {
 
 test('premium learning page navigation and responsive layout', async ({page}, info) => {
   await page.goto(base);
-  await page.getByRole('link',{name:'Explore the learning experience'}).click();
-  await expect(page).toHaveURL(/\/learn\/$/);
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Master Git. Build with confidence.');
-  await expect(page.locator('.gp-showcase')).toBeVisible();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Great developers master their tools.');
+  await expect(page.locator('.gp-landing')).toBeVisible();
   for (const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2)).toBe(true);
@@ -52,4 +50,11 @@ test('premium learning page navigation and responsive layout', async ({page}, in
   await info.attach('learning-accessibility',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
   await page.getByRole('link',{name:'Start learning',exact:true}).click();
   await expect(page).toHaveURL(/\/basic-commands\/$/);
+});
+
+test('root homepage retains access to the full README', async ({page}) => {
+  await page.goto(base);
+  await page.getByRole('link',{name:'Read the complete project guide',exact:false}).click();
+  await expect(page).toHaveURL(/\/introduction\/$/);
+  await expect(page.getByRole('heading',{name:'Project Overview',exact:false}).first()).toBeVisible();
 });

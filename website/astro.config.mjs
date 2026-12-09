@@ -10,7 +10,7 @@ export default defineConfig({
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/RohanBansal01/GitPractice' }],
     customCss: ['./src/styles/custom.css'],
     sidebar: [
-      { label: 'Overview', items: [{ label: 'Learning experience', link: '/learn/' }, { label: 'README — Introduction', link: '/' }] },
+      { label: 'Overview', items: [{ label: 'Home', link: '/' }, { label: 'README — Introduction', link: '/introduction/' }] },
       { label: 'Practice', items: ['playground'] },
       { label: 'Start learning', items: ['basic-commands','gitpractice-roadmap','branching','git-workflow'] },
       { label: 'Core Git', items: ['rebasing','stashing','conflicts','disaster-recovery','git-internals'] },
