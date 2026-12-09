@@ -49,7 +49,7 @@ test('premium learning page navigation and responsive layout', async ({page}, in
   const results = await new AxeBuilder({page}).analyze();
   await info.attach('learning-accessibility',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
   await page.getByRole('link',{name:'Start learning',exact:true}).click();
-  await expect(page).toHaveURL(/\/basic-commands\/$/);
+  await expect(page).toHaveURL(/\/course\/$/);
 });
 
 test('root homepage retains access to the full README', async ({page}) => {
@@ -101,4 +101,18 @@ test('lesson studio supports guided reading and restores full content',async ({p
  await expect(studio.locator('[data-section-status]')).toContainText('Section 1');
  await studio.getByRole('button',{name:'Step-by-step mode'}).click();
  await expect(page.locator('.studio-step-hidden')).toHaveCount(0);
+});
+
+test('start learning opens interactive course and saves quiz progress',async ({page})=>{
+ await page.goto(base);
+ await page.getByRole('link',{name:'Start learning',exact:true}).click();
+ await expect(page).toHaveURL(/\/course\/$/);
+ await page.getByRole('button',{name:'Run simulation'}).click();
+ await expect(page.locator('[data-course] [data-output]')).toContainText('Initialized');
+ await page.locator('[data-choices]').getByRole('button',{name:'git init',exact:true}).click();
+ await expect(page.locator('[data-course] [data-progress]')).toHaveText('1 of 5 completed');
+ await page.getByRole('button',{name:'Next lesson'}).click();
+ await expect(page.locator('[data-title]')).toHaveText('Inspect your workspace');
+ await page.reload();
+ await expect(page.locator('[data-course] [data-progress]')).toHaveText('1 of 5 completed');
 });
