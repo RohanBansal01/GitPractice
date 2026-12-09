@@ -1,5 +1,7 @@
 # GitPractice 📚
 
+[![Git practice quality](https://github.com/RohanBansal01/GitPractice/actions/workflows/quality.yml/badge.svg?branch=master)](https://github.com/RohanBansal01/GitPractice/actions/workflows/quality.yml)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repo-black?logo=github)](https://github.com/RohanBansal01/GitPractice)
 
@@ -24,6 +26,7 @@ This repository focuses on **how Git actually works**, not just memorizing comma
 - [8. Contributing](#8-contributing)
 - [9. License](#9-license)
 - [10. Maintainer](#10-maintainer)
+- [Quality assurance and reproducible labs](#quality-assurance-and-reproducible-labs)
 
 ---
 
