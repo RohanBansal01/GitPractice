@@ -281,8 +281,8 @@ Contains Git cheat sheets and quick reference resources.
 
 ## 8. Final Mental Model
 
-> **Git is safe by design.
-> Commits are rarely lost.
+> **Git provides recovery mechanisms, but destructive operations can lose data.
+> Unreachable commits may be recoverable until expiration and pruning.
 > Diagnose references, index, working tree, configuration and remote state separately.
 > Reflog may retain local ref updates, but entries expire and uncommitted edits may not be recoverable.**
 
