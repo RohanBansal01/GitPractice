@@ -1,0 +1,47 @@
+# Quality assurance
+
+[Back to repository](README.md)
+
+## Table of contents
+
+- [Run the checks](#run-the-checks)
+- [What is covered](#what-is-covered)
+- [Review checklist](#review-checklist)
+
+## Run the checks
+
+Install Git 2.28 or newer and Python 3.10 or newer. From the repository root:
+
+```text
+python tests/git_labs.py
+python tests/check_docs.py
+```
+
+On systems where Python is named python3, use that executable instead. The labs use temporary repositories, local configuration and no remote services. They do not modify your working repository.
+
+## What is covered
+
+| Lab | Expected result |
+|---|---|
+| Reset and restore | Staged, unstaged and clean states |
+| Revert | New commit restores original tree |
+| Cherry-pick | Change applied with different ancestry |
+| Merge conflict | Three index stages; abort restores tip |
+| Rerere | Previously recorded resolution reused |
+| Bisect | First bad commit identified |
+| Tags | Lightweight and annotated object types |
+| Stash | Apply restores changes and retains entry |
+
+Read the individual test methods for full setup, commands and assertions. The GitHub Actions workflow requests Linux, Windows and macOS runners. A configured workflow is not proof that tests passed: inspect the actual run results.
+
+The Markdown checker covers common inline local link paths and fenced block balance. It does not validate heading fragments, reference-style links, external URLs, HTML links or Mermaid rendering.
+
+## Review checklist
+
+- Check command prerequisites and expected state.
+- Inspect destructive commands for data-loss warnings.
+- Verify diagrams against actual Git state transitions.
+- Open references and confirm that they explain the relevant topic.
+- Review overlap and cross-links.
+- Check CI results on all three operating systems.
+- Record any untested behavior instead of assuming success.
