@@ -58,3 +58,8 @@ These resources are the most trusted and recommended when you want accurate and 
 3. GitHub Docs  
 
 ---
+
+
+## Additional guidance
+
+Topic-specific manuals: [reset](https://git-scm.com/docs/git-reset), [stash](https://git-scm.com/docs/git-stash), [rebase](https://git-scm.com/docs/git-rebase), [push](https://git-scm.com/docs/git-push), [reflog](https://git-scm.com/docs/git-reflog).
