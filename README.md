@@ -26,6 +26,7 @@ This repository focuses on **how Git actually works**, not just memorizing comma
 - [8. Contributing](#8-contributing)
 - [9. License](#9-license)
 - [10. Maintainer](#10-maintainer)
+- [GitHub tricks and developer productivity](#github-tricks-and-developer-productivity)
 - [Quality assurance and reproducible labs](#quality-assurance-and-reproducible-labs)
 
 ---
@@ -56,6 +57,7 @@ GitPractice/
 │   ├── github-markdown.md
 │   └── tickets-and-issue-tracking.md
 │
+├── github-tricks.md
 ├── gitpractice-roadmap.md
 ├── basic-commands.md
 ├── git-workflow.md
@@ -280,3 +282,7 @@ flowchart TD
 ## Quality assurance and reproducible labs
 
 [Run the automated Git exercises and documentation checks](quality-assurance.md).
+
+## GitHub tricks and developer productivity
+
+Explore [GitHub tricks](github-tricks.md) for URL transformations, search, shortcuts, CLI recipes and hosted developer tools.
