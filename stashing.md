@@ -82,7 +82,7 @@ Stash affects:
 - Working Directory
 - Staging Area
 
-Never commit history.
+Stash creates internal commits without advancing ordinary branch history.
 
 ---
 
@@ -184,7 +184,7 @@ Commit History:
 ### 10.2 After `git stash`
 ```
 Working Directory: clean
-Staging Area: empty
+Index: matches HEAD for saved tracked paths
 
 Stash Stack:
 * stash@{0} → temp.txt changes
@@ -198,7 +198,7 @@ Commit History:
 Working Directory:
 ├── temp.txt (restored)
 
-Stash Stack: empty
+Stash Stack: selected entry removed on success
 Commit History unchanged
 ```
 
@@ -278,7 +278,7 @@ git stash clear
 ### 15.2 Final Mental Model
 
 > **Stash is a temporary drawer —  
-> commits are permanent shelves.**
+> commits retained by references are more durable shelves.**
 
 <img width="500" height="659" alt="image" src="https://github.com/user-attachments/assets/b5d947be-649f-4655-b44a-03b2d5bb2f6b" />
 
