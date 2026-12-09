@@ -43,9 +43,9 @@ These videos are selected based on:
 ### 🚀 Git and GitHub Tutorial for Beginners (FreeCodeCamp)
 🔗 https://www.youtube.com/watch?v=mAFoROnOfHs  
 
-**Duration:** Short & Beginner Friendly  
+**Level:** Beginner  
 **Why recommended:**
-- One of the most popular Git tutorials
+- An introductory Git tutorial
 - Simple and easy explanation
 - Covers Git basics + GitHub workflow
 
@@ -56,7 +56,7 @@ These videos are selected based on:
 ### 🚀 Git and GitHub Tutorial (Shradha Khapra - Apna College)
 🔗 https://www.youtube.com/watch?v=Ez8F0nW6S-w  
 
-**Duration:** Beginner Friendly  
+**Level:** Beginner  
 **Why recommended:**
 - Very clear Hindi explanation
 - Perfect for students and freshers
