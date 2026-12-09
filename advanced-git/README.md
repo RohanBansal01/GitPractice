@@ -24,9 +24,16 @@ Use Git 2.28+ in Bash or Git Bash, in a new disposable directory. For local exam
 Move the current branch or detached HEAD to a target; soft retains index and working tree, mixed resets index, hard resets both and can destroy tracked edits.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Reset operation"] --> C["Inspect result and validate"]
+flowchart TD
+ H[Current tip B] --> T[Target A]
+ T --> S[Soft: index retained]
+ T --> M[Mixed: index reset]
+ T --> W[Hard: index and files reset]
 ```
+
+### Internal behavior and edge cases
+
+Use a fresh repo with initial commit A, then change example.txt and commit B. Run `git reset --soft HEAD~1`; `git diff --cached` shows B's change. Run `git reset --mixed HEAD` to unstage it without discarding the file. Hard reset is destructive and is not needed to complete this exercise. Compare `git rev-parse HEAD`, `git ls-files --stage` and `git diff`.
 
 ### Practical example
 
@@ -48,9 +55,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Restore selected paths without moving HEAD.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Restore operation"] --> C["Inspect result and validate"]
+flowchart TD
+ H[HEAD snapshot] -->|restore staged| I[Index]
+ I -->|restore default| W[Working tree]
+ H -->|restore source HEAD| W
 ```
+
+### Internal behavior and edge cases
+
+Default source is index for working-tree restoration and HEAD for staged restoration. `--staged --worktree` updates both; pathspec limits affected files. Create and stage an edit, unstage it, then inspect `git diff` before discarding anything.
 
 ### Practical example
 
@@ -72,9 +85,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Create a new commit reversing an earlier change, preserving published ancestry.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Revert operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Commit A] --> B[Commit B] --> R[Revert B: new commit]
 ```
+
+### Internal behavior and edge cases
+
+Revert computes an inverse change relative to the selected parent, not a time travel operation. Later edits can conflict. `git revert --continue` resumes after staging; `git revert --abort` abandons an active sequence. Inspect `git show HEAD`.
 
 ### Practical example
 
@@ -95,9 +112,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Apply a selected commit's change to the current branch, normally creating a new commit.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Cherry-pick operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Base] --> B[Feature fix]
+ A --> C[Main change] --> D[New commit with fix]
 ```
+
+### Internal behavior and edge cases
+
+Cherry-pick uses the selected commit and its parent to apply a change. The resulting ID usually differs because ancestry and metadata differ. `--no-commit` applies without committing; `--abort` restores the pre-sequence state. Avoid picking merge commits without identifying mainline.
 
 ### Practical example
 
@@ -118,9 +140,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Edit a sequence of unpublished commits using a todo list.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Interactive rebase operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Base] --> B[Commit one] --> C[Commit two]
+ A --> D[Combined replacement commit]
 ```
+
+### Internal behavior and edge cases
+
+Interactive rebase rewrites selected commits, not just their messages. The todo order is oldest first. Preserve a rescue branch before rewriting. Compare final trees with `git diff rescue HEAD` if no content change was intended. A merge-containing range requires special care; ordinary rebase does not preserve merge topology.
 
 ### Practical example
 
@@ -141,9 +168,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Replace the tip commit with a new commit using staged contents and optionally a new message.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Amend operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Parent] --> B[Old tip]
+ A --> C[Replacement tip]
 ```
+
+### Internal behavior and edge cases
+
+Amend uses the current index, so unrelated staged changes become part of the replacement. `git diff --cached` before amend and `git show HEAD` afterward. Use a new commit instead when the old tip is shared.
 
 ### Practical example
 
@@ -164,9 +196,16 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Remove untracked files; ignored files are excluded by default.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Clean operation"] --> C["Inspect result and validate"]
+flowchart TD
+ U[Untracked files] --> D[Dry run]
+ D --> Q{Review candidates}
+ Q -->|Approved| F[Delete selected files]
+ Q -->|Not approved| K[Keep files]
 ```
+
+### Internal behavior and edge cases
+
+`-d` includes untracked directories, `-f` authorizes deletion, `-n` previews. `-X` selects only ignored files; `-x` also includes ignored files. A dry run does not protect against changes occurring before execution.
 
 ### Practical example
 
@@ -188,9 +227,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Lightweight tags are refs; annotated tags point to tag objects containing metadata.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Tags operation"] --> C["Inspect result and validate"]
+flowchart TD
+ L[Lightweight tag ref] --> C[Commit]
+ R[Annotated tag ref] --> T[Tag object] --> C
 ```
+
+### Internal behavior and edge cases
+
+Use `git cat-file -t v1-light` and `git cat-file -t v1.0` to distinguish commit and tag objects. Annotated tags can be signed. `git push --tags` publishes all local tags, so prefer an explicit tag when releasing.
 
 ### Practical example
 
@@ -213,9 +257,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Ignore rules affect untracked paths, not files already tracked.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Ignore patterns operation"] --> C["Inspect result and validate"]
+flowchart TD
+ P[Path] --> T{Already tracked?}
+ T -->|Yes| K[Ignore does not untrack]
+ T -->|No| R[Evaluate ignore rules] --> I{Ignored?}
 ```
+
+### Internal behavior and edge cases
+
+Use `git check-ignore -v --no-index debug.log` to inspect rules even for tracked paths. Ignore rules are not security controls. Never commit secrets merely because a later ignore rule exists.
 
 ### Practical example
 
@@ -237,9 +287,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Git reads system, global and repository configuration; later scopes generally override earlier ones for single-valued settings.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Configuration operation"] --> C["Inspect result and validate"]
+flowchart TD
+ S[System] --> G[Global] --> L[Local] --> W[Worktree if enabled] --> C[Command scope]
 ```
+
+### Internal behavior and edge cases
+
+Use `git config --get user.name` to inspect effective value and `--show-origin` to identify its source. Worktree scope requires extension configuration. Command scope includes `git -c key=value`; avoid exposing sensitive config.
 
 ### Practical example
 
