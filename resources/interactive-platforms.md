@@ -13,7 +13,7 @@ These resources are highly recommended for beginners as well as developers who w
 🔗 https://learngitbranching.js.org/
 
 **Why this is useful:**
-- Best platform for understanding Git visually  
+- Visual simulator for learning Git concepts  
 - Covers branching, merging, rebasing, cherry-pick, reset, revert  
 - Includes practice exercises with real Git commands
 
