@@ -327,3 +327,8 @@ Senior behavior:
 <img width="275" height="183" alt="image" src="https://github.com/user-attachments/assets/08de94ff-42b9-44f1-9024-45df60f27628" />
 
 > A strong PR culture creates **strong teams**.
+
+
+## Additional guidance
+
+Review requirements depend on repository rulesets and branch protection. Approvals can become stale; passing checks and approval do not guarantee production safety. Avoid exposing confidential ticket or chat links. Choose merge, squash or rebase according to repository policy. See https://docs.github.com/en/pull-requests.
