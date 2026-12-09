@@ -1,0 +1,8 @@
+tests/
+scripts/
+.github/
+site-source/
+site-output/
+AGENTS.md
+DISCOVERABILITY.md
+MINTLIFY-SETUP.md
