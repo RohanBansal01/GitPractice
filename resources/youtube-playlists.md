@@ -13,7 +13,7 @@ These videos are selected based on:
 ## 🕒 Long Duration (Deep Learning Courses)
 
 ### ⭐ Git Full Course (ThePrimeagen)
-🔗 https://www.youtube.com/watch?v=rH3zE7VlIMs&t=11154s  
+🔗 https://www.youtube.com/watch?v=rH3zE7VlIMs  
 
 **Duration:** 4 hours 20 minutes  
 **Why recommended:**
@@ -26,7 +26,7 @@ These videos are selected based on:
 ---
 
 ### ⭐ Complete Git and GitHub Tutorial (Zero to Hero Master Class) - Tech with Jatin
-🔗 https://www.youtube.com/watch?v=MuZySo5lF8E&t=15541s  
+🔗 https://www.youtube.com/watch?v=MuZySo5lF8E  
 
 **Duration:** 6 hours 49 minutes 25 seconds  
 **Why recommended:**
@@ -64,3 +64,8 @@ These videos are selected based on:
 
 📌 Recommended for: **Beginners (Hindi Audience)**
 
+
+
+## Additional guidance
+
+Course availability and durations may change; check the video page for current information.
