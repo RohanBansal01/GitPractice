@@ -17,14 +17,19 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: pip install -r site-requirements.txt
-      - run: python scripts/build_site.py
-      - run: mkdocs build
-      - run: test -s site-output/sitemap.xml && test -s site-output/llms-full.txt && test -s site-output/index.html
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: python scripts/build_starlight.py
+      - run: npm install --no-audit --no-fund
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+      - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.event_name != 'pull_request'
         with:
-          path: site-output
+          path: website/dist
   deploy:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
