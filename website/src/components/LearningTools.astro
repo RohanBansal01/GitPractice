@@ -1,5 +1,5 @@
 ---
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section class="gp-tools" aria-label="Learning tools">
   <div class="gp-tool-head"><strong>Your learning space</strong><span data-progress aria-live="polite"></span></div>

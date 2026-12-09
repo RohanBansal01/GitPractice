@@ -7,7 +7,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <p class="credits">Free and open source · Maintained by Rohan Bansal · <a href="https://github.com/RohanBansal01/GitPractice">Star on GitHub</a></p>
 <script>
 
-  const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid');
+  const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
   if (blocks.length) {
     const { default: mermaid } = await import('mermaid');
     mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
@@ -17,7 +17,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       pre.dataset.diagramRendered = 'true';
       const diagram = document.createElement('div');
       diagram.className = 'mermaid';
-      diagram.textContent = pre.textContent;
+      diagram.textContent = Array.from(pre.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre.textContent;
       pre.after(diagram);
       try { await mermaid.run({nodes:[diagram]}); pre.hidden = true; const frame = pre.closest('.expressive-code'); if (frame) { frame.after(diagram); (frame as HTMLElement).hidden = true; } }
       catch { diagram.remove(); }
