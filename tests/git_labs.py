@@ -24,7 +24,7 @@ class GitLabs(unittest.TestCase):
     def git(self, *args, code=0):
         p = subprocess.run(["git", *args], cwd=self.repo, env=self.env, capture_output=True, text=True, timeout=60)
         self.assertEqual(p.returncode, code, (args, p.stdout, p.stderr))
-        return p.stdout.strip()
+        return p.stdout.rstrip("\r\n")
 
     def write(self, value, name="example.txt"):
         (self.repo / name).write_bytes((value + "\n").encode())
@@ -41,7 +41,7 @@ class GitLabs(unittest.TestCase):
         self.git("reset", "--soft", base)
         self.assertEqual(self.git("status", "--porcelain"), "M  example.txt")
         self.git("restore", "--staged", "example.txt")
-        self.assertEqual(self.git("status", "--porcelain").strip(), "M example.txt")
+        self.assertEqual(self.git("status", "--porcelain"), " M example.txt")
         self.git("restore", "example.txt")
         self.assertEqual(self.git("status", "--porcelain"), "")
 
@@ -132,6 +132,38 @@ class GitLabs(unittest.TestCase):
         self.git("stash", "apply")
         self.assertEqual((self.repo / "example.txt").read_bytes(), b"edit\n")
         self.assertNotEqual(self.git("stash", "list"), "")
+
+    def test_fast_forward(self):
+        self.git("switch", "-c", "feature")
+        tip = self.commit("feature")
+        self.git("switch", "main")
+        self.git("merge", "--ff-only", "feature")
+        self.assertEqual(self.git("rev-parse", "HEAD"), tip)
+
+    def test_reflog_recovery(self):
+        base = self.git("rev-parse", "HEAD")
+        tip = self.commit("recoverable")
+        self.git("reset", "--hard", base)
+        self.assertEqual(self.git("rev-parse", "HEAD@{1}"), tip)
+        self.git("branch", "recovered", tip)
+        self.assertEqual(self.git("rev-parse", "recovered"), tip)
+
+    def test_ignore(self):
+        self.write("*.tmp", ".gitignore")
+        self.write("temporary", "sample.tmp")
+        self.assertEqual(self.git("check-ignore", "sample.tmp"), "sample.tmp")
+
+    def test_clean_dry_run(self):
+        self.write("temporary", "sample.tmp")
+        self.assertIn("sample.tmp", self.git("clean", "-nd"))
+        self.assertTrue((self.repo / "sample.tmp").exists())
+
+    def test_detached_head(self):
+        tip = self.git("rev-parse", "HEAD")
+        self.git("switch", "--detach", tip)
+        self.git("symbolic-ref", "-q", "HEAD", code=1)
+        self.git("switch", "-c", "recovered")
+        self.assertEqual(self.git("rev-parse", "HEAD"), tip)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
