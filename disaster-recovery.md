@@ -84,7 +84,7 @@ d4e5f6 HEAD@{0}: reset: moving to d4e5f6
 a1b2c3 HEAD@{1}: commit: Add login feature
 ```
 
-Reflog is **your undo history**.
+Reflog records local ref updates when enabled; it is not a universal undo log.
 
 ---
 
@@ -101,7 +101,7 @@ Or restore branch:
 git branch recovered d4e5f6
 ```
 
-> Dangling commits aren’t lost until garbage collection.
+> A retained dangling commit may be recovered; pruning or repository damage can remove it.
 
 ---
 
@@ -137,7 +137,7 @@ git reflog --all
 # Inspect the actual recovery commit and preserve it with a recovery branch.
 ```
 
-> Always check reflog first.
+> Check status and preserve work before selecting a verified recovery point.
 
 ---
 
@@ -151,7 +151,7 @@ git branch -vv
 git reflog --all
 ```
 
-> Ensures teammates are not overwritten blindly.
+> These inspection commands help identify the problem without changing branch history.
 
 ---
 
@@ -161,7 +161,7 @@ git reflog --all
 | -------------------- | -------------------------- |
 | Moves branch pointer | Creates new commit to undo |
 | Dangerous on shared  | Usually preferred for published history    |
-| Local only           | Creates a new commit                |
+| Changes local state; later push may publish it           | Creates a new commit                |
 
 > Prefer revert for published history. Force-with-lease is a push option, not a reset option.
 
@@ -186,7 +186,7 @@ git reflog show origin/main
 # Preserve the verified candidate with a recovery branch first.
 ```
 
-> `--force-with-lease` prevents accidental overwrite next time.
+> A lease checks an expected remote ref value; implicit leases can be weakened by fetch. Remote-tracking reflogs may be absent.
 
 ---
 
@@ -196,10 +196,10 @@ git reflog show origin/main
 git fsck --lost-found
 ```
 
-* Finds dangling commits  
+* Finds dangling objects and writes recoverable contents under the Git directory's lost-found area  
 * Useful if commits are “lost” after weird operations
 
-> Only needed in extreme cases.
+> Use fsck for integrity checks or when searching for retained unreachable objects.
 
 ---
 
@@ -210,7 +210,7 @@ git show <commit-hash>
 git branch recovered <commit-hash>
 ```
 
-* Orphaned commits = commits with no branch pointing to them  
+* Unreachable commits are not reachable from the relevant roots; ancestors, tags and reflogs may retain commits  
 * Reflog + fsck = rescue toolset
 
 ---
@@ -229,12 +229,12 @@ git branch recovered <commit-hash>
 
 ## 15. Final Recovery Mental Model
 
-> **Git stores everything as objects + refs + logs.  
+> **Git stores committed snapshots as objects, with refs and optional reflogs.  
 > Commits are immutable; pointers move.  
 > Reflog and fetch are your lifelines.  
 > Reset/recover/rebase carefully, never blindly.**
 
-With this, even catastrophic mistakes are recoverable.
+These techniques improve recovery chances but cannot guarantee recovery.
 
 
 ## Recovery safety

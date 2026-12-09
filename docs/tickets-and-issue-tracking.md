@@ -411,12 +411,12 @@ Example PR template:
 
 ## 14. Ticket to PR Linking (Professional Practice)
 
-Most teams enforce a strict mapping:
+Some teams enforce a mapping such as:
 
-14.1 Ticket ID must appear in branch name  
-14.2 Ticket ID must appear in commit messages  
-14.3 Ticket ID must appear in PR title or description  
-14.4 PR must link back to ticket automatically or manually  
+14.1 Ticket ID may be required in branch name  
+14.2 Ticket ID may be required in commit messages  
+14.3 Ticket ID may be required in PR title or description  
+14.4 PR may need to link back to the ticket under team policy  
 
 This creates traceability between requirements and code.
 

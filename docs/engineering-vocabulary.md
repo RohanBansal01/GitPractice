@@ -122,8 +122,8 @@ Important:
 
 Rules:
 
-* Must stay stable  
-* Must pass CI  
+* Typically kept stable by team policy  
+* May require passing CI checks under repository rules  
 * Represents deployable state
 
 ---

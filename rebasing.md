@@ -41,7 +41,7 @@ This guide explains **Git rebasing** in depth:
 
 Instead of merging histories, Git:
 
-* Temporarily removes your commits  
+* Selects commits to replay; original objects are not immediately removed  
 * Updates your branch to latest base  
 * Re-applies your commits one by one
 
@@ -54,9 +54,9 @@ Instead of merging histories, Git:
 | Merge | Rebase |
 |-----|-------|
 | Preserves history | Rewrites history |
-| Adds merge commit | No merge commit |
+| May fast-forward or add a merge commit | Normally replays non-merge commits; merge preservation is optional |
 | Safe for shared branches | Dangerous if misused |
-| Non-linear graph | Linear history |
+| May produce linear or non-linear history | Typically linear replay |
 
 > **Merge records what happened. Rebase pretends it happened later.**
 
@@ -72,6 +72,15 @@ Instead of merging histories, Git:
 ---
 
 ## 4. Creating a Feature Branch
+
+In a fresh disposable directory (Git 2.28+, Bash/Git Bash):
+
+```bash
+git init -b main
+git config user.name "Practice"
+git config user.email "practice@example.com"
+git commit --allow-empty -m "Initial commit"
+```
 
 ```bash
 git checkout -b feature-branch
@@ -137,7 +146,7 @@ git rebase main
 * Git finds the common ancestor  
 * Temporarily removes feature commits  
 * Replays them on top of latest `main`  
-* **Commit hashes change**
+* Replayed commits generally receive new IDs; no-op rebases may preserve IDs
 
 ---
 
@@ -152,7 +161,7 @@ Internally Git does:
 4. Create NEW commits
 ```
 
-Old commits become **orphaned**.
+Old commits may become unreachable if no other refs or reflogs retain them.
 
 ---
 
@@ -202,13 +211,7 @@ Conflict occurs when:
 * Same lines  
 * Modified in both branches
 
-Example:
-
-```bash
-git rebase main
-```
-
-❌ Conflict in `feature.txt`
+For a separate reproducible conflict exercise, follow sections 3–4 of [conflicts.md](conflicts.md) in a fresh repository, then switch to feature-branch and run `git rebase main`. The conflict will be in `conflict.txt`; use that filename in the next section.
 
 ---
 
@@ -234,7 +237,7 @@ Feature branch change
 Then continue:
 
 ```bash
-git add feature.txt
+git add conflict.txt
 git rebase --continue
 ```
 
@@ -252,7 +255,7 @@ git rebase --abort
 
 * Cancels the entire rebase  
 * Restores branch to original state  
-* No history damage
+* Does not undo unrelated changes outside the rebase
 
 ---
 
@@ -300,8 +303,8 @@ Rebase can turn a **single logical conflict** into **many sequential conflicts**
 **Rule of Thumb:**
 
 * ✔ Use **merge** when branches diverged significantly  
-* ✔ Use **rebase** only for short-lived, local, clean feature branches  
-* ❌ Never rebase to “fix” collaboration problems
+* ✔ Use **rebase** when replaying commits suits the workflow and rewriting is acceptable  
+* ❌ Coordinate with collaborators before rewriting published history
 
 <img width="500" height="750" alt="image" src="https://github.com/user-attachments/assets/2c8913ea-9a93-4fe1-b127-050dcd872d07" />
 

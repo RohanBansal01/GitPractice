@@ -37,7 +37,7 @@ A **Git conflict** occurs when Git cannot automatically decide
 which changes to keep.
 
 **Typical causes:**
-- Same file edited in two branches
+- Incompatible edits to a file in two branches
 - Same lines modified differently
 - File deleted in one branch and edited in another
 
@@ -59,6 +59,17 @@ Git pauses the operation and asks **you** to resolve it.
 
 ## 3. Creating a Feature Branch
 
+Start in a new disposable directory with Git 2.28+ and Bash/Git Bash:
+
+```bash
+git init -b main
+git config user.name "Practice"
+git config user.email "practice@example.com"
+printf 'Original\n' > conflict.txt
+git add conflict.txt
+git commit -m "Initial commit"
+```
+
 ```bash
 git checkout -b feature-branch
 ```
@@ -75,7 +86,7 @@ git checkout -b feature-branch
 ### 4.1 Feature Branch Change
 
 ```bash
-echo "Feature branch change" >> conflict.txt
+printf 'Feature branch change\n' > conflict.txt
 git add conflict.txt
 git commit -m "Feature branch change"
 ```
@@ -89,7 +100,7 @@ git commit -m "Feature branch change"
 
 ```bash
 git checkout main
-echo "Main branch change" >> conflict.txt
+printf 'Main branch change\n' > conflict.txt
 git add conflict.txt
 git commit -m "Main branch change"
 ```
@@ -97,7 +108,7 @@ git commit -m "Main branch change"
 **Explanation:**
 
 * Modifies the **same file and same line**
-* Guarantees a conflict
+* Produces a content conflict in this setup with default merge behavior
 
 ---
 
@@ -149,7 +160,7 @@ git add conflict.txt
 
 **Explanation:**
 
-* Removes conflict markers
+* Stages the edited file; Git does not remove markers for you
 * Marks file as resolved
 
 ---
@@ -164,6 +175,8 @@ git commit -m "Resolved merge conflict"
 
 ### 8.2 Abort Merge
 
+Alternative to completing the merge, while it is still in progress:
+
 ```bash
 git merge --abort
 ```
@@ -171,7 +184,7 @@ git merge --abort
 **Explanation:**
 
 * `commit` finalizes merge
-* `abort` restores pre-merge state
+* `abort` attempts to restore pre-merge state; prior uncommitted edits may not be reconstructed
 
 ---
 
@@ -241,6 +254,8 @@ git commit -m "Resolve timeout conflict"
 ---
 
 ## 11. Triggering a Rebase Conflict
+
+Repeat sections 3–4 in a fresh disposable repository, stopping before the merge. Then run:
 
 ```bash
 git checkout feature-branch

@@ -1,6 +1,6 @@
 # Git Cheat Sheets 🧾
 
-This document contains the best Git cheat sheets and quick reference guides.  
+This document contains selected Git cheat sheets and quick reference guides.  
 These resources are extremely useful for revision, interviews, and daily Git usage.
 
 

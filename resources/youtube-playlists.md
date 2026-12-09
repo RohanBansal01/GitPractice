@@ -15,7 +15,7 @@ These videos are selected based on:
 ### ⭐ Git Full Course (ThePrimeagen)
 🔗 https://www.youtube.com/watch?v=rH3zE7VlIMs  
 
-**Duration:** 4 hours 20 minutes  
+**Duration:** See video page  
 **Why recommended:**
 - Highly practical Git learning
 - Teaches Git like real developers use it
@@ -28,7 +28,7 @@ These videos are selected based on:
 ### ⭐ Complete Git and GitHub Tutorial (Zero to Hero Master Class) - Tech with Jatin
 🔗 https://www.youtube.com/watch?v=MuZySo5lF8E  
 
-**Duration:** 6 hours 49 minutes 25 seconds  
+**Duration:** See video page  
 **Why recommended:**
 - Beginner-friendly explanation
 - Covers Git + GitHub end-to-end

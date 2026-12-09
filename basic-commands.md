@@ -51,7 +51,7 @@ git config --global user.email "you@example.com"
 
 **What happens?**  
 • Sets default identity, subject to repository and environment overrides  
-• Required before creating commits  
+• Git needs an author and committer identity, which may already be configured  
 
 *No repo changes yet.*
 
@@ -64,7 +64,7 @@ git init
 ```
 
 **What happens?**  
-• Creates a hidden `.git/` folder  
+• In a new ordinary non-bare repository, creates a `.git/` directory  
 • Initializes repository metadata; files remain untracked until added  
 
 ```
@@ -153,7 +153,7 @@ git diff
 Working Directory ↔ Staging Area
 ```
 
-Use it to **review changes before staging**.
+Use it to review unstaged tracked changes. `git diff --staged` compares the index with HEAD; `git diff HEAD` compares tracked working-tree content with HEAD.
 
 ---
 

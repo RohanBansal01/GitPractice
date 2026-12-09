@@ -1,6 +1,6 @@
 # Interactive Git Learning Platforms 🚀
 
-This document contains some of the best interactive platforms to learn and practice **Git** and **GitHub** concepts in a hands-on way.
+This document contains selected interactive platforms to learn and practice **Git** and **GitHub** concepts in a hands-on way.
 
 These resources are highly recommended for beginners as well as developers who want to strengthen their Git workflow skills.
 
