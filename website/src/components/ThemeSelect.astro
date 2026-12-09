@@ -2,4 +2,7 @@
 import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 ---
 <div class="theme-control"><Default /></div>
-<style>.theme-control { display:flex; align-items:center; min-width: 2.5rem; } .theme-control :global(select) { cursor:pointer; }</style>
+<style>
+.theme-control { display:flex; align-items:center; min-width: 2.5rem; border-radius: 999px; padding: .15rem .35rem; background: var(--gp-panel); border: 1px solid var(--sl-color-hairline); }
+.theme-control :global(select) { cursor:pointer; }
+</style>
