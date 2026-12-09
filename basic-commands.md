@@ -277,7 +277,7 @@ Replace angle-bracket placeholders with actual values. `git add .` stages change
 ```mermaid
 flowchart LR
  W["Working tree"] -->|git add| I["Index"] -->|git commit| C["Commit and current ref"]
- I -->|git restore --staged| W
+ H["HEAD snapshot"] -->|git restore --staged| I
 ```
 
 [Back to top](#basic-git-commands--complete-guide-mental-model-first)
