@@ -263,3 +263,13 @@ Use Git 2.23 or newer for switch examples. Fork and clone your fork before contr
 ## Advanced Git and GitHub curriculum
 
 Continue with the [68-topic advanced curriculum](advanced-curriculum.md), including daily Git, debugging, repository management, internals, GitHub workflows and production scenarios.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Start with basic commands"] --> B["Branching and collaboration"] --> C["Conflicts and recovery"] --> D["Git internals"] --> E["Advanced curriculum"]
+```
+
+[Back to top](#gitpractice-)
