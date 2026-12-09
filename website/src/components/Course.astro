@@ -1,0 +1,57 @@
+---
+const lessons = [
+{title:'Create a repository',concept:'Git stores repository metadata in a hidden .git directory. Initialize a repository before tracking files.',command:'git init',question:'Which command initializes a repository?',choices:['git status','git init','git push'],answer:1,output:'Initialized empty Git repository (simulation).'},
+{title:'Inspect your workspace',concept:'The working tree contains your files. Git status reports staged, unstaged and untracked changes.',command:'git status',question:'Which command shows the current working tree status?',choices:['git status','git log','git commit'],answer:0,output:'Untracked files: example.txt (simulation).'},
+{title:'Stage a change',concept:'The index stores the snapshot prepared for the next commit. Adding a file updates its staged content.',command:'git add example.txt',question:'Where does git add prepare changes?',choices:['Remote repository','Commit history','Staging area'],answer:2,output:'example.txt staged (simulation).'},
+{title:'Create a commit',concept:'A commit records the staged snapshot and metadata. Unstaged changes are not included by a normal commit.',command:'git commit -m "Add example"',question:'What does a normal commit record?',choices:['The staged snapshot','Every file on your computer','Remote changes'],answer:0,output:'Commit created: Add example (simulation).'},
+{title:'Read the history',concept:'Git log displays commits reachable from the selected revision, which defaults to HEAD.',command:'git log --oneline',question:'Which command displays abbreviated commit history?',choices:['git add','git log --oneline','git init'],answer:1,output:'a1b2c3d Add example (illustrative hash).'}
+];
+---
+<div class="course not-content" data-course data-lessons={JSON.stringify(lessons)}>
+  <aside class="course-outline"><p>FOUNDATIONS / COURSE 01</p><h2>Your learning path</h2><progress max="5" value="0" aria-label="Completed lessons"></progress><p data-progress>0 of 5 completed</p><nav aria-label="Course lessons">{lessons.map((l,i)=><button type="button" data-lesson={i}>{i+1}. {l.title}</button>)}</nav><a href="/GitPractice/basic-commands/">Full reference guide →</a></aside>
+  <section class="course-main" aria-label="Interactive lesson">
+    <p data-number>LESSON 01</p><h2 data-title>{lessons[0].title}</h2><p data-concept>{lessons[0].concept}</p>
+    <div class="course-terminal"><p>SIMULATED TERMINAL</p><pre><code data-command>{lessons[0].command}</code></pre><button type="button" data-run>Run simulation</button><p data-output aria-live="polite"></p></div>
+    <fieldset><legend data-question>{lessons[0].question}</legend><div data-choices></div><p data-feedback aria-live="polite"></p></fieldset>
+    <div class="course-actions"><button type="button" data-prev>Previous lesson</button><button type="button" data-next>Next lesson</button></div>
+    <p>Created by <a href="https://github.com/RohanBansal01">Rohan Bansal · @RohanBansal01</a></p>
+  </section>
+  <noscript>Enable JavaScript for interactive exercises, or use the full reference guide.</noscript>
+</div>
+<script>
+const root=document.querySelector<HTMLElement>('[data-course]');
+if(root){
+ const lessons=JSON.parse(root.dataset.lessons!);
+ const get=(s:string)=>root.querySelector<HTMLElement>(s)!;
+ let index=0;let completed=new Set<number>();
+ try{const saved=JSON.parse(localStorage.getItem('gp-course-v1')||'[]');if(Array.isArray(saved))completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length));}catch{}
+ function progress(){(get('progress') as HTMLProgressElement).value=completed.size;get('[data-progress]').textContent=completed.size+' of '+lessons.length+' completed';}
+ function render(){
+ const l=lessons[index];get('[data-number]').textContent='LESSON '+String(index+1).padStart(2,'0');get('[data-title]').textContent=l.title;get('[data-concept]').textContent=l.concept;get('[data-command]').textContent='$ '+l.command;get('[data-output]').textContent='';get('[data-question]').textContent=l.question;get('[data-feedback]').textContent='';
+ const choices=get('[data-choices]');choices.replaceChildren();l.choices.forEach((choice:string,i:number)=>{const button=document.createElement('button');button.type='button';button.textContent=choice;button.onclick=()=>{const correct=i===l.answer;get('[data-feedback]').textContent=correct?'Correct. Lesson completed.':'Not quite. Review the explanation and try again.';if(correct){completed.add(index);try{localStorage.setItem('gp-course-v1',JSON.stringify([...completed]));}catch{}progress();}};choices.append(button);});
+ root!.querySelectorAll('[data-lesson]').forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+ (get('[data-prev]') as HTMLButtonElement).disabled=index===0;(get('[data-next]') as HTMLButtonElement).disabled=index===lessons.length-1;progress();
+ }
+ root.querySelectorAll<HTMLButtonElement>('[data-lesson]').forEach((b,i)=>b.onclick=()=>{index=i;render();});
+ get('[data-run]').onclick=()=>{get('[data-output]').textContent=lessons[index].output;};
+ get('[data-prev]').onclick=()=>{if(index>0){index--;render();}};
+ get('[data-next]').onclick=()=>{if(index<lessons.length-1){index++;render();}};
+ render();
+}
+</script>
+<style>
+.course{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2.5fr);gap:1.5rem;margin-block:2rem}
+.course-outline,.course-main{border:1px solid var(--sl-color-hairline);border-radius:1.25rem;padding:clamp(1rem,3vw,2rem);background:var(--sl-color-bg-nav);min-width:0}
+.course-outline nav,.course-main fieldset{display:grid;gap:.75rem;margin-block:1rem}
+.course button{font:inherit;text-align:left;padding:.75rem 1rem;border:1px solid var(--sl-color-hairline);border-radius:.65rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer}
+.course button[aria-current=step]{background:var(--sl-color-accent-low);border-color:var(--sl-color-accent)}
+.course button:disabled{opacity:.5;cursor:default}
+.course-main h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em}
+.course-main p{line-height:1.65}
+.course-terminal{background:#10141c;color:#e5e7eb;border-radius:1rem;padding:1.25rem;margin-block:1.5rem}
+.course-terminal pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#a7f3d0}
+.course-main fieldset{border:1px solid var(--sl-color-hairline);border-radius:1rem;padding:1rem;min-width:0}
+.course-actions{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.course progress{width:100%;accent-color:var(--sl-color-accent)}
+@media(max-width:48rem){.course{grid-template-columns:1fr}}
+</style>
