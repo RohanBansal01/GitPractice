@@ -1,0 +1,9 @@
+:root { --sl-color-accent-low: #482215; --sl-color-accent: #f97342; --sl-color-accent-high: #ffd1b9; --sl-font: system-ui, sans-serif; --sl-content-width: 50rem; }
+:root[data-theme='light'] { --sl-color-accent-low: #fff0e7; --sl-color-accent: #b93819; --sl-color-accent-high: #67200e; }
+.hero { padding-block: clamp(2rem, 7vw, 6rem); }
+.hero h1 { letter-spacing: -.055em; font-weight: 800; }
+.hero .tagline { max-width: 42rem; }
+.card { border-radius: 1rem; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--sl-color-accent); transform: translateY(-2px); }
+.sl-markdown-content pre { border-radius: .75rem; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }

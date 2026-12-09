@@ -1,0 +1,21 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+export default defineConfig({
+  site: 'https://rohanbansal01.github.io',
+  base: '/GitPractice/',
+  integrations: [starlight({
+    title: 'GitPractice',
+    description: 'Learn Git and GitHub from fundamentals to production workflows.',
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/RohanBansal01/GitPractice' }],
+    customCss: ['./src/styles/custom.css'],
+    sidebar: [
+      { label: 'Start learning', items: ['gitpractice-roadmap','basic-commands','branching','git-workflow'] },
+      { label: 'Core Git', items: ['rebasing','stashing','conflicts','disaster-recovery','git-internals'] },
+      { label: 'Advanced learning', items: ['advanced-curriculum','advanced-git','debugging','repository-management','internals','github','real-world-scenarios'] },
+      { label: 'Developer toolkit', items: ['github-tricks','docs','docs/engineering-foundations','docs/engineering-vocabulary','docs/git-github-shortcuts','docs/git-tools-industry-guide','docs/github-markdown','docs/pull-request-guidelines','docs/tickets-and-issue-tracking'] },
+      { label: 'Resources', items: ['resources','resources/cheat-sheets','resources/git-tools','resources/interactive-platforms','resources/official-documentation','resources/youtube-playlists','quality-assurance'] }
+    ],
+    head: [{tag:'meta',attrs:{property:'og:type',content:'website'}}],
+    components: { Footer: './src/components/Footer.astro' }
+  })]
+});

@@ -1,0 +1,24 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+<Default />
+<p class="credits">Free and open source · Maintained by Rohan Bansal · <a href="https://github.com/RohanBansal01/GitPractice">Star on GitHub</a></p>
+<script>
+  import mermaid from 'mermaid';
+  const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid');
+  if (blocks.length) {
+    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
+    for (const block of blocks) {
+      const pre = block.closest('pre');
+      if (!pre || pre.dataset.diagramRendered) continue;
+      pre.dataset.diagramRendered = 'true';
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.textContent = pre.textContent;
+      pre.after(diagram);
+      try { await mermaid.run({nodes:[diagram]}); pre.hidden = true; }
+      catch { diagram.remove(); }
+    }
+  }
+</script>
+<style>.credits { font-size: .85rem; color: var(--sl-color-gray-3); margin-top: 2rem; }</style>
