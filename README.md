@@ -26,12 +26,25 @@ This repository focuses on **how Git actually works**, not just memorizing comma
 - [8. Contributing](#8-contributing)
 - [9. License](#9-license)
 - [10. Maintainer](#10-maintainer)
-- [GitHub tricks and developer productivity](#github-tricks-and-developer-productivity)
+- [Technical qualifications](#technical-qualifications)
+- [Advanced Git and GitHub curriculum](#advanced-git-and-github-curriculum)
+- [Visual summary](#visual-summary)
 - [Quality assurance and reproducible labs](#quality-assurance-and-reproducible-labs)
+- [GitHub tricks and developer productivity](#github-tricks-and-developer-productivity)
 
 ---
 
 ## 1. Project Overview
+
+| Learning goal | Start here |
+|---|---|
+| Fundamentals | [Basic commands](basic-commands.md) |
+| Structured study | [Roadmap](gitpractice-roadmap.md) |
+| Advanced topics | [Curriculum](advanced-curriculum.md) |
+| Production recovery | [Scenarios](real-world-scenarios/README.md) |
+| Productivity | [GitHub tricks](github-tricks.md) |
+| Automated practice | [Labs](quality-assurance.md) |
+| Professional workflows | [Engineering guides](docs/README.md) |
 
 This repository helps you:
 
@@ -48,6 +61,21 @@ This repository helps you:
 ```bash
 GitPractice/
 │
+├── .github/workflows/quality.yml
+├── advanced-git/README.md
+├── debugging/README.md
+├── repository-management/README.md
+├── internals/README.md
+├── github/README.md
+├── real-world-scenarios/README.md
+├── tests/
+│   ├── check_docs.py
+│   └── git_labs.py
+├── advanced-curriculum.md
+├── quality-assurance.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── CODE_OF_CONDUCT.md
 ├── docs/
 │   ├── pull-request-guidelines.md
 │   ├── engineering-vocabulary.md
@@ -205,7 +233,7 @@ You can also explore additional learning material here:
 
 ## 7. Features
 
-* Beginner to intermediate Git coverage
+* Beginner through advanced Git and GitHub coverage
 * Practical real-world workflows (not academic theory)
 * Git internals explained in a developer-friendly way
 * Disaster recovery scenarios to build confidence
@@ -215,7 +243,7 @@ You can also explore additional learning material here:
 
 ## 8. Contributing
 
-Contributions are welcome.
+Contributions are welcome. See [contribution guidelines](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 1. Fork the repository
 2. Create a new branch:
@@ -262,7 +290,7 @@ Git is safest when you understand how to recover, not just how to commit.
 
 ## Technical qualifications
 
-Use Git 2.23 or newer for switch examples. Fork and clone your fork before contributing if you lack write access. Pull requests are a collaboration policy, not a Git requirement. Replace sample paths and branch names with actual values.
+Use Git 2.28 or newer for the baseline labs; switch and restore require 2.23, SSH signing requires 2.34, and rebase --update-refs requires 2.38. Prefer a currently supported Git release. Fork and clone your fork before contributing if you lack write access. Pull requests are a collaboration policy, not a Git requirement. Replace sample paths and branch names with actual values.
 
 
 ## Advanced Git and GitHub curriculum
