@@ -1,6 +1,6 @@
 # YouTube Playlists & Video Courses 🎥
 
-This document contains some of the best **free YouTube video courses** to learn **Git** and **GitHub** from beginner to advanced level.
+This document contains selected **free YouTube video courses** to learn **Git** and **GitHub** from beginner to advanced level.
 
 These videos are selected based on:
 - Practical hands-on teaching
@@ -59,7 +59,7 @@ These videos are selected based on:
 **Level:** Beginner  
 **Why recommended:**
 - Very clear Hindi explanation
-- Perfect for students and freshers
+- Intended for students and early-career learners
 - Covers Git basics + GitHub practical workflow
 
 📌 Recommended for: **Beginners (Hindi Audience)**
@@ -68,4 +68,4 @@ These videos are selected based on:
 
 ## Additional guidance
 
-Course availability and durations may change; check the video page for current information.
+Check each linked video page for its current title, channel, duration and availability. Course descriptions are editorial recommendations, not independently verified metadata.
