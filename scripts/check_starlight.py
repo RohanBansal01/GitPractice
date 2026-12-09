@@ -50,3 +50,6 @@ class Assets(HTMLParser):
 for file in dist.rglob("*.html"):
     Assets().feed(file.read_text(encoding="utf-8"))
 print("Validated published stylesheet and script paths.")
+
+# Preserve the Google Search Console ownership proof across deployments.
+assert (dist / "googlec00729fd92996018.html").read_bytes() == (ROOT / "website/assets/googlec00729fd92996018.html").read_bytes()
