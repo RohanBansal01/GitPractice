@@ -42,6 +42,9 @@ jobs:
         with:
           path: website/dist
   deploy:
+    concurrency:
+      group: gitpractice-pages
+      cancel-in-progress: false
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
