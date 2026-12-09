@@ -24,9 +24,14 @@ Use Git 2.28+ in Bash or Git Bash, in a new disposable directory. For local exam
 Multiple working trees share repository objects and most refs, with separate HEAD and index.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Worktree operation"] --> C["Inspect result and validate"]
+flowchart TD
+ O[Shared object database and refs] --> A[Main worktree HEAD and index]
+ O --> B[Hotfix worktree HEAD and index]
 ```
+
+### Internal behavior and edge cases
+
+Worktree administrative metadata is separate from checked-out files. Use `git worktree prune` only for stale metadata; `git worktree remove` normally refuses dirty trees.
 
 ### Practical example
 
@@ -49,9 +54,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 A gitlink records a specific commit in another repository; .gitmodules records mapping.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Submodules operation"] --> C["Inspect result and validate"]
+flowchart TD
+ P[Parent tree] --> G[Gitlink commit ID]
+ G --> C[Child repository commit]
+ P --> M[.gitmodules mapping]
 ```
+
+### Internal behavior and edge cases
+
+A submodule checkout can be detached. Updating its files does not update the parent gitlink until staged in the parent. Verify `git submodule status`.
 
 ### Practical example
 
@@ -72,9 +83,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Import another project's history or squashed snapshot into a directory without gitlinks.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Subtree operation"] --> C["Inspect result and validate"]
+flowchart TD
+ U[Upstream history] --> I[Imported subtree]
+ I --> P[Parent repository tree]
 ```
+
+### Internal behavior and edge cases
+
+Squashed imports omit individual upstream ancestry from the integration. Keep prefix and remote documented; inspect subtree pull changes before committing.
 
 ### Practical example
 
@@ -95,9 +111,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Git LFS stores pointer files in Git and large payloads in a separate LFS service.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["LFS operation"] --> C["Inspect result and validate"]
+flowchart TD
+ C[Git commit] --> P[LFS pointer blob]
+ P --> S[LFS payload store]
 ```
+
+### Internal behavior and edge cases
+
+Use `git lfs ls-files` to inspect tracked pointers and `git lfs pull` to fetch payloads. Migration rewrites history and needs coordination. See [Git LFS](https://git-lfs.com/).
 
 ### Practical example
 
@@ -120,9 +141,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Limit available ancestry to reduce initial transfer.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Shallow clone operation"] --> C["Inspect result and validate"]
+flowchart TD
+ A[Older history] -. shallow boundary .-> B[Recent commit] --> C[Tip]
 ```
+
+### Internal behavior and edge cases
+
+Inspect `git rev-parse --is-shallow-repository`. Merge-base and blame may be limited by missing ancestry. Deepen with `git fetch --deepen=10`.
 
 ### Practical example
 
@@ -143,9 +168,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Request filtered objects and fetch missing promised objects as needed.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Partial clone operation"] --> C["Inspect result and validate"]
+flowchart TD
+ R[Remote object store] --> C[Local commits and trees]
+ R -. on demand .-> B[Missing blobs]
 ```
+
+### Internal behavior and edge cases
+
+Partial clone requires server support and a promisor remote. Checkout can fetch missing blobs; inspect configuration rather than assuming transfer savings.
 
 ### Practical example
 
@@ -166,9 +196,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Limit populated working-tree paths, not necessarily downloaded objects.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Sparse checkout operation"] --> C["Inspect result and validate"]
+flowchart TD
+ T[Full tracked tree] --> S[Sparse path selection] --> W[Populated working tree]
 ```
+
+### Internal behavior and edge cases
+
+Sparse checkout does not remove paths from history. Sparse index is a separate optimization; some tools may expand it. Disable before troubleshooting unexpected omissions.
 
 ### Practical example
 
@@ -190,9 +224,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Export tracked tree content without repository metadata.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Archive operation"] --> C["Inspect result and validate"]
+flowchart TD
+ T[Committed tree] --> F[Apply export attributes] --> Z[Archive file]
 ```
+
+### Internal behavior and edge cases
+
+Use `git archive --list` for supported formats. Verify archive contents; ignored untracked files and Git metadata are not included.
 
 ### Practical example
 
@@ -213,9 +251,14 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Path-specific attributes control normalization, diff and merge behavior.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Attributes operation"] --> C["Inspect result and validate"]
+flowchart TD
+ W[Working file] -->|clean conversion| I[Index blob]
+ I -->|checkout conversion| W
 ```
+
+### Internal behavior and edge cases
+
+Text normalization can change index bytes without changing intended text. Use `git ls-files --eol` and review renormalization in a separate commit.
 
 ### Practical example
 
@@ -238,9 +281,15 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 Executable local hooks run at defined Git events; server hooks run on server.
 
 ```mermaid
-flowchart LR
- A["Inspect repository state"] --> B["Hooks operation"] --> C["Inspect result and validate"]
+flowchart TD
+ G[Git operation] --> H[Configured hook]
+ H -->|Success| C[Continue]
+ H -->|Failure for veto hook| S[Stop]
 ```
+
+### Internal behavior and edge cases
+
+Not every hook can veto an operation. Hooks execute local code, so review trusted scripts and use CI or server enforcement for mandatory checks.
 
 ### Practical example
 
