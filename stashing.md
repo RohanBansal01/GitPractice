@@ -307,3 +307,17 @@ git stash clear
 Default stash excludes untracked and ignored files. Use git stash push -u to include untracked files, or -a to include ignored files too. The index remains populated. Stash entries are internal commits. Use git stash apply --index to attempt restoration of staged state. A conflicting pop retains the stash. Clearing all stashes is destructive; inspect and drop individual entries instead.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Tracked staged and unstaged edits"] -->|stash push| B["Stash entry"]
+ A --> C["Working tree and index reset to HEAD"]
+ B -->|apply| D["Restore changes; keep entry"]
+ B -->|successful pop| E["Restore changes; drop entry"]
+ B -->|conflicting pop| F["Resolve conflict; entry retained"]
+```
+
+[Back to top](#git-stash-)
