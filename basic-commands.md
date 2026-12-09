@@ -28,7 +28,7 @@ This document explains **basic Git commands line by line**, how they affect the 
 
 ## 1. What Git Is Tracking (Core Areas)
 
-Git always works with **three areas**:
+For ordinary snapshot workflows, distinguish **three areas**:
 
 ```
 Working Directory → Staging Area → Commit History
@@ -36,9 +36,9 @@ Working Directory → Staging Area → Commit History
 
 • **Working Directory**: Actual files on your disk  
 • **Staging Area (Index)**: Files prepared for commit  
-• **Commit History**: Snapshots stored permanently  
+• **Commit History**: Committed snapshots retained while reachable or otherwise protected  
 
-Every Git command moves changes **between these areas**.
+Some commands update these areas; inspection commands do not.
 
 ---
 
@@ -50,7 +50,7 @@ git config --global user.email "you@example.com"
 ```
 
 **What happens?**  
-• Sets identity for all future commits  
+• Sets default identity, subject to repository and environment overrides  
 • Required before creating commits  
 
 *No repo changes yet.*
@@ -65,7 +65,7 @@ git init
 
 **What happens?**  
 • Creates a hidden `.git/` folder  
-• Git starts tracking this directory  
+• Initializes repository metadata; files remain untracked until added  
 
 ```
 Working Directory: files
@@ -82,7 +82,7 @@ git status
 ```
 
 **What happens?**  
-• Shows file state transitions  
+• Shows current file state  
 • Answers: What changed? What is staged? What is untracked?  
 
 Key states:  
@@ -117,13 +117,13 @@ git commit -m "message"
 
 **What happens?**  
 • Takes staged snapshot  
-• Stores it permanently in history  
+• Creates a commit and advances HEAD  
 
 ```
 Staging Area → Commit History
 ```
 
-After commit, staging becomes empty.
+After a normal commit, the index remains populated and matches HEAD.
 
 ---
 
@@ -135,7 +135,7 @@ git log --oneline
 ```
 
 **What happens?**  
-• Displays commit DAG (history graph)  
+• Lists commits; use `git log --graph --oneline --all` for a graph  
 • Each commit = full snapshot
 
 ---
@@ -164,11 +164,11 @@ git reset <file>
 ```
 
 **What happens?**  
-• Removes file from staging  
+• Resets the index entry to HEAD, leaving the working tree unchanged  
 • Keeps file unchanged locally  
 
 ```
-Staging Area → Working Directory
+HEAD → Index (working tree unchanged)
 ```
 
 ---
@@ -184,7 +184,7 @@ git mv old new
 • File deletion/rename is staged automatically  
 • Requires commit to finalize  
 
-Git tracks **content changes**, not filenames.
+Tree objects store names, modes and object IDs; rename detection is inferred by comparing snapshots.
 
 ---
 
@@ -208,7 +208,7 @@ git show <commit>
 git reset --soft HEAD~1
 ```
 
-• Removes commit  
+• Moves HEAD to its parent; the previous commit object may remain  
 • Keeps changes staged
 
 ### 12.2 Hard Reset
@@ -217,8 +217,8 @@ git reset --soft HEAD~1
 git reset --hard HEAD~1
 ```
 
-• Removes commit  
-• Deletes changes permanently ⚠️
+• Moves HEAD to its parent; the previous commit object may remain  
+• Resets index and working tree; uncommitted tracked changes and obstructing untracked paths can be lost. Use only in a disposable repository.
 
 ---
 
@@ -229,7 +229,7 @@ Edit file
 ↓
 git diff
 ↓
-git add
+git add example.txt
 ↓
 git commit
 ↓
@@ -266,3 +266,7 @@ A timeline of snapshots
 If you understand **where your change is**, you understand Git.
 
 ---
+
+## Practice notes
+
+Replace angle-bracket placeholders with actual values. `git add .` stages changes under the current directory. `git diff --staged` compares the index to HEAD. Commit-based reset requires an existing target commit; prefer `git revert` for published history. See [git-reset](https://git-scm.com/docs/git-reset) and [git-diff](https://git-scm.com/docs/git-diff).
