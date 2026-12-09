@@ -60,7 +60,7 @@ Everything Git does touches one of these.
 
 ## 3. Git Objects (Blue)
 
-**Objects store all real data in Git.**
+**Objects store committed and staged content and history; other repository state lives outside the object database.**
 
 Located in:
 
@@ -79,6 +79,7 @@ Four fundamental object types exist (blob, tree, commit and annotated tag):
 * commit  
 * tree  
 * blob  
+* annotated tag  
 
 ---
 
@@ -87,8 +88,8 @@ Four fundamental object types exist (blob, tree, commit and annotated tag):
 A **commit object** contains:
 
 * Pointer to a tree  
-* Pointer(s) to parent commit(s)  
-* Metadata (author, message, timestamp)  
+* Zero or more parent commit IDs  
+* Metadata (author, committer, their timestamps, message)  
 
 Conceptually:
 
@@ -110,7 +111,7 @@ A **tree object** represents a directory.
 It maps:
 
 ```
-filename → blob
+filename + mode → blob (or gitlink for a submodule)
 subdir   → tree
 ```
 
@@ -136,7 +137,7 @@ This is why Git is space-efficient.
 
 ## 7. Git Refs (Red)
 
-**Refs are human-readable pointers to commit hashes.**
+**Refs name objects or refer symbolically to other refs. Branch refs point to commits.**
 
 Located in:
 
@@ -179,7 +180,7 @@ Branches are cheap because refs are cheap.
 | ----------------- | -------------- |
 | Moves             | Normally kept fixed; can be moved    |
 | Development       | Release marker |
-| Updated on commit | Fixed forever  |
+| Updated on commit | Updated explicitly, not by ordinary commits  |
 
 Tags are **anchors**.  
 Branches are **moving pointers**.
@@ -208,7 +209,7 @@ Fix immediately:
 git switch -c new-branch
 ```
 
-Otherwise, commits become unreachable.
+After leaving detached HEAD, commits without other retaining references may eventually become unreachable.
 
 ---
 
@@ -243,7 +244,7 @@ Commits aren’t lost immediately.
 Even after:
 
 ```bash
-git reset --hard
+# Example only: hard reset can discard uncommitted changes.
 ```
 
 You can recover:
@@ -253,7 +254,7 @@ git reflog
 # Inspect the reflog and preserve the verified commit before resetting.
 ```
 
-If it happened locally, **reflog knows**.
+Reflogs record local ref updates when enabled; they expire and do not record arbitrary file edits.
 
 ---
 
@@ -332,7 +333,7 @@ These rules exist **because of how Git internals work**, not because of “best 
 
 **Rule:**
 
-> You are always moving pointers, never editing history directly.  
+> History rewriting creates replacement objects and updates refs; other operations can change the index or working tree without moving refs.  
 
 This mindset prevents panic.
 
@@ -361,7 +362,7 @@ Committed snapshots may be recoverable while retained; uncommitted changes may b
 
 **Why (internals):**
 
-* Detached `HEAD` = no ref pointing to new commits  
+* Detached `HEAD` points directly to a commit rather than a branch  
 * Unreferenced commits can be garbage-collected  
 
 **Rule:**
@@ -390,12 +391,12 @@ They exist to **observe**, not modify.
 **Why (internals):**
 
 * `git fetch` downloads objects and updates refs according to refspecs  
-* No objects or refs are destroyed  
-* No working tree changes  
+* Ref updates and pruning may remove old reference values  
+* Normally leaves checked-out files unchanged  
 
 **Senior rule:**
 
-> Fetch gives you information without consequences.
+> Fetch normally avoids integration into the working tree, but changes repository state.
 
 ---
 
@@ -414,14 +415,14 @@ Always know *which refs will move* before pulling.
 
 **Why (internals):**
 
-* Plain force overwrites remote refs unconditionally  
+* Plain force requests non-fast-forward updates, subject to server policy  
 * Lease checks the remote ref state first  
 
 ```bash
 git push --force-with-lease
 ```
 
-This respects **other people’s refs**.
+A lease checks an expected value; an implicit lease can be weakened by background fetch. Coordinate rewrites.
 
 ---
 
@@ -457,7 +458,7 @@ Mental model:
 
 * Objects are garbage-collected lazily  
 * Only unreachable objects are eligible  
-* GC runs much later  
+* Pruning timing depends on configuration and maintenance commands  
 
 This is why recovery usually works.
 
@@ -482,7 +483,7 @@ Never ignore them.
 
 **Why (internals):**
 
-* Rebase rewrites commit objects  
+* Rebase creates replacement commit objects  
 * Remote refs now point to different histories  
 * Teammates’ refs diverge  
 
@@ -524,8 +525,8 @@ Most damage comes from *not knowing where pointers moved*.
 
 If you respect those five layers:
 
-* You won’t lose work  
-* You won’t break teammates  
+* You can reduce the risk of losing work  
+* You can reduce disruption to collaborators  
 * You won’t fear Git internals  
 
 You’ll **reason about Git instead of memorizing commands**.
