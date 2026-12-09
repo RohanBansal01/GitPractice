@@ -12,7 +12,7 @@ These resources are the most trusted and recommended when you want accurate and 
 **Why this is useful:**
 - Official Git documentation maintained by Git community  
 - Covers all Git commands and configurations  
-- Best reference for real-world Git usage
+- Primary reference for Git command behavior
 
 📌 Recommended for: **Intermediate → Advanced**
 
