@@ -1,3 +1,9 @@
 site-source/
 site-output/
 __pycache__/
+
+website/node_modules/
+website/dist/
+website/.astro/
+website/src/content/docs/
+website/public/
