@@ -533,3 +533,16 @@ You’ll **reason about Git instead of memorizing commands**.
 Git has four fundamental object types: blob, tree, commit and annotated tag. Trees store names, modes and object IDs. A linked worktree may have a .git file. Refs can be packed and tags can move. Detached HEAD commits are not immediately unreachable. Reflogs are local, configurable and expire. Hard reset changes index and working tree; uncommitted work may be lost. Rebase creates replacement commits. Recovery is not guaranteed.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ H["HEAD"] --> R["Branch ref"] --> C["Commit object"]
+ C --> P["Parent commit"]
+ C --> T["Root tree"] --> B["Blob"]
+ T --> S["Subtree"]
+```
+
+[Back to top](#git-internals)
