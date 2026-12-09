@@ -52,13 +52,15 @@ def main():
         parts.extend([f"\n---\nSource: {BASE}{name}\n", content])
         dest = SOURCE / ("index.md" if name == "README.md" else name)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        # Keep original Markdown links resolvable, including README links.
+        # MkDocs treats README.md as index.md; avoid duplicate home pages.
+        import re
+        content = re.sub(r"(?<=\()([^\s()]*?)README\.md(?=[)#])", r"\1index.md", content)
+        if name.endswith("/README.md"):
+            dest = dest.with_name("index.md")
         dest.write_text(content, encoding="utf-8")
-        if name == "README.md":
-            (SOURCE / name).write_text(content, encoding="utf-8")
     for name in ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "LICENSE", "llms.txt", "codemeta.json", "CITATION.cff"]:
         shutil.copyfile(ROOT / name, SOURCE / name)
-    (SOURCE / "llms-full.txt").write_text("\n".join(parts).replace("\\\n", "\n"), encoding="utf-8")
+    (SOURCE / "llms-full.txt").write_text("\n".join(parts), encoding="utf-8")
     # Project Pages robots.txt is not authoritative for the host root.
     (SOURCE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://rohanbansal01.github.io/GitPractice/sitemap.xml\n", encoding="utf-8")
     metadata = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
