@@ -205,3 +205,13 @@ git amend
 ## Technical qualifications
 
 Shell aliases require Bash or Zsh; Git config aliases work across shells. Global configuration locations vary. Undo and amend aliases can rewrite history; avoid rewriting published commits without coordination.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Choose shortcut type"] --> B["Git config alias"] --> C["Git subcommand"]
+ A --> D["Shell alias or function"] --> C
+ A --> E["GitHub web shortcut"] --> F["Browser navigation"]
+```
