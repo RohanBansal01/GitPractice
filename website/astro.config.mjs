@@ -21,6 +21,6 @@ export default defineConfig({
       { label: 'Project and community', items: ['contributing','security','code_of_conduct','discoverability','agents'] }
     ],
     head: [{tag:'meta',attrs:{property:'og:type',content:'website'}},{tag:'meta',attrs:{name:'author',content:'Rohan Bansal'}}],
-    components: { ThemeSelect: './src/components/ThemeSelect.astro', Footer: './src/components/Footer.astro' }
+    components: { ContentPanel: './src/components/ContentPanel.astro', ThemeSelect: './src/components/ThemeSelect.astro', Footer: './src/components/Footer.astro' }
   })]
 });
