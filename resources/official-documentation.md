@@ -23,7 +23,7 @@ These resources are the most trusted and recommended when you want accurate and 
 🔗 https://git-scm.com/book/en/v2
 
 **Why this is useful:**
-- The most popular Git book (official and free)  
+- A free Git book hosted on the Git website  
 - Explains Git concepts deeply with examples  
 - Covers both beginner and advanced topics
 
