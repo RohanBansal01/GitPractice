@@ -88,3 +88,8 @@ These resources are extremely useful for revision, interviews, and daily Git usa
 - Best for interview revision
 
 ---
+
+
+## Additional guidance
+
+Check command semantics against the official manual and actual repository state before using destructive commands. Cheat sheets cannot replace recovery planning.
