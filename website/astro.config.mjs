@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://rohanbansal01.github.io',
   base: '/GitPractice/',
+  build: { inlineStylesheets: 'always' },
   integrations: [starlight({
     title: 'GitPractice',
     favicon: '/GitPractice/favicon.svg',
@@ -19,7 +20,7 @@ export default defineConfig({
       { label: 'Resources', items: ['resources','resources/cheat-sheets','resources/git-tools','resources/interactive-platforms','resources/official-documentation','resources/youtube-playlists','quality-assurance'] },
       { label: 'Project and community', items: ['contributing','security','code_of_conduct','discoverability','agents'] }
     ],
-    head: [{tag:'meta',attrs:{property:'og:type',content:'website'}}],
+    head: [{tag:'meta',attrs:{property:'og:type',content:'website'}},{tag:'meta',attrs:{name:'author',content:'Rohan Bansal'}}],
     components: { ThemeSelect: './src/components/ThemeSelect.astro', Footer: './src/components/Footer.astro' }
   })]
 });

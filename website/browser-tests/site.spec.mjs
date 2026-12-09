@@ -58,3 +58,28 @@ test('root homepage retains access to the full README', async ({page}) => {
   await expect(page).toHaveURL(/\/introduction\/$/);
   await expect(page.getByRole('heading',{name:'Project Overview',exact:false}).first()).toBeVisible();
 });
+
+test('cold navigation renders styled lessons without refresh', async ({page},info) => {
+  const failures = [];
+  page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.request().resourceType()) && r.status()>=400) failures.push(r.url()+': '+r.status());});
+  page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.resourceType())) failures.push(r.url());});
+  for (const route of ['', 'basic-commands/', 'real-world-scenarios/', 'github-tricks/', 'playground/']) {
+    await page.goto(base+route);
+    await expect(page.locator('h1')).toBeVisible();
+    const style = await page.evaluate(()=>({font:getComputedStyle(document.body).fontFamily,accent:getComputedStyle(document.documentElement).getPropertyValue('--sl-color-accent').trim()}));
+    expect(style.font).not.toMatch(/^"?Times New Roman/i);
+    expect(style.accent).not.toBe('');
+    await expect(page.getByRole('link',{name:'@RohanBansal01',exact:true})).toBeVisible();
+    if(route==='real-world-scenarios/') await page.screenshot({path:info.outputPath('lesson-desktop.png'),fullPage:false});
+  }
+  expect(failures).toEqual([]);
+});
+test('homepage heading is not covered by header', async ({page})=>{
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto(base);
+    const heading=await page.locator('h1').boundingBox();
+    const header=await page.locator('header.header').boundingBox();
+    expect(heading.y).toBeGreaterThanOrEqual(header.y+header.height-1);
+  }
+});

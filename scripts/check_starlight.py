@@ -37,3 +37,16 @@ landing = (dist / "index.html").read_text(encoding="utf-8")
 assert Page(landing).h1 == 1
 for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/playground/"]:
     assert marker in landing, f"Missing landing marker: {marker}"
+
+# Validate local stylesheet and script URLs against the actual publish directory.
+from urllib.parse import urlsplit, unquote
+class Assets(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        url = a.get("src") if tag == "script" else a.get("href") if tag == "link" and a.get("rel") in ("stylesheet", "modulepreload") else None
+        if url and url.startswith("/GitPractice/"):
+            target = dist / unquote(urlsplit(url).path.removeprefix("/GitPractice/"))
+            assert target.is_file(), f"Missing published asset: {url}"
+for file in dist.rglob("*.html"):
+    Assets().feed(file.read_text(encoding="utf-8"))
+print("Validated published stylesheet and script paths.")
