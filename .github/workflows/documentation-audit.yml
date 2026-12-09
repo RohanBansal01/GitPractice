@@ -35,7 +35,7 @@ jobs:
             npx --no-install mmdc -p audit-output/puppeteer.json -i "$file" -o "${file%.mmd}.svg" || failed=1
           done
           exit "$failed"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: documentation-inventory
@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       - run: python3 tests/audit_inventory.py
       - run: python3 tests/check_external.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: external-link-results
