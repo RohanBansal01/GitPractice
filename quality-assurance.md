@@ -45,3 +45,7 @@ The Markdown checker covers common inline local link paths and fenced block bala
 - Review overlap and cross-links.
 - Check CI results on all three operating systems.
 - Record any untested behavior instead of assuming success.
+
+## Extended audit
+
+The extended documentation audit inventories fenced examples and URL candidates, renders extracted Mermaid blocks with a pinned Mermaid CLI version, and publishes artifacts. Run the external link job manually from Actions on a trusted branch. It probes selected public HTTPS hosts only; other destinations and placeholders require manual review. HTTP status is not proof of relevance or correct fragments. The inventory is regex-based and may miss complex Markdown syntax. Command examples are inventoried, not blindly executed; existing isolated labs remain the executable regression suite. Review each example's prerequisites and classify it as safe local, authenticated, destructive, platform-specific or illustrative before testing. No complete command execution or GitHub-rendering equivalence is claimed.
