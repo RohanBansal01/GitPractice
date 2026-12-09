@@ -166,28 +166,28 @@ main (HEAD)
 ### 9.2 Feature Branch Created
 
 ```
-A (main, feature-branch, HEAD)
+A (HEAD -> main, feature-branch)
 ```
+
+Both branches point to A; HEAD still refers to main until you switch.
 
 ### 9.3 Commit on Feature Branch
 
 ```
-A (main, feature-branch, HEAD)
-  *
-  | Added feature.txt
+A (main) --- B (HEAD -> feature-branch)
 ```
 
 ### 9.4 Merge into Main
 
 ```
-A --- B (main, feature-branch, HEAD)
+A --- B (HEAD -> main, feature-branch)
 ```
 
 ---
 
 ## 10. Fast-Forward vs Merge Commit
 
-These are independent examples; recreate the feature branch if you deleted it in section 7. A fast-forward requires the current tip to be an ancestor of the incoming tip.
+For a fresh fast-forward exercise, repeat sections 1–5 and stop before merging. A fast-forward requires the current tip to be an ancestor of the incoming tip.
 ### 10.1 Fast-Forward
 
 ```bash
@@ -208,6 +208,16 @@ main (HEAD)
 * Pointer just moves forward
 
 ### 10.2 Merge Commit
+
+In a separate fresh directory, repeat sections 1–5, then create an independent commit on main:
+
+```bash
+echo main > main.txt
+git add main.txt
+git commit -m "Advance main"
+git merge --no-edit feature-branch
+git log --graph --oneline --all
+```
 
 ```
 main (HEAD)
@@ -309,13 +319,30 @@ on:
 **Explanation:**
 
 * CI reduces risk but cannot guarantee defect-free production
-* Branches control deployment flow
+* Configured workflow triggers and deployment policies determine deployment flow
 
 ---
 
 ## 15. Real Merge Conflict Scenario
 
-In a fresh repository, follow sections 3–4 of [conflicts.md](conflicts.md), using config.yml with an initial timeout of 45 and divergent values of 30 on main and 60 on feature-branch. Then merge while on main.
+In a fresh disposable directory using Bash/Git Bash, run:
+
+```bash
+git init -b main
+git config user.name "Practice"
+git config user.email "practice@example.com"
+printf 'timeout: 45\n' > config.yml
+git add config.yml
+git commit -m "Initial timeout"
+git switch -c feature-branch
+printf 'timeout: 60\n' > config.yml
+git commit -am "Feature timeout"
+git switch main
+printf 'timeout: 30\n' > config.yml
+git commit -am "Main timeout"
+```
+
+Then merge while on main.
 ```bash
 git merge feature-branch
 ```
@@ -331,6 +358,8 @@ timeout: 60
 ```
 
 ### 15.1 Resolution
+
+Edit config.yml to the following content before staging:
 
 ```text
 timeout: 60
@@ -393,13 +422,13 @@ git rebase --abort
 
 * `main` → production
 * `develop` → integration
-* Best for release-heavy orgs
+* May suit teams maintaining scheduled releases and multiple supported versions
 
 ### 19.2 Trunk-Based Development
 
 * Single `main`
 * Short-lived branches
-* Best for CI/CD teams
+* May suit teams integrating frequently with reliable automated checks
 
 ---
 
