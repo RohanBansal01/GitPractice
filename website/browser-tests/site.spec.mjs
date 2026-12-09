@@ -34,3 +34,22 @@ test('mobile layout and accessibility report', async ({page}, info) => {
   await info.attach('accessibility-report',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
   console.log('Accessibility findings:',results.violations.map(v=>v.id));
 });
+
+test('premium learning page navigation and responsive layout', async ({page}, info) => {
+  await page.goto(base);
+  await page.getByRole('link',{name:'Explore the learning experience'}).click();
+  await expect(page).toHaveURL(/\/learn\/$/);
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Master Git. Build with confidence.');
+  await expect(page.locator('.gp-showcase')).toBeVisible();
+  for (const width of [320,390,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2)).toBe(true);
+  }
+  await page.screenshot({path:info.outputPath('learning-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:info.outputPath('learning-mobile.png'),fullPage:true});
+  const results = await new AxeBuilder({page}).analyze();
+  await info.attach('learning-accessibility',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
+  await page.getByRole('link',{name:'Start learning',exact:true}).click();
+  await expect(page).toHaveURL(/\/basic-commands\/$/);
+});
