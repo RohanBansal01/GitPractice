@@ -102,7 +102,7 @@ git subtree add --prefix=vendor/library library main --squash
 
 ### Verification and safety
 
-Check the command exit status and inspect `git status` and relevant refs or output. Do not continue after unexpected results. See [official manual](https://git-scm.com/docs/git-subtree).
+Check the command exit status and inspect `git status` and relevant refs or output. Do not continue after unexpected results. See [official manual](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.txt).
 
 [Back to contents](#table-of-contents)
 
