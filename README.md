@@ -1,5 +1,7 @@
 # GitPractice 📚
 
+[Open GitPractice website](https://rohanbansal01.github.io/GitPractice/) — browse the complete learning guide online.
+
 [![Git practice quality](https://github.com/RohanBansal01/GitPractice/actions/workflows/quality.yml/badge.svg?branch=master)](https://github.com/RohanBansal01/GitPractice/actions/workflows/quality.yml)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
