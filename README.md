@@ -273,3 +273,7 @@ flowchart TD
 ```
 
 [Back to top](#gitpractice-)
+
+## Quality assurance and reproducible labs
+
+[Run the automated Git exercises and documentation checks](quality-assurance.md).
