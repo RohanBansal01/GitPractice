@@ -46,7 +46,7 @@ def main():
         chunks = re.split(r"(^[ \t]*`{3,}[^\n]*\n.*?^[ \t]*`{3,}[ \t]*$)", source, flags=re.M | re.S)
         source = "".join(chunk if i % 2 else re.sub(r"\]\(([^)\s]+)\)", rewrite, chunk) for i, chunk in enumerate(chunks))
         if name == "README.md":
-            source = "\n[Explore the learning experience](/GitPractice/learn/) · [Open the interactive playground](/GitPractice/playground/)\n\n" + source
+            source = "\n[Explore the learning experience](/GitPractice/) · [Open the interactive playground](/GitPractice/playground/)\n\n" + source
         dest = DOCS / ("introduction.md" if name == "README.md" else slug(name).lower() + ".md")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps("Learn " + title + " with GitPractice, a free Git and GitHub guide.") + "\n---\n\n" + source, encoding="utf-8")
