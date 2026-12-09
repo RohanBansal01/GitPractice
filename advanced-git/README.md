@@ -310,3 +310,28 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 
 [Back to contents](#table-of-contents)
 
+
+## Reproducible reset and restore lab
+
+Run in Bash in a new empty directory. This lab creates its own commits and checks the expected state; do not run in an existing project.
+
+```bash
+set -e
+git init -b main
+git config user.name Practice
+git config user.email practice@example.invalid
+printf 'one\n' > example.txt
+git add example.txt
+git commit -m initial
+printf 'two\n' > example.txt
+git commit -am second
+git reset --soft HEAD~1
+git diff --cached --exit-code && exit 1 || test "$?" -eq 1
+git restore --staged example.txt
+git diff --cached --exit-code
+git diff --exit-code && exit 1 || test "$?" -eq 1
+git restore example.txt
+git diff --exit-code
+```
+
+Expected: soft reset leaves the second change staged; restore --staged leaves it unstaged; final restore returns the file to the index version. The last diff is empty.
