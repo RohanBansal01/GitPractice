@@ -16,8 +16,9 @@ A practical reference for discovering less obvious GitHub features. Uppercase na
 8. [CLI and API recipes](#cli-and-api-recipes)
 9. [Advanced Git productivity](#advanced-git-productivity)
 10. [Cloud development and AI](#cloud-development-and-ai)
-12. [Additional power-user recipes](#additional-power-user-recipes)
 11. [Verification and retired features](#verification-and-retired-features)
+12. [Additional power-user recipes](#additional-power-user-recipes)
+13. [Runnable examples and verification](#runnable-examples-and-verification)
 
 ## Repository URL tools
 
@@ -313,8 +314,8 @@ These examples supplement the existing sections. Check installed CLI help and fe
 | Recipe | Purpose or limitation |
 |---|---|
 | gh pr checks 123 --required | Inspect required checks; pending may return a distinct exit code |
-| gh pr diff 123 --exclude '*.lock' | Filter generated noise if supported by installed CLI |
-| gh pr checkout 123 --worktree ../review-123 | Separate review worktree on CLI versions supporting the flag |
+| gh pr diff 123 --name-only | List changed paths |
+| git worktree add --detach ../review-123 FETCH_HEAD | Separate review worktree after fetching PR head |
 | gh api 'repos/{owner}/{repo}/git/trees/master?recursive=1' | Inventory tree; check truncated flag |
 | gh api graphql -f query='{rateLimit(dryRun:true){cost}}' | Inspect query-cost behavior; dry-run is not a data fetch |
 | gh api 'users/USERNAME/ssh_signing_keys' | Inspect public signing keys, not automatic trust |
@@ -336,5 +337,28 @@ These examples supplement the existing sections. Check installed CLI help and fe
 For GitHub Markdown, try a Mermaid info block to inspect the renderer version, a math fence for equations, and a four-backtick outer fence to demonstrate nested code blocks. Compare rendered files with issue comments rather than assuming identical behavior. For profiles, use a picture element with light/dark sources and a static JSON endpoint badge. Review the current contribution eligibility rules before diagnosing missing commits.
 
 For automation, use workflow summaries, typed dispatch inputs, explicit permissions, merge_group triggers for required merge-queue checks and unique matrix artifacts. For API clients, handle 202 responses, pagination, conditional requests, secondary throttling and incomplete search results. For Codespaces, inspect core-hour consumption, storage, lifecycle hooks and retention before creating environments. For Copilot, consult current documentation for path-scoped instructions, agent setup, review setup, model retirement, billing, plugins and MCP access; these details change independently of Git releases.
+
+[Back to contents](#table-of-contents)
+
+## Runnable examples and verification
+
+| Example | Destination |
+|---|---|
+| Diff | [PR 13 diff](https://github.com/RohanBansal01/GitPractice/pull/13.diff) |
+| Patch | [PR 13 patch](https://github.com/RohanBansal01/GitPractice/pull/13.patch) |
+| Whitespace | [PR files](https://github.com/RohanBansal01/GitPractice/pull/13/files?w=1) |
+| Raw source | [README](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/README.md) |
+| Blame | [README blame](https://github.com/RohanBansal01/GitPractice/blame/master/README.md) |
+
+Search surfaces: code (`language:java symbol:ProductService`), issues (`is:issue is:open no:assignee`), PRs (`is:pr is:open review-requested:@me`), repositories (`language:java stars:>100`), commits (`repo:RohanBansal01/GitPractice merge:true`). Select the corresponding search type.
+
+```bash
+gh api repos/RohanBansal01/GitPractice --jq '{name: .name, stars: .stargazers_count}'
+gh pr diff 13 --repo RohanBansal01/GitPractice --name-only
+```
+
+Expected: repository name and numeric star count; then changed file paths. Requires authenticated CLI and network access. Optional persistent local alias: `gh alias set myprs 'pr list --author @me'`; remove with `gh alias delete myprs`.
+
+GitHub.dev is official; all other listed URL tools are independent third-party services. Authentication, retention and availability must be checked with each provider. No individual live verification date is claimed. Generated diagrams and documentation are not authoritative; inspect source. GitMCP requires a compatible client and explicitly approved access. GitIngest output can contain sensitive data even from public repos. Browser editing does not provide a Codespaces terminal. Git rebase --update-refs requires Git 2.38; SSH signing requires 2.34.
 
 [Back to contents](#table-of-contents)
