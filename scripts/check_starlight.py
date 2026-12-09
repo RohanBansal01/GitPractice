@@ -17,18 +17,23 @@ class Page(HTMLParser):
 
 dist = ROOT / "website/dist"
 for name in PATHS:
-    route = "" if name == "README.md" else slug(name).lower()
+    route = "introduction" if name == "README.md" else slug(name).lower()
     path = dist / route / "index.html"
     html = path.read_text(encoding="utf-8")
     page = Page(html)
     assert page.h1 == 1, f"{path}: expected one h1, got {page.h1}"
     assert "/GitPractice/" in page.links, f"{path}: missing home link"
-home = (dist / "index.html").read_text(encoding="utf-8")
+home = (dist / "introduction/index.html").read_text(encoding="utf-8")
 for marker in ["Project Overview", "Repository Structure", "Installation and Setup", "Table of Contents"]:
-    assert marker in home, f"README homepage missing {marker}"
+    assert marker in home, f"README introduction missing {marker}"
 print("Verified README homepage and single H1 on all learning pages.")
 
 assert (dist / "playground/index.html").is_file()
 assert (dist / "favicon.svg").is_file()
 assert (dist / "git-cheat-sheet.txt").is_file()
 assert "Interactive Git playground" in (dist / "playground/index.html").read_text(encoding="utf-8")
+
+landing = (dist / "index.html").read_text(encoding="utf-8")
+assert Page(landing).h1 == 1
+for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/playground/"]:
+    assert marker in landing, f"Missing landing marker: {marker}"
