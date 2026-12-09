@@ -58,7 +58,7 @@ def main():
         if name.endswith("/README.md"):
             dest = dest.with_name("index.md")
         dest.write_text(content, encoding="utf-8")
-    for name in ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "LICENSE", "llms.txt", "codemeta.json", "CITATION.cff"]:
+    for name in ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "DISCOVERABILITY.md", "LICENSE", "llms.txt", "codemeta.json", "CITATION.cff", "social-preview.svg"]:
         shutil.copyfile(ROOT / name, SOURCE / name)
     (SOURCE / "llms-full.txt").write_text("\n".join(parts), encoding="utf-8")
     # Project Pages robots.txt is not authoritative for the host root.
