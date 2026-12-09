@@ -68,3 +68,14 @@ Includes:
 ## Additional guidance
 
 Browse the resource guides: [Cheat sheets](cheat-sheets.md), [Git tools](git-tools.md), [Interactive platforms](interactive-platforms.md), [Official documentation](official-documentation.md), [YouTube courses](youtube-playlists.md).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Learning resources"] --> B["Official manuals"]
+ A --> C["Interactive practice"]
+ A --> D["Video courses"]
+ A --> E["Cheat sheets and tools"]
+```

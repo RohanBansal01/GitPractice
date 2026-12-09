@@ -69,3 +69,11 @@ These videos are selected based on:
 ## Additional guidance
 
 Check each linked video page for its current title, channel, duration and availability. Course descriptions are editorial recommendations, not independently verified metadata.
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Choose course by level and language"] --> B["Watch one concept"] --> C["Repeat in disposable repository"] --> D["Check command behavior in manual"] --> E["Continue course"]
+```

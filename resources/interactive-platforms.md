@@ -77,3 +77,11 @@ These resources are highly recommended for beginners as well as developers who w
 ## Additional guidance
 
 Learn Git Branching is a simulator rather than a complete Git implementation. Platform availability and features may change; use real disposable repositories to verify command behavior.
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Learn concept in simulator"] --> B["Repeat in disposable real repository"] --> C["Inspect actual refs and status"] --> D["Compare with official documentation"]
+```

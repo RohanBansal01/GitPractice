@@ -525,3 +525,12 @@ This is the foundation of how real-world engineering teams manage work.
 ## Additional guidance
 
 Priority and severity are distinct and definitions vary by organization. QA can occur throughout development. Tickets and PRs need not map one-to-one. Sprint goals are commitments, not guarantees that every selected item will finish. Kanban focuses on flow and limiting work in progress, not merely a board.
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Backlog"] --> B["Prioritize"] --> C["Implement"] --> D["Review and validate"] --> E["Done under team criteria"]
+ D -->|Needs changes| C
+```

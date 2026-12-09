@@ -270,3 +270,12 @@ This is the layer that turns developers into engineers.
 ## Technical qualifications
 
 Deployment and release are distinct: deployed functionality may remain disabled. Rollback may involve artifacts, configuration or data; Git revert alone does not roll back a running system. Database migrations may require roll-forward or a tested recovery plan. Semantic versioning applies when adopted for a declared public API.
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Requirement"] --> B["Design and implementation"] --> C["Review and testing"] --> D["Deployment"] --> E["Observe and learn"]
+ E --> A
+```

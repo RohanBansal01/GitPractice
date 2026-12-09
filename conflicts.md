@@ -346,3 +346,16 @@ feature-branch (HEAD)
 Changes to the same file need not conflict. Edit conflict markers before staging: git add marks a path resolved but does not remove markers. Merge abort may not reconstruct pre-existing edits. Start each merge or rebase conflict exercise independently with divergent edits to the same lines.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Merge divergent histories"] --> B{"Conflict?"}
+ B -->|No| C["Inspect result"]
+ B -->|Yes| D["Inspect unmerged paths"] --> E["Edit resolution"] --> F["Stage resolved paths"] --> G["Complete merge"]
+ D --> H["Abort active merge"]
+```
+
+[Back to top](#git-merge--rebase-conflicts--step-by-step)

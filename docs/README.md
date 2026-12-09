@@ -151,3 +151,13 @@ This document helps you understand **real-world engineering delivery pipelines**
 ## Technical qualifications
 
 Engineering workflows vary by team and repository policy; these guides describe common practices, not universal requirements.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Engineering documentation"] --> B["Team foundations and vocabulary"]
+ A --> C["PRs and issue tracking"]
+ A --> D["Tools, shortcuts and Markdown"]
+```

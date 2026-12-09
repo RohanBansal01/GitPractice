@@ -455,3 +455,14 @@ If you want to become strong in Git (industry-ready), focus on:
 ## Additional guidance
 
 SSH and HTTPS are both valid authentication transports. Credential helpers vary by platform. Never commit tokens or private keys; use least privilege and protect private keys with a passphrase where appropriate. Security scanning depends on platform configuration.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Choose by task"] --> B["Git client for local history"]
+ A --> C["Merge tool for conflicts"]
+ A --> D["Credential manager for authentication"]
+ A --> E["Hosting and CI tools for collaboration"]
+```

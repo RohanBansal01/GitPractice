@@ -283,3 +283,11 @@ If you speak this language, you belong in the room.
 ## Technical qualifications
 
 A branch reference can move backward or sideways. Squash merging does not preserve individual source commits in target history. Approval and passing checks reduce risk but do not guarantee deployment safety. Technical debt may be intentional or accidental.
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Issue or ticket"] --> B["Branch"] --> C["Commits"] --> D["Pull request"] --> E["Review and checks"] --> F["Integration"]
+```

@@ -243,3 +243,15 @@ These techniques improve recovery chances but cannot guarantee recovery.
 ## Recovery safety
 
 Reflog positions vary and entries expire. Inspect the actual commit with `git show` and create a recovery branch before resetting. Back up uncommitted work. Prefer revert for published history. Force-with-lease is a push option, not a reset option; background fetches can weaken implicit leases. Remote-tracking reflogs may not exist. Uncommitted edits may never have become Git objects. Recovery is not guaranteed.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Unexpected history change"] --> B["Stop destructive operations"] --> C["Inspect status, log and reflog"] --> D{"Desired commit found?"}
+ D -->|Yes| E["Create rescue branch"] --> F["Inspect and plan recovery"]
+ D -->|No| G["Check backups or other clones"]
+```
+
+[Back to top](#git-disaster-recovery)

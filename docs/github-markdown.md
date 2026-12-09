@@ -326,3 +326,13 @@ owner/repo#45
 ## Technical qualifications
 
 Example URLs are placeholders. GitHub rendering varies by context; use meaningful image alternative text. Double slashes are not Markdown comments. See [GFM specification](https://github.github.com/gfm/).
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ A["Markdown source"] --> B["GitHub renderer"] --> C["Headings and links"]
+ B --> D["Code blocks and tables"]
+ B --> E["Supported Mermaid diagrams"]
+```

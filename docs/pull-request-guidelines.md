@@ -332,3 +332,13 @@ Senior behavior:
 ## Additional guidance
 
 Review requirements depend on repository rulesets and branch protection. Approvals can become stale; passing checks and approval do not guarantee production safety. Avoid exposing confidential ticket or chat links. Choose merge, squash or rebase according to repository policy. See https://docs.github.com/en/pull-requests.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Focused branch and tests"] --> B["Open PR with context"] --> C["Review and checks"] --> D{"Requirements satisfied?"}
+ D -->|No| E["Address feedback"] --> C
+ D -->|Yes| F["Authorized merge"]
+```

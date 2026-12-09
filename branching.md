@@ -444,3 +444,19 @@ git rebase --abort
 A branch points to a commit, not an exclusive set of commits. Branch creation requires a starting commit. Switching may preserve compatible edits or refuse conflicting ones. A merge can fast-forward without creating a merge commit; use --no-ff when a merge commit is intended. Recreate deleted branches in independent exercises. Direct pushes to main are only appropriate in disposable exercises or when team policy permits.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+gitGraph
+ commit id: "A"
+ branch feature
+ checkout feature
+ commit id: "B"
+ checkout main
+ commit id: "C"
+ merge feature id: "M"
+```
+
+[Back to top](#git-branching--merging--step-by-step)
