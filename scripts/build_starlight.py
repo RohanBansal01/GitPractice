@@ -45,10 +45,13 @@ def main():
         # Do not rewrite examples inside fenced code blocks.
         chunks = re.split(r"(^[ \t]*`{3,}[^\n]*\n.*?^[ \t]*`{3,}[ \t]*$)", source, flags=re.M | re.S)
         source = "".join(chunk if i % 2 else re.sub(r"\]\(([^)\s]+)\)", rewrite, chunk) for i, chunk in enumerate(chunks))
+        if name == "README.md":
+            source = "\n[Explore the learning experience](/GitPractice/learn/) · [Open the interactive playground](/GitPractice/playground/)\n\n" + source
         dest = DOCS / ("index.md" if name == "README.md" else slug(name).lower() + ".md")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps("Learn " + title + " with GitPractice, a free Git and GitHub guide.") + "\n---\n\n" + source, encoding="utf-8")
     assert len(list(DOCS.rglob("*.md"))) == len(PATHS) + 5
+    shutil.copyfile(WEB / "home.mdx", DOCS / "learn.mdx")
     shutil.copyfile(WEB / "playground.mdx", DOCS / "playground.mdx")
     for asset in ["favicon.svg", "git-cheat-sheet.txt"]:
         shutil.copyfile(WEB / "assets" / asset, PUBLIC / asset)
