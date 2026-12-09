@@ -12,13 +12,15 @@ Enable Settings → Pages → Source → GitHub Actions before merging. After de
 
 ## Local build
 
-Install Python 3.12, then run:
+Install Python 3.12 and Node.js 22, then run:
 
 ```bash
-python -m pip install -r site-requirements.txt
-python scripts/build_site.py
-mkdocs build
-mkdocs serve
+python scripts/build_starlight.py
+cd website
+npm install
+npm run dev
+# Production build:
+npm run build
 ```
 
 The generated site contains a sitemap and consolidated llms-full.txt. The root llms.txt links to original Markdown sources. Update its index and the build inventory when adding lessons. The project-path robots.txt is informational; only the host-root robots.txt governs crawler access. GitHub controls crawling on github.com.
