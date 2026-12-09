@@ -34,7 +34,7 @@ The goal is not memorizing commands, but **understanding what Git is doing and h
 
 ### 1.2 Practice From Repo
 
-* `basic-commands.md`
+* [basic-commands.md](basic-commands.md)
 
 ### 1.3 Must-Know Commands
 
@@ -69,9 +69,9 @@ git diff
 
 ### 2.2 Practice From Repo
 
-* `branching.md`
-* `rebasing.md`
-* `conflicts.md`
+* [branching.md](branching.md)
+* [rebasing.md](rebasing.md)
+* [conflicts.md](conflicts.md)
 
 ### 2.3 Must-Know Commands
 
@@ -107,7 +107,7 @@ git cherry-pick
 
 ### 3.2 Practice From Repo
 
-* `git-workflow.md`
+* [git-workflow.md](git-workflow.md)
 
 ### 3.3 Must-Know Commands
 
@@ -121,7 +121,7 @@ git push
 ### 3.4 Senior Rules
 
 * Prefer `fetch` over blind `pull`
-* Never force-push to shared branches
+* Avoid force-pushing shared branches unless explicitly coordinated and permitted
 * Always understand what you are pushing
 
 ### 3.5 You’re Ready to Move On When
@@ -138,13 +138,13 @@ git push
 ### 4.1 Topics
 
 * `.git` directory
-* Objects (commit, tree, blob)
+* Objects (commit, tree, blob, annotated tag)
 * Refs, HEAD, detached HEAD
 * Reflog
 
 ### 4.2 Practice From Repo
 
-* `git-internals.md`
+* [git-internals.md](git-internals.md)
 
 ### 4.3 Key Insight
 
@@ -169,7 +169,7 @@ git push
 
 ### 5.2 Practice From Repo
 
-* `disaster-recovery.md`
+* [disaster-recovery.md](disaster-recovery.md)
 
 ### 5.3 Must-Know Commands
 
@@ -284,7 +284,7 @@ Contains Git cheat sheets and quick reference resources.
 > **Git is safe by design.
 > Commits are rarely lost.
 > Diagnose references, index, working tree, configuration and remote state separately.
-> If it happened locally, reflog remembers it.**
+> Reflog may retain local ref updates, but entries expire and uncommitted edits may not be recoverable.**
 
 Once this clicks, Git stops being scary.
 
