@@ -1,0 +1,9 @@
+name: Technical correction
+description: Report an inaccurate or unsafe example
+body:
+  - type: textarea
+    attributes:
+      label: File, statement and reproduction
+      description: Include Git version, OS, expected and actual result, and official references. Never include secrets.
+    validations:
+      required: true
