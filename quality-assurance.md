@@ -31,6 +31,11 @@ On systems where Python is named python3, use that executable instead. The labs 
 | Bisect | First bad commit identified by comparing the bad boundary and its classified good parent in the linear lab history |
 | Tags | Lightweight and annotated object types |
 | Stash | Apply restores changes and retains entry |
+| Fast-forward | Branch advances to feature tip |
+| Reflog recovery | Recover previous tip |
+| Ignore patterns | Match ignored file |
+| Clean dry run | Preserve untracked file |
+| Detached HEAD | Create recovery branch |
 
 Read the individual test methods for full setup, commands and assertions. The GitHub Actions workflow requests Linux, Windows and macOS runners. A configured workflow is not proof that tests passed: inspect the actual run results.
 
@@ -48,4 +53,4 @@ The Markdown checker covers common inline local link paths and fenced block bala
 
 ## Extended audit
 
-The extended documentation audit inventories fenced examples and URL candidates, renders extracted Mermaid blocks with a pinned Mermaid CLI version, and publishes artifacts. Run the external link job manually from Actions on a trusted branch. It probes selected public HTTPS hosts only; other destinations and placeholders require manual review. HTTP status is not proof of relevance or correct fragments. The inventory is regex-based and may miss complex Markdown syntax. Command examples are inventoried, not blindly executed; existing isolated labs remain the executable regression suite. Review each example's prerequisites and classify it as safe local, authenticated, destructive, platform-specific or illustrative before testing. No complete command execution or GitHub-rendering equivalence is claimed.
+External URLs, Mermaid rendering, hosted CLI examples and minimum-version compatibility still require independent verification. Do not infer these from passing local labs. Future checks should inventory examples, use an allowlisted public link probe and render diagrams without executing untrusted examples.
