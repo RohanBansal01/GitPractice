@@ -25,6 +25,7 @@ jobs:
         working-directory: website
       - run: npm run build
         working-directory: website
+      - run: python scripts/check_starlight.py
       - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.event_name != 'pull_request'

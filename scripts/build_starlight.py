@@ -26,6 +26,9 @@ def main():
         source = (ROOT / name).read_text(encoding="utf-8")
         title_match = re.search(r"^# +(.+)$", source, re.M)
         title = title_match.group(1).strip().strip("#").strip() if title_match else slug(name).replace("-", " ").title()
+        if title_match:
+            anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+            source = source[:title_match.start()] + f'<a id="{anchor}"></a>\n' + source[title_match.end():]
         def rewrite(match):
             link = match.group(1)
             parsed = urlsplit(link)
@@ -44,8 +47,6 @@ def main():
         source = "".join(chunk if i % 2 else re.sub(r"\]\(([^)\s]+)\)", rewrite, chunk) for i, chunk in enumerate(chunks))
         dest = DOCS / ("index.md" if name == "README.md" else slug(name).lower() + ".md")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if title_match:
-            source = source[:title_match.start()] + '<a id="' + re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") + '"></a>\n' + source[title_match.end():]
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps("Learn " + title + " with GitPractice, a free Git and GitHub guide.") + "\n---\n\n" + source, encoding="utf-8")
     assert len(list(DOCS.rglob("*.md"))) == len(PATHS) + 5
     for name in ["llms.txt", "llms-full.txt", "codemeta.json", "CITATION.cff", "LICENSE", "social-preview.svg"]:

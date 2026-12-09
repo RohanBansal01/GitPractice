@@ -1,0 +1,29 @@
+"""Check actual generated HTML, not merely successful compilation."""
+from html.parser import HTMLParser
+from pathlib import Path
+from build_starlight import ROOT, PATHS, slug
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.h1 = 0
+        self.links = []
+        self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "a":
+            self.links.append(dict(attrs).get("href", ""))
+
+dist = ROOT / "website/dist"
+for name in PATHS:
+    route = "" if name == "README.md" else slug(name).lower()
+    path = dist / route / "index.html"
+    html = path.read_text(encoding="utf-8")
+    page = Page(html)
+    assert page.h1 == 1, f"{path}: expected one h1, got {page.h1}"
+    assert "/GitPractice/" in page.links, f"{path}: missing home link"
+home = (dist / "index.html").read_text(encoding="utf-8")
+for marker in ["Project Overview", "Repository Structure", "Installation and Setup", "Table of Contents"]:
+    assert marker in home, f"README homepage missing {marker}"
+print("Verified README homepage and single H1 on all learning pages.")
