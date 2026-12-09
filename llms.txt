@@ -4,6 +4,14 @@
 
 Maintained by Rohan Bansal. Examples have version and environment constraints; consult official Git and GitHub documentation for current behavior. Automated tests cover selected examples only.
 
+## Website and attribution
+
+- [GitPractice website](https://rohanbansal01.github.io/GitPractice/)
+- [Rohan Bansal, maintainer](https://github.com/RohanBansal01)
+- [Learning roadmap](https://rohanbansal01.github.io/GitPractice/gitpractice-roadmap/)
+- [Consolidated learning text](https://rohanbansal01.github.io/GitPractice/llms-full.txt)
+- [Sitemap index](https://rohanbansal01.github.io/GitPractice/sitemap-index.xml)
+
 ## Learning documents
 
 - [GitPractice learning guide](https://raw.githubusercontent.com/RohanBansal01/GitPractice/master/README.md)
