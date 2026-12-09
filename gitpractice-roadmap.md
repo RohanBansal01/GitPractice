@@ -38,6 +38,8 @@ The goal is not memorizing commands, but **understanding what Git is doing and h
 
 ### 1.3 Must-Know Commands
 
+The command names in this roadmap are topics to study, not a runnable script. Consult the linked lessons for arguments and prerequisites.
+
 ```bash
 git init
 git status
