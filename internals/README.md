@@ -25,11 +25,13 @@ Objects are content-addressed by type, size and payload; loose objects are compr
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Object storage"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ P[Type size and payload] --> H[Object hash]
+ P --> Z[Compressed loose object]
 ```
+
+### Internal behavior and edge cases
+
+Object IDs include the header and payload, not the filename. SHA-1 and SHA-256 repositories differ. `git cat-file -s HEAD` reports payload size.
 
 ### Example and prerequisites
 
@@ -42,7 +44,7 @@ git cat-file -p HEAD
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-cat-file) · [Back to contents](#table-of-contents)
+[Object storage reference](https://git-scm.com/docs/git-cat-file) · [Back to contents](#table-of-contents)
 
 ## 2. Packfiles
 
@@ -50,11 +52,14 @@ Packfiles store objects compactly, potentially as deltas; pack indexes locate ob
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Packfiles"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ O[Objects] --> P[Pack entries]
+ P --> D[Optional delta representation]
+ I[Pack index] --> P
 ```
+
+### Internal behavior and edge cases
+
+Delta compression is independent of commit ancestry. `git verify-pack -v` accepts a pack index path; use an actual path from your repository.
 
 ### Example and prerequisites
 
@@ -66,7 +71,7 @@ git count-objects -vH
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/gitformat-pack) · [Back to contents](#table-of-contents)
+[Packfiles reference](https://git-scm.com/docs/gitformat-pack) · [Back to contents](#table-of-contents)
 
 ## 3. Garbage collection
 
@@ -74,11 +79,13 @@ Maintenance packs objects and may expire unreachable objects according to retent
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Garbage collection"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ R[Refs and retained reflogs] --> L[Reachable objects]
+ U[Unreachable objects] --> E[Retention policy] --> P[Eligible pruning]
 ```
+
+### Internal behavior and edge cases
+
+Unreachable does not mean immediately deleted. Avoid `--prune=now` during concurrent writes; reflog expiration and object pruning are separate policies.
 
 ### Example and prerequisites
 
@@ -90,7 +97,7 @@ git gc
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-gc) · [Back to contents](#table-of-contents)
+[Garbage collection reference](https://git-scm.com/docs/git-gc) · [Back to contents](#table-of-contents)
 
 ## 4. Refspecs
 
@@ -98,11 +105,12 @@ A refspec maps source refs to destination refs; leading plus permits non-fast-fo
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Refspecs"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ S[Remote refs heads main] -->|fetch refspec| D[Local refs remotes origin main]
 ```
+
+### Internal behavior and edge cases
+
+A wildcard refspec maps corresponding names; a negative fetch refspec excludes sources. Fetch updates remote-tracking refs rather than normally moving the checked-out branch.
 
 ### Example and prerequisites
 
@@ -114,7 +122,7 @@ git config --get-all remote.origin.fetch
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-fetch) · [Back to contents](#table-of-contents)
+[Refspecs reference](https://git-scm.com/docs/git-fetch) · [Back to contents](#table-of-contents)
 
 ## 5. Index internals
 
@@ -122,11 +130,15 @@ Index entries hold path, mode, object ID and stage. Conflicts may have stages 1 
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Index internals"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ B[Base stage 1] --> I[Unmerged index]
+ O[Ours stage 2] --> I
+ T[Theirs stage 3] --> I
+ I -->|git add resolved file| S[Stage 0]
 ```
+
+### Internal behavior and edge cases
+
+Inspect stages using `git show :1:example.txt` when present. A deletion conflict can lack a stage. Rebase ours/theirs terminology follows the replay context.
 
 ### Example and prerequisites
 
@@ -139,7 +151,7 @@ git ls-files -u
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-ls-files) · [Back to contents](#table-of-contents)
+[Index internals reference](https://git-scm.com/docs/git-ls-files) · [Back to contents](#table-of-contents)
 
 ## 6. Transfer protocols
 
@@ -147,11 +159,13 @@ Git negotiates objects and refs over transports such as HTTPS and SSH; protocol 
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Transfer protocols"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ C[Client] -->|Ref discovery and wants| S[Server]
+ S -->|Negotiated pack| C
 ```
+
+### Internal behavior and edge cases
+
+Protocol v2 separates capability advertisement and commands. Transport encryption and authentication are separate concerns; do not expose trace logs containing credentials.
 
 ### Example and prerequisites
 
@@ -163,7 +177,7 @@ git ls-remote https://github.com/RohanBansal01/GitPractice.git
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/gitprotocol-v2) · [Back to contents](#table-of-contents)
+[Transfer protocols reference](https://git-scm.com/docs/gitprotocol-v2) · [Back to contents](#table-of-contents)
 
 ## 7. Plumbing commands
 
@@ -171,11 +185,14 @@ Low-level commands expose objects and refs; porcelain commands provide user work
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Plumbing commands"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ F[File bytes] --> H[hash-object]
+ T[Tree] --> L[ls-tree]
+ C[Commit] --> P[cat-file]
 ```
+
+### Internal behavior and edge cases
+
+Use read-only plumbing first. `git update-ref` supports an expected old ID for conditional updates; incorrect ref changes can lose reachability.
 
 ### Example and prerequisites
 
@@ -189,7 +206,7 @@ git cat-file -p HEAD
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-hash-object) · [Back to contents](#table-of-contents)
+[Plumbing commands reference](https://git-scm.com/docs/git-hash-object) · [Back to contents](#table-of-contents)
 
 ## 8. Merge strategies
 
@@ -197,11 +214,15 @@ ort handles ordinary two-head merges; octopus handles multiple heads; ours strat
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Merge strategies"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ B[Base tree] --> M[Main tree]
+ B --> F[Feature tree]
+ M --> O[ort merge]
+ F --> O
 ```
+
+### Internal behavior and edge cases
+
+A strategy chooses the overall algorithm; strategy options tune it. `-s ours` discards the other tree's changes while recording ancestry, unlike `-X ours`.
 
 ### Example and prerequisites
 
@@ -213,7 +234,7 @@ git merge -s ort feature
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-merge) · [Back to contents](#table-of-contents)
+[Merge strategies reference](https://git-scm.com/docs/git-merge) · [Back to contents](#table-of-contents)
 
 ## 9. Object integrity
 
@@ -221,11 +242,15 @@ fsck checks object validity and connectivity; dangling objects are not necessari
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Object integrity"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ R[Refs] --> C[Commit] --> T[Tree] --> B[Blob]
+ F[fsck] --> C
+ F --> T
+ F --> B
 ```
+
+### Internal behavior and edge cases
+
+Connectivity and object validity are different checks. A dangling object can be normal after amend. Missing objects require investigation, not automatic pruning.
 
 ### Example and prerequisites
 
@@ -237,7 +262,7 @@ git fsck --full
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-fsck) · [Back to contents](#table-of-contents)
+[Object integrity reference](https://git-scm.com/docs/git-fsck) · [Back to contents](#table-of-contents)
 
 ## 10. Commit signing
 
@@ -245,11 +270,13 @@ Signatures attest to a commit object using a configured signing key; trust depen
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Commit signing"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ C[Commit payload] --> S[Signature]
+ S --> V[Verification using trusted key]
 ```
+
+### Internal behavior and edge cases
+
+SSH signing requires configured allowed signers for local trust verification. GitHub verified status has hosting-specific rules; a valid signature does not establish correctness.
 
 ### Example and prerequisites
 
@@ -261,5 +288,5 @@ git log --show-signature -1
 
 ### Reference
 
-[Further explanation](https://git-scm.com/docs/git-verify-commit) · [Back to contents](#table-of-contents)
+[Commit signing reference](https://git-scm.com/docs/git-verify-commit) · [Back to contents](#table-of-contents)
 

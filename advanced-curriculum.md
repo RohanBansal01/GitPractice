@@ -29,4 +29,4 @@ Use disposable repositories for local experiments and authorized sandbox reposit
 
 ## Validation status
 
-This is an initial advanced curriculum covering 68 topics. Examples have not been exhaustively executed, links and Mermaid rendering have not been independently validated, and some prerequisites require manual setup. Consult the linked official documentation before production use.
+This curriculum covers 68 topics with topic-specific diagrams and expanded technical notes. A self-contained reset and restore lab is available in the advanced daily Git chapter. Examples have not been exhaustively executed, links and Mermaid rendering have not been independently validated, and some prerequisites require manual setup. Consult the linked official documentation before production use.
