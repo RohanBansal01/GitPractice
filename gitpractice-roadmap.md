@@ -305,3 +305,13 @@ This is how real Git mastery is built.
 ## Technical qualifications
 
 Command names are study topics, not a runnable script; supply required arguments. Study stashing, restore, revert and cherry-pick in separate disposable repositories. Git has four object types including annotated tags.
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Foundations"] --> B["Branching"] --> C["Remote collaboration"] --> D["Internals"] --> E["Recovery"] --> F["Advanced curriculum"]
+```
+
+[Back to top](#gitpractice--learning-roadmap-)
