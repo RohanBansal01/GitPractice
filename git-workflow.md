@@ -271,3 +271,15 @@ These practices can increase integration risk; not all of them modify shared ref
 Fetch updates refs according to refspecs and is not universally consequence-free. Pull may fast-forward, merge or rebase depending on options and configuration. Upstream is not necessarily the push destination. Rebase unpublished commits onto shared upstream history freely; coordinate published rewrites. Force-with-lease checks an expected remote value; background fetch can undermine implicit leases. Prefer explicit expected SHA when coordinating a rewrite.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ S["Remote repository"] -->|fetch| R["Local remote-tracking ref"]
+ R -->|merge or rebase| L["Local branch"]
+ L -->|push if accepted| S
+```
+
+[Back to top](#git-remote-workflow)
