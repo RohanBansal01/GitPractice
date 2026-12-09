@@ -450,3 +450,8 @@ If you want to become strong in Git (industry-ready), focus on:
 - CI/CD basics (GitHub Actions)
 
 ---
+
+
+## Additional guidance
+
+SSH and HTTPS are both valid authentication transports. Credential helpers vary by platform. Never commit tokens or private keys; use least privilege and protect private keys with a passphrase where appropriate. Security scanning depends on platform configuration.
