@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this learning resource, please cite GitPractice."
+title: "GitPractice: Git and GitHub Learning Guide"
+type: software
+authors:
+  - given-names: Rohan
+    family-names: Bansal
+repository-code: "https://github.com/RohanBansal01/GitPractice"
+license: MIT
+keywords:
+  - Git
+  - GitHub
+  - Version control
+  - Developer education

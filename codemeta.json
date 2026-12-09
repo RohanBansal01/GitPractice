@@ -1,0 +1,27 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "GitPractice",
+  "description": "Free Git and GitHub learning guide: commands, branching, rebasing, internals, troubleshooting, GitHub tricks and hands-on labs.",
+  "codeRepository": "https://github.com/RohanBansal01/GitPractice",
+  "url": "https://github.com/RohanBansal01/GitPractice",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Rohan",
+      "familyName": "Bansal",
+      "url": "https://github.com/RohanBansal01"
+    }
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "version control",
+    "git tutorial",
+    "developer education",
+    "github tricks"
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
