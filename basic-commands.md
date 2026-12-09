@@ -160,7 +160,7 @@ Use it to **review changes before staging**.
 ## 9. Undoing Staging (`git reset`)
 
 ```bash
-git reset <file>
+git reset HEAD -- example.txt
 ```
 
 **What happens?**  
@@ -195,7 +195,7 @@ git show <commit>
 ```
 
 **What happens?**  
-• Displays exact changes introduced  
+• Displays object information; commit output normally includes a patch  
 • Useful for debugging history
 
 ---
@@ -209,7 +209,7 @@ git reset --soft HEAD~1
 ```
 
 • Moves HEAD to its parent; the previous commit object may remain  
-• Keeps changes staged
+• Preserves the existing index and working tree
 
 ### 12.2 Hard Reset
 
