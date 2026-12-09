@@ -17,14 +17,15 @@ const lesson = Astro.url.pathname !== base && !/\/(learn|playground|introduction
 </Default>
 <script>
   const studio = document.querySelector<HTMLElement>('[data-studio]');
-  const article = document.querySelector<HTMLElement>('.sl-markdown-content');
+  const article = Array.from(document.querySelectorAll<HTMLElement>('.sl-markdown-content')).find(el=>el.querySelector('h2'));
   if(studio && article){
     const controls = studio.querySelector<HTMLElement>('.studio-controls')!;
     controls.hidden=false;
     const focus=studio.querySelector<HTMLButtonElement>('[data-focus]')!;
     const step=studio.querySelector<HTMLButtonElement>('[data-step]')!;
     const status=studio.querySelector<HTMLElement>('[data-section-status]')!;
-    const headings=Array.from(article.querySelectorAll<HTMLElement>(':scope > h2'));
+    // Starlight wraps headings in anchor-link containers.
+    const headings=Array.from(article.querySelectorAll<HTMLElement>('h2')).map(h=>{let block=h;while(block.parentElement && block.parentElement!==article)block=block.parentElement;return block;});
     const groups: HTMLElement[][] = [];
     let current: HTMLElement[] | undefined;
     for(const el of Array.from(article.children) as HTMLElement[]){
