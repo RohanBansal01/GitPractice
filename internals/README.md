@@ -210,7 +210,7 @@ git cat-file -p HEAD
 
 ## 8. Merge strategies
 
-ort handles ordinary two-head merges; octopus handles multiple heads; ours strategy keeps current tree entirely.
+Git 2.34 made ort the default two-head merge strategy; use a version supporting ort for the explicit example below. ort handles ordinary two-head merges; octopus handles multiple heads; ours strategy keeps current tree entirely.
 
 ```mermaid
 flowchart TD

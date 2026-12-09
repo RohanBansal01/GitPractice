@@ -1,0 +1,57 @@
+name: Extended documentation audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**.md'
+      - 'tests/audit_inventory.py'
+      - 'tests/check_external.py'
+      - '.github/workflows/documentation-audit.yml'
+permissions:
+  contents: read
+jobs:
+  inventory-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/audit_inventory.py
+      - run: npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@11.4.2
+      - name: Render diagrams
+        shell: bash
+        run: |
+          echo '{"args":["--no-sandbox"]}' > audit-output/puppeteer.json
+          failed=0
+          for file in audit-output/diagrams/*.mmd; do
+            [ -f "$file" ] || continue
+            npx --no-install mmdc -p audit-output/puppeteer.json -i "$file" -o "${file%.mmd}.svg" || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentation-inventory
+          path: audit-output/
+  external-links:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tests/audit_inventory.py
+      - run: python3 tests/check_external.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-link-results
+          path: audit-output/external-results.json

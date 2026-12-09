@@ -320,4 +320,4 @@ flowchart TD
  B -->|conflicting pop| F["Resolve conflict; entry retained"]
 ```
 
-[Back to top](#git-stash-)
+[Back to top](#git-stash)
