@@ -63,3 +63,13 @@ These resources are the most trusted and recommended when you want accurate and 
 ## Additional guidance
 
 Topic-specific manuals: [reset](https://git-scm.com/docs/git-reset), [stash](https://git-scm.com/docs/git-stash), [rebase](https://git-scm.com/docs/git-rebase), [push](https://git-scm.com/docs/git-push), [reflog](https://git-scm.com/docs/git-reflog).
+
+
+## Visual summary
+
+```mermaid
+flowchart TD
+ A["Question about Git"] --> B["Git command manual"]
+ A --> C["Pro Git conceptual guide"]
+ D["Question about GitHub"] --> E["GitHub Docs"]
+```
