@@ -65,3 +65,10 @@ header.header {
 @media (max-width: 50rem) { .sl-markdown-content { font-size: 1rem; } .sl-container h1 { font-size: clamp(1.85rem, 8vw, 2.75rem); } }
 .sl-markdown-content pre { overflow-x:auto; }
 ::selection { background:var(--sl-color-accent-low); color:var(--sl-color-accent-high); }
+
+/* Premium reading surface, without hiding any source content. */
+.sl-markdown-content > p:first-of-type { font-size:1.18em; line-height:1.65; }
+.sl-markdown-content a { overflow-wrap:anywhere; }
+.sl-markdown-content .expressive-code { margin-block:1.4rem; }
+.sidebar-content summary { font-weight:650; }
+@media (max-width: 50rem) { .gp-actions > * { min-height:44px; display:inline-flex; align-items:center; } .sl-markdown-content table { max-width:100%; } }
