@@ -161,14 +161,14 @@ Senior expectation:
 
 ## 9. Rollbacks and Blast Radius
 
-Every change must answer:
+For changes with operational risk, consider:
 
 * How do we undo this?  
 * Who is affected if this fails?
 
 Key terms:
 
-* **Rollback** → revert safely  
+* **Rollback** → restore a known-good deployment or configuration, accounting for data compatibility  
 * **Blast radius** → scope of impact
 
 Smaller blast radius = safer system.

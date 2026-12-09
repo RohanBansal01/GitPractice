@@ -74,7 +74,7 @@ They are:
 * Content-addressed (by hash)  
 * Never edited, only added  
 
-Three types exist:
+Four fundamental object types exist (blob, tree, commit and annotated tag):
 
 * commit  
 * tree  
@@ -177,7 +177,7 @@ Branches are cheap because refs are cheap.
 
 | Branch Ref        | Tag Ref        |
 | ----------------- | -------------- |
-| Moves             | Never moves    |
+| Moves             | Normally kept fixed; can be moved    |
 | Development       | Release marker |
 | Updated on commit | Fixed forever  |
 
@@ -268,7 +268,7 @@ refs/remotes/origin/main
 Rules:
 
 * You never commit to them  
-* They update only on `git fetch`  
+* They can be updated by fetch, push and explicit ref operations  
 
 `git fetch` = update remote refs  
 `git pull` = fetch + merge/rebase  
@@ -300,7 +300,7 @@ Examples:
 * `REBASE_HEAD`  
 * `CHERRY_PICK_HEAD`  
 
-These exist **only during operations**.  
+These record operation state and may persist after interruption.  
 If Git crashes, these explain what was happening.
 
 ---
@@ -313,7 +313,7 @@ If Git crashes, these explain what was happening.
 > * config that controls behavior  
 
 You don’t “delete commits”.  
-You only lose pointers — and reflog remembers them.
+Lost references may be recoverable while reflog entries and objects remain.
 
 ---
 
@@ -343,7 +343,7 @@ This mindset prevents panic.
 **Why (internals):**
 
 * Commits still exist as objects  
-* Only refs moved  
+* Refs, index and working tree updated  
 * Reflog recorded the movement  
 
 **Correct response:**
@@ -353,7 +353,7 @@ git reflog
 # Inspect the reflog and preserve the verified commit before resetting.
 ```
 
-Reset is reversible because **objects are immutable**.
+Committed snapshots may be recoverable while retained; uncommitted changes may be lost.
 
 ---
 
@@ -379,7 +379,7 @@ This creates a **ref**, which protects the commit.
 **Why (internals):**
 
 * `origin/*` lives under `refs/remotes/`  
-* These are **read-only tracking refs**  
+* These are local remote-tracking refs  
 
 They exist to **observe**, not modify.
 
@@ -389,7 +389,7 @@ They exist to **observe**, not modify.
 
 **Why (internals):**
 
-* `git fetch` only updates remote refs  
+* `git fetch` downloads objects and updates refs according to refspecs  
 * No objects or refs are destroyed  
 * No working tree changes  
 
@@ -486,7 +486,7 @@ Never ignore them.
 * Remote refs now point to different histories  
 * Teammates’ refs diverge  
 
-Rebase is safe **only where refs are private**.
+Prefer rebasing unpublished commits; coordinate published rewrites.
 
 ---
 
@@ -494,7 +494,7 @@ Rebase is safe **only where refs are private**.
 
 **Why (internals):**
 
-* Tags never move  
+* Tags are conventionally stable but can be moved or deleted  
 * Branch refs move constantly  
 
 Releases need **immutability**, not convenience.

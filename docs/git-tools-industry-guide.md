@@ -49,7 +49,7 @@ git push origin feature/login
 
 ### 1.4 Industry truth
 
-> **Git is mandatory**. You cannot avoid this in professional projects.
+> Git is widely used, but some professional projects use other version control systems.
 
 ---
 
@@ -152,7 +152,7 @@ git status
 git log --oneline
 ```
 
-✅ **Most backend engineers use this**
+✅ **Useful for developers who prefer terminal workflows**
 
 ---
 

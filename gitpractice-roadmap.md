@@ -281,7 +281,7 @@ Contains Git cheat sheets and quick reference resources.
 
 > **Git is safe by design.
 > Commits are rarely lost.
-> Most problems are pointer problems.
+> Diagnose references, index, working tree, configuration and remote state separately.
 > If it happened locally, reflog remembers it.**
 
 Once this clicks, Git stops being scary.

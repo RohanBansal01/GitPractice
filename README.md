@@ -141,7 +141,7 @@ These documents explain:
 * How to think like a senior engineer in real-world projects
 * How to handle incidents, rollbacks, and production issues
 
-> Understanding PR reviews and engineering foundations is mandatory for real-world Git usage.
+> Understanding PR reviews and engineering foundations is useful in collaborative projects.
 
 <img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d4ffabc6-9b5f-499d-9e86-853baa9e9b7e" />
 
@@ -223,7 +223,7 @@ git checkout -b feature-name
 
 ```bash
 git status
-git add README.md # Replace with the files you actually edited.
+git add README.md
 git diff --cached
 git commit -m "Add feature"
 ```

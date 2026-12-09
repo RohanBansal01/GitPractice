@@ -67,7 +67,7 @@ Instead of merging histories, Git:
 ✔ Clean feature branch before PR  
 ✔ Keep linear commit history  
 ✔ Update feature branch with latest `main`  
-❌ Never rebase shared / pushed branches  
+❌ Avoid rewriting published commits without coordination  
 
 ---
 
@@ -101,7 +101,7 @@ git commit -m "Feature commit 2"
 
 **Explanation:**
 
-* Two commits exist only on `feature-branch`  
+* Two commits are reachable from `feature-branch`  
 * `main` remains unchanged
 
 ---
@@ -269,7 +269,7 @@ git rebase --abort
 
 ### Best Practices
 
-✔ Rebase only local feature branches  
+✔ Prefer rebasing unpublished commits  
 ✔ Rebase before PR, not after  
 ✔ Use merge for shared branches  
 ✔ Use interactive rebase for cleanup
@@ -318,7 +318,7 @@ Rebase can turn a **single logical conflict** into **many sequential conflicts**
 
 <img width="300" height="168" alt="image" src="https://github.com/user-attachments/assets/d03c5356-8b88-43e2-a5bc-66d9b3beb9e6" />
 
-> **Rebase makes history cleaner, but mistakes permanent — respect it.**
+> **Rebase can simplify history; preserve recovery references before rewriting.**
 
 
 ## Technical qualifications and practice prerequisites

@@ -19,14 +19,14 @@ This guide explains **how to work with remotes safely in a team**, so you:
 3. [Local vs Remote Branches](#3-local-vs-remote-branches)  
 4. [Remote-Tracking Branches](#4-remote-tracking-branches)  
 5. [What `git fetch` Really Does](#5-what-git-fetch-really-does)  
-6. [Why `fetch` Is Always Safe](#6-why-fetch-is-always-safe)  
+6. [What `fetch` Changes](#6-what-fetch-changes)  
 7. [What `git pull` Really Does](#7-what-git-pull-really-does)  
 8. [`pull` with Merge vs Rebase](#8-pull-with-merge-vs-rebase)  
 9. [Tracking Branches Explained](#9-tracking-branches-explained)  
 10. [Setting and Verifying Upstream](#10-setting-and-verifying-upstream)  
 11. [What `git push` Really Does](#11-what-git-push-really-does)  
 12. [Fast-Forward vs Rejected Push](#12-fast-forward-vs-rejected-push)  
-13. [Safe Force Push (`--force-with-lease`)](#13-safe-force-push---force-with-lease)  
+13. [Conditional Force Push (`--force-with-lease`)](#13-conditional-force-push---force-with-lease)  
 14. [Common Remote Workflow Mistakes](#14-common-remote-workflow-mistakes)  
 15. [Final Team-Safe Mental Model](#15-final-team-safe-mental-model)  
 
@@ -80,7 +80,7 @@ origin/feature-auth
 
 Key rule:
 
-> You commit to local branches only.
+> Commits normally advance a local branch, or detached HEAD.
 
 ---
 
@@ -92,8 +92,8 @@ Key rule:
 
 Facts:
 
-* Read-only  
-* Updated only by `git fetch`  
+* Local references maintained by Git  
+* Updated by fetch and other ref operations  
 * Never commit to them
 
 ---
@@ -114,13 +114,13 @@ Fetch is **pure observation**.
 
 ---
 
-## 6. Why `fetch` Is Always Safe
+## 6. What `fetch` Changes
 
 `git fetch`:
 
-* Never rewrites history  
-* Never causes conflicts  
-* Never changes working files  
+* May update remote-tracking refs non-fast-forward  
+* Does not normally integrate changes into the checked-out branch  
+* Normally leaves working files unchanged  
 
 **Senior rule:**
 
@@ -161,9 +161,9 @@ Meaning:
 
 * Rewrites commits  
 * Cleaner history  
-* Safe only for private branches  
+* Prefer rewriting unpublished commits  
 
-Never rebase pulled shared work.
+Avoid rewriting published commits without coordination.
 
 ---
 
@@ -235,7 +235,7 @@ Git refuses to overwrite `D`.
 
 ---
 
-## 13. Safe Force Push (`--force-with-lease`)
+## 13. Conditional Force Push (`--force-with-lease`)
 
 ```bash
 git push --force-with-lease

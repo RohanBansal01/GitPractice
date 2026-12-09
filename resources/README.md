@@ -7,7 +7,7 @@ The resources are organized into separate markdown files so you can follow them 
 ---
 
 ### 1. interactive-platforms.md
-Contains the best interactive websites to practice Git hands-on.
+Contains interactive websites to practice Git hands-on.
 
 Examples:
 - Learn Git Branching

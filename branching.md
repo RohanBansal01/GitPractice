@@ -93,7 +93,7 @@ git commit -m "Added feature.txt in feature-branch"
 
 **Explanation:**
 
-* Commit exists only on feature branch
+* Commit is reachable from feature branch; other refs may also reach it
 * `main` remains stable
 
 ---
@@ -245,7 +245,7 @@ git rebase main
 ```
 
 * Rewrites commits
-* Never rebase shared branches
+* Avoid rewriting published commits without coordination
 
 ---
 
@@ -284,7 +284,7 @@ git push origin feature/api-timeout
 
 **Key Rule:**
 
-> ❌ Never push directly to `main`
+> ❌ Follow repository policy for direct pushes to `main`
 
 ---
 
@@ -309,7 +309,7 @@ on:
 
 **Explanation:**
 
-* CI ensures broken code never reaches production
+* CI reduces risk but cannot guarantee defect-free production
 * Branches control deployment flow
 
 ---

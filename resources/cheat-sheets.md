@@ -77,7 +77,7 @@ These resources are extremely useful for revision, interviews, and daily Git usa
   * Deleted something important
   * Broken history
 
-📌 Recommended for: **Intermediate → Advanced (Must-have for real work)**
+📌 Recommended for: **Intermediate → Advanced (Useful for reference)**
 
 ---
 

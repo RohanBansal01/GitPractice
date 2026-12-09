@@ -28,7 +28,7 @@ https://git-scm.com/
 **Why this is important:**
 - Git CLI is the industry standard
 - Works everywhere (Windows, Linux, macOS)
-- Fastest and most powerful way to use Git
+- Direct access to Git commands and options
 
 **Recommended for:** Everyone
 
@@ -191,7 +191,7 @@ https://kdiff3.sourceforge.net/
 
 ## 4. IDE Git Integration Tools
 
-Most developers use Git inside IDEs because it saves time.
+IDE integrations can save time for developers who prefer graphical workflows.
 
 ---
 
@@ -262,7 +262,7 @@ https://gitlab.com/
 **Key features:**
 - Strong built-in CI/CD
 - Used heavily in DevOps environments
-- Best for private enterprise repositories
+- An option for private enterprise repositories
 
 **Recommended for:** DevOps and enterprise teams
 
