@@ -3,7 +3,7 @@ site_description: Free Git and GitHub tutorials, commands, diagrams, troubleshoo
 site_url: https://rohanbansal01.github.io/GitPractice/
 repo_url: https://github.com/RohanBansal01/GitPractice
 repo_name: RohanBansal01/GitPractice
-edit_uri: edit/master/
+edit_uri: ''
 docs_dir: site-source
 site_dir: site-output
 use_directory_urls: false
@@ -46,14 +46,14 @@ nav:
   - "advanced curriculum": advanced-curriculum.md
   - "github tricks": github-tricks.md
   - "quality assurance": quality-assurance.md
-  - "advanced git": advanced-git/README.md
-  - "debugging": debugging/README.md
-  - "repository management": repository-management/README.md
-  - "internals": internals/README.md
-  - "github": github/README.md
-  - "real world scenarios": real-world-scenarios/README.md
-  - "docs": docs/README.md
-  - "resources": resources/README.md
+  - "advanced git": advanced-git/index.md
+  - "debugging": debugging/index.md
+  - "repository management": repository-management/index.md
+  - "internals": internals/index.md
+  - "github": github/index.md
+  - "real world scenarios": real-world-scenarios/index.md
+  - "docs": docs/index.md
+  - "resources": resources/index.md
   - "docs / engineering foundations": docs/engineering-foundations.md
   - "docs / engineering vocabulary": docs/engineering-vocabulary.md
   - "docs / git github shortcuts": docs/git-github-shortcuts.md
