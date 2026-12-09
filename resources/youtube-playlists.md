@@ -38,9 +38,9 @@ These videos are selected based on:
 
 ---
 
-## ⚡ Short / Beginner Friendly Courses
+## ⚡ Beginner Friendly Courses
 
-### 🚀 Git and GitHub Tutorial for Beginners (FreeCodeCamp)
+### 🚀 Git & GitHub Crash Course for Beginners (freeCodeCamp)
 🔗 https://www.youtube.com/watch?v=mAFoROnOfHs  
 
 **Level:** Beginner  
