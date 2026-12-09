@@ -83,3 +83,18 @@ test('homepage heading is not covered by header', async ({page})=>{
     expect(heading.y).toBeGreaterThanOrEqual(header.y+header.height-1);
   }
 });
+
+test('lesson studio supports guided reading and restores full content',async ({page})=>{
+ await page.goto(base+'basic-commands/');
+ const studio=page.locator('[data-studio]').first();
+ await expect(studio).toBeVisible();
+ await studio.getByRole('button',{name:'Focus mode'}).click();
+ await expect(page.locator('body')).toHaveClass(/studio-focus/);
+ await studio.getByRole('button',{name:'Focus mode'}).click();
+ await studio.getByRole('button',{name:'Step-by-step mode'}).click();
+ await expect(page.locator('.studio-step-hidden').first()).toBeHidden();
+ await page.getByRole('button',{name:'Next section'}).click();
+ await expect(studio.locator('[data-section-status]')).toContainText('Section 2');
+ await studio.getByRole('button',{name:'Step-by-step mode'}).click();
+ await expect(page.locator('.studio-step-hidden')).toHaveCount(0);
+});
