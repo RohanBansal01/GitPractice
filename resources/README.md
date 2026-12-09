@@ -28,7 +28,7 @@ Examples:
 ---
 
 ### 3. youtube-playlists.md
-Contains the best free YouTube video courses (short + long duration) for Git and GitHub.
+Contains selected free YouTube video courses (short + long duration) for Git and GitHub.
 
 Examples:
 - FreeCodeCamp Git Course
