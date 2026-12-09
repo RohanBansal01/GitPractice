@@ -35,7 +35,7 @@ The goal is to help you think beyond commands and learn:
 - How production systems are protected
 - How senior engineers reason about changes
 
-Understanding these standards is **mandatory** for real-world Git usage.
+These standards are useful for collaborative development; policies vary by team.
 
 ---
 
@@ -128,7 +128,7 @@ Ensures your documentation looks **clean, consistent, and professional**.
 ---
 
 ### 2.7  Ticketing Workflow Guide (JIRA, Azure DevOps, ServiceNow, GitHub Issues)
-→ [ticketing-workflow-guide.md](tickets-and-issue-tracking.md)
+→ [tickets-and-issue-tracking.md](tickets-and-issue-tracking.md)
 
 A professional guide covering how companies manage software work using ticketing platforms.
 
