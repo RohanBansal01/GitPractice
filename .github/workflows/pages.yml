@@ -31,6 +31,11 @@ jobs:
         working-directory: website
       - run: npm run test:browser
         working-directory: website
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-browser-evidence
+          path: website/test-results/
       - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.event_name != 'pull_request'
@@ -50,3 +55,13 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+
+      - name: Verify deployed homepage
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsSL --max-time 30 "$SITE_URL" -o /tmp/gitpractice-home.html && grep -q 'gp-landing' /tmp/gitpractice-home.html; then exit 0; fi
+            sleep 15
+          done
+          exit 1
