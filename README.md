@@ -324,3 +324,7 @@ GitPractice is a free Git and GitHub learning resource for students and develope
 - [Citation metadata](CITATION.cff)
 - [Project metadata](codemeta.json)
 - [Publishing and discovery guide](DISCOVERABILITY.md)
+
+## Interactive practice
+
+Try the [browser-based Git playground](https://rohanbansal01.github.io/GitPractice/playground/) and [download the quick reference](https://rohanbansal01.github.io/GitPractice/git-cheat-sheet.txt). The playground is a simplified simulation, not a real Git shell. The website also supports browser-local lesson completion tracking.
