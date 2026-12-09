@@ -28,13 +28,13 @@ On systems where Python is named python3, use that executable instead. The labs 
 | Cherry-pick | Change applied with different ancestry |
 | Merge conflict | Three index stages; abort restores tip |
 | Rerere | Previously recorded resolution reused |
-| Bisect | First bad commit identified |
+| Bisect | First bad commit identified by comparing the bad boundary and its classified good parent in the linear lab history |
 | Tags | Lightweight and annotated object types |
 | Stash | Apply restores changes and retains entry |
 
 Read the individual test methods for full setup, commands and assertions. The GitHub Actions workflow requests Linux, Windows and macOS runners. A configured workflow is not proof that tests passed: inspect the actual run results.
 
-The Markdown checker covers common inline local link paths and fenced block balance. It does not validate heading fragments, reference-style links, external URLs, HTML links or Mermaid rendering.
+The Markdown checker covers common inline local link paths and fenced block balance. It reports potential heading fragment mismatches as advisory warnings using a simplified slug algorithm. Review these against GitHub rendering. It does not validate reference-style links, external URLs, HTML links or Mermaid rendering.
 
 ## Review checklist
 
