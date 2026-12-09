@@ -1,0 +1,90 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "GitPractice",
+  "colors": {
+    "primary": "#D34B27",
+    "light": "#FB923C",
+    "dark": "#B93819"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": [
+          "index",
+          "gitpractice-roadmap",
+          "basic-commands",
+          "branching",
+          "git-workflow"
+        ]
+      },
+      {
+        "group": "Core Git",
+        "pages": [
+          "rebasing",
+          "stashing",
+          "conflicts",
+          "disaster-recovery",
+          "git-internals"
+        ]
+      },
+      {
+        "group": "Advanced learning",
+        "pages": [
+          "advanced-curriculum",
+          "advanced-git/index",
+          "debugging/index",
+          "repository-management/index",
+          "internals/index",
+          "github/index",
+          "real-world-scenarios/index"
+        ]
+      },
+      {
+        "group": "Developer toolkit",
+        "pages": [
+          "github-tricks",
+          "docs/index",
+          "docs/engineering-foundations",
+          "docs/engineering-vocabulary",
+          "docs/git-github-shortcuts",
+          "docs/git-tools-industry-guide",
+          "docs/github-markdown",
+          "docs/pull-request-guidelines",
+          "docs/tickets-and-issue-tracking"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
+          "resources/index",
+          "resources/cheat-sheets",
+          "resources/git-tools",
+          "resources/interactive-platforms",
+          "resources/official-documentation",
+          "resources/youtube-playlists",
+          "quality-assurance"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/RohanBansal01/GitPractice"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Star on GitHub",
+      "href": "https://github.com/RohanBansal01/GitPractice"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/RohanBansal01/GitPractice"
+    }
+  }
+}
