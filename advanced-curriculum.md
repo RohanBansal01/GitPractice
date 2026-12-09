@@ -30,3 +30,7 @@ Use disposable repositories for local experiments and authorized sandbox reposit
 ## Validation status
 
 This curriculum covers 68 topics with topic-specific diagrams and expanded technical notes. A self-contained reset and restore lab is available in the advanced daily Git chapter. Examples have not been exhaustively executed, links and Mermaid rendering have not been independently validated, and some prerequisites require manual setup. Consult the linked official documentation before production use.
+
+## Automated practice
+
+See [quality assurance](quality-assurance.md) for eight isolated Git labs and the scope of automated checks.
