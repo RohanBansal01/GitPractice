@@ -271,3 +271,10 @@ All of these break **shared refs**.
 > Fetch to observe.  
 > Merge or rebase consciously.  
 > Push only when history is safe.**
+
+
+## Technical qualifications and practice prerequisites
+
+Fetch updates refs according to refspecs and is not universally consequence-free. Pull may fast-forward, merge or rebase depending on options and configuration. Upstream is not necessarily the push destination. Rebase unpublished commits onto shared upstream history freely; coordinate published rewrites. Force-with-lease checks an expected remote value; background fetch can undermine implicit leases. Prefer explicit expected SHA when coordinating a rewrite.
+
+Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
