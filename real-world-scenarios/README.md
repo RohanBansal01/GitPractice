@@ -31,10 +31,7 @@ Preserve the commit with a temporary branch, cherry-pick onto intended branch, t
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Wrong branch commit"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Wrong branch tip"] --> N1["Rescue ref"] --> N2["Cherry-pick on intended branch"] --> N3["Undo original safely"]
 ```
 
 ### Example and prerequisites
@@ -47,7 +44,7 @@ git branch rescue HEAD
 
 ### Reference
 
-[Further explanation](../advanced-git/README.md) · [Back to contents](#table-of-contents)
+[Wrong branch commit reference](../advanced-git/README.md#4-cherry-pick) · [Back to contents](#table-of-contents)
 
 ## 2. Pushed credentials
 
@@ -55,10 +52,7 @@ Revoke or rotate immediately, assess access logs and notify security owners.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Pushed credentials"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Credential exposed"] --> N1["Revoke or rotate"] --> N2["Investigate access"] --> N3["Coordinate cleanup"]
 ```
 
 ### Example and prerequisites
@@ -71,7 +65,7 @@ git log --all --oneline
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [Back to contents](#table-of-contents)
+[Pushed credentials reference](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [Back to contents](#table-of-contents)
 
 ## 3. Wrong pull request merge
 
@@ -79,10 +73,7 @@ Identify merge method and actual commits; coordinate a reviewed revert.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Wrong pull request merge"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Wrong integration"] --> N1["Identify merge method"] --> N2["Review inverse change"] --> N3["Test revert PR"]
 ```
 
 ### Example and prerequisites
@@ -95,7 +86,7 @@ git show --no-patch --pretty=raw HEAD
 
 ### Reference
 
-[Further explanation](../advanced-git/README.md) · [Back to contents](#table-of-contents)
+[Wrong pull request merge reference](../advanced-git/README.md#3-revert) · [Back to contents](#table-of-contents)
 
 ## 4. Accidental force push
 
@@ -103,10 +94,7 @@ Stop concurrent updates, find old tip in trusted clones or reflogs, preserve it.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Accidental force push"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Remote tip overwritten"] --> N1["Locate previous tip"] --> N2["Preserve rescue ref"] --> N3["Coordinate conditional restoration"]
 ```
 
 ### Example and prerequisites
@@ -119,7 +107,7 @@ git reflog --all
 
 ### Reference
 
-[Further explanation](../disaster-recovery.md) · [Back to contents](#table-of-contents)
+[Accidental force push reference](../disaster-recovery.md) · [Back to contents](#table-of-contents)
 
 ## 5. Release bug fix
 
@@ -127,10 +115,7 @@ Cherry-pick a verified fix onto a release branch and run release-specific tests.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Release bug fix"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Fix commit"] --> N1["Inspect dependencies"] --> N2["Cherry-pick to release"] --> N3["Run release tests"]
 ```
 
 ### Example and prerequisites
@@ -143,7 +128,7 @@ git cherry-pick -x FIX_SHA
 
 ### Reference
 
-[Further explanation](../advanced-git/README.md) · [Back to contents](#table-of-contents)
+[Release bug fix reference](../advanced-git/README.md#4-cherry-pick) · [Back to contents](#table-of-contents)
 
 ## 6. PR review updates
 
@@ -151,10 +136,7 @@ Make focused changes on the PR head branch, test and push.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["PR review updates"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Reviewer feedback"] --> N1["Edit PR branch"] --> N2["Test and commit"] --> N3["Push and request review"]
 ```
 
 ### Example and prerequisites
@@ -168,7 +150,7 @@ git diff
 
 ### Reference
 
-[Further explanation](../docs/pull-request-guidelines.md) · [Back to contents](#table-of-contents)
+[PR review updates reference](../docs/pull-request-guidelines.md) · [Back to contents](#table-of-contents)
 
 ## 7. Messy commits
 
@@ -176,10 +158,7 @@ Use interactive rebase only when rewriting is acceptable.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Messy commits"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Messy unpublished history"] --> N1["Preserve old tip"] --> N2["Interactive rebase"] --> N3["Compare final trees"]
 ```
 
 ### Example and prerequisites
@@ -192,7 +171,7 @@ git rebase -i HEAD~3
 
 ### Reference
 
-[Further explanation](../advanced-git/README.md) · [Back to contents](#table-of-contents)
+[Messy commits reference](../advanced-git/README.md#5-interactive-rebase) · [Back to contents](#table-of-contents)
 
 ## 8. Long-running feature
 
@@ -200,10 +179,7 @@ Fetch, inspect divergence, choose merge or rebase based on policy.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Long-running feature"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Divergent feature"] --> N1["Fetch and inspect"] --> N2["Merge or rebase"] --> N3["Resolve and test"]
 ```
 
 ### Example and prerequisites
@@ -217,7 +193,7 @@ git log --left-right --oneline HEAD...origin/main
 
 ### Reference
 
-[Further explanation](../conflicts.md) · [Back to contents](#table-of-contents)
+[Long-running feature reference](../conflicts.md) · [Back to contents](#table-of-contents)
 
 ## 9. Production regression
 
@@ -225,10 +201,7 @@ Reproduce failure and bisect between known good and bad revisions.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Production regression"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Regression"] --> N1["Known good and bad"] --> N2["Bisect with tests"] --> N3["Confirm culprit"]
 ```
 
 ### Example and prerequisites
@@ -241,7 +214,7 @@ git bisect start
 
 ### Reference
 
-[Further explanation](../debugging/README.md) · [Back to contents](#table-of-contents)
+[Production regression reference](../debugging/README.md#1-bisect) · [Back to contents](#table-of-contents)
 
 ## 10. Multiple release branches
 
@@ -249,10 +222,7 @@ Track supported versions and backport minimal fixes with tests.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Multiple release branches"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Supported releases"] --> N1["Select fix"] --> N2["Backport independently"] --> N3["Validate each version"]
 ```
 
 ### Example and prerequisites
@@ -265,7 +235,7 @@ git branch -a
 
 ### Reference
 
-[Further explanation](../branching.md) · [Back to contents](#table-of-contents)
+[Multiple release branches reference](../branching.md) · [Back to contents](#table-of-contents)
 
 ## 11. Urgent hotfix
 
@@ -273,10 +243,7 @@ Use separate worktree to preserve unfinished feature edits.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Urgent hotfix"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Unfinished feature"] --> N1["Separate worktree"] --> N2["Hotfix and test"] --> N3["Open reviewed PR"]
 ```
 
 ### Example and prerequisites
@@ -289,7 +256,7 @@ git worktree add -b urgent-fix ../urgent-fix main
 
 ### Reference
 
-[Further explanation](../repository-management/README.md) · [Back to contents](#table-of-contents)
+[Urgent hotfix reference](../repository-management/README.md#1-worktree) · [Back to contents](#table-of-contents)
 
 ## 12. Synchronize fork
 
@@ -297,10 +264,7 @@ Fetch upstream and fast-forward local main when possible.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Synchronize fork"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Upstream ref"] --> N1["Fetch"] --> N2["Fast-forward fork main"] --> N3["Push to fork"]
 ```
 
 ### Example and prerequisites
@@ -315,7 +279,7 @@ git merge --ff-only upstream/main
 
 ### Reference
 
-[Further explanation](../git-workflow.md) · [Back to contents](#table-of-contents)
+[Synchronize fork reference](../git-workflow.md) · [Back to contents](#table-of-contents)
 
 ## 13. Sensitive history cleanup
 
@@ -323,10 +287,7 @@ Rotate secrets first; coordinate history rewriting using approved tooling and ho
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Sensitive history cleanup"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Secret in history"] --> N1["Rotate first"] --> N2["Coordinate rewrite"] --> N3["Verify and clean clones"]
 ```
 
 ### Example and prerequisites
@@ -339,7 +300,7 @@ git log --all --oneline
 
 ### Reference
 
-[Further explanation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [Back to contents](#table-of-contents)
+[Sensitive history cleanup reference](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [Back to contents](#table-of-contents)
 
 ## 14. Line endings
 
@@ -347,10 +308,7 @@ Use agreed attributes to normalize text consistently across platforms.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Line endings"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Mixed line endings"] --> N1["Inspect index"] --> N2["Agree attributes"] --> N3["Review normalization"]
 ```
 
 ### Example and prerequisites
@@ -363,7 +321,7 @@ git ls-files --eol
 
 ### Reference
 
-[Further explanation](../repository-management/README.md) · [Back to contents](#table-of-contents)
+[Line endings reference](../repository-management/README.md#9-attributes) · [Back to contents](#table-of-contents)
 
 ## 15. Interrupted rebase
 
@@ -371,10 +329,7 @@ Inspect operation state and resolve, continue or abort.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Interrupted rebase"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Active rebase"] --> N1["Inspect status"] --> N2["Resolve or abort"] --> N3["Verify final history"]
 ```
 
 ### Example and prerequisites
@@ -387,7 +342,7 @@ git status
 
 ### Reference
 
-[Further explanation](../rebasing.md) · [Back to contents](#table-of-contents)
+[Interrupted rebase reference](../rebasing.md) · [Back to contents](#table-of-contents)
 
 ## 16. Hosting migration
 
@@ -395,10 +350,7 @@ Inventory refs, LFS, submodules, permissions, CI and metadata before moving.
 
 ```mermaid
 flowchart TD
- A["Inspect current state"] --> B{"Prerequisites satisfied?"}
- B -->|Yes| C["Hosting migration"]
- B -->|No| D["Prepare or stop"]
- C --> E["Verify result"]
+ N0["Source inventory"] --> N1["Prepare destination"] --> N2["Transfer approved refs and assets"] --> N3["Verify migration"]
 ```
 
 ### Example and prerequisites
@@ -411,5 +363,5 @@ git ls-remote origin
 
 ### Reference
 
-[Further explanation](../git-workflow.md) · [Back to contents](#table-of-contents)
+[Hosting migration reference](../git-workflow.md) · [Back to contents](#table-of-contents)
 
