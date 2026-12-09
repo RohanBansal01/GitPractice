@@ -21,7 +21,7 @@ Designed for daily developer workflows and onboarding.
 
 ## 📌 1. Git Aliases (Recommended – Industry Standard)
 
-Git aliases are **portable, safe, and repo-aware**.
+Git configuration aliases work across shells when they expand to Git subcommands. Their safety depends on the underlying command.
 
 ### 🔹 1.1 Add aliases via command line
 
@@ -88,7 +88,7 @@ ga .
 gc -m "msg"
 ```
 
-⚠️ Less portable than Git aliases.
+⚠️ Bash/Zsh syntax is not valid in Windows CMD or PowerShell. In PowerShell, a function such as `function gs { git status @args }` provides a similar shortcut for the current session. In CMD, `doskey gs=git status $*` defines a session macro. Git config aliases above avoid shell-specific syntax.
 
 ---
 
@@ -114,11 +114,6 @@ gup  → git pull --rebase
 less ~/.oh-my-zsh/plugins/git/git.plugin.zsh
 ```
 
-Put this **one line directly below** the command:
-
-```bash
-less ~/.oh-my-zsh/plugins/git/git.plugin.zsh
-```
 > ℹ️ Read-only reference: opens the oh-my-zsh Git plugin source to **inspect existing aliases and helper logic**.
 
 
@@ -126,7 +121,7 @@ less ~/.oh-my-zsh/plugins/git/git.plugin.zsh
 
 ## 📌 4. GitHub Web UI Keyboard Shortcuts
 
-Press `?` on any GitHub page to see them.
+Press `?` on supported GitHub pages outside text inputs to view available shortcuts; see [GitHub keyboard shortcuts](https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts).
 
 ### 🔹 4.1 Repository Navigation
 
@@ -186,6 +181,7 @@ Used heavily in **CI/CD & automation**.
 
 ### 🔹 6.2 Example
 
+These are independent examples, not a sequence. Undo requires a parent commit and moves HEAD while retaining index and working-tree contents; amend replaces the tip commit. Use only in a disposable repository or with unpublished work unless a rewrite is coordinated.
 ```bash
 git cob feature/login
 git undo
