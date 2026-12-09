@@ -29,6 +29,10 @@ flowchart TD
  R -->|Bad| B2[Move bad boundary]
 ```
 
+### Reproducible exercise
+
+Run `python tests/git_labs.py GitLabs.test_bisect` from the repository root. The lab creates a linear history, classifies each candidate and asserts the first bad commit. See [quality assurance](../quality-assurance.md).
+
 ### Internal behavior and edge cases
 
 Bisect assumes a useful good/bad classification along ancestry. Nonmonotonic failures or flaky tests can mislead. `git bisect run` interprets exit 0 as good, 125 as skip, and ordinary nonzero test failure as bad (see manual for exact range). Confirm the candidate against its parent.
@@ -237,6 +241,10 @@ flowchart TD
  C[Conflict preimage] --> R[Manual resolution] --> S[Recorded resolution]
  N[Equivalent later conflict] --> S --> V[Review reused result]
 ```
+
+### Reproducible exercise
+
+Run `python tests/git_labs.py GitLabs.test_rerere` from the repository root. The lab repeats a conflict and checks the reused resolution before committing.
 
 ### Internal behavior and edge cases
 
