@@ -270,3 +270,14 @@ If you understand **where your change is**, you understand Git.
 ## Practice notes
 
 Replace angle-bracket placeholders with actual values. `git add .` stages changes under the current directory. `git diff --staged` compares the index to HEAD. Commit-based reset requires an existing target commit; prefer `git revert` for published history. See [git-reset](https://git-scm.com/docs/git-reset) and [git-diff](https://git-scm.com/docs/git-diff).
+
+
+## Visual summary
+
+```mermaid
+flowchart LR
+ W["Working tree"] -->|git add| I["Index"] -->|git commit| C["Commit and current ref"]
+ I -->|git restore --staged| W
+```
+
+[Back to top](#basic-git-commands--complete-guide-mental-model-first)
