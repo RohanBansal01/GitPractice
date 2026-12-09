@@ -149,6 +149,7 @@ Feature branch change
 
 ### 7.1 Example Resolution
 
+Edit conflict.txt to contain the following two lines, with no conflict markers. Save the file before staging.
 ```text
 Main branch change
 Feature branch change
@@ -193,15 +194,9 @@ git merge --abort
 ### 9.1 Before Merge
 
 ```
-main (HEAD)
-*
-| Main branch change
-*
-| Initial commit
- \
-  feature-branch
-  *
-  | Feature branch change
+      M (main, HEAD)
+     /
+A --- F (feature-branch)
 ```
 
 ### 9.2 During Merge
@@ -281,6 +276,7 @@ git rebase --continue
 
 ### 12.2 Abort Rebase
 
+Alternative while the rebase is still in progress:
 ```bash
 git rebase --abort
 ```
@@ -297,15 +293,9 @@ git rebase --abort
 ### 13.1 Before Rebase
 
 ```
-main
-*
-| Main commit
-*
-| Initial commit
- \
-  feature-branch
-  *
-  | Feature commit
+      M (main)
+     /
+A --- F (feature-branch, HEAD)
 ```
 
 ### 13.2 After Rebase (Resolved)
@@ -338,7 +328,7 @@ feature-branch (HEAD)
 ### 15.1 Best Practices
 
 ✔ Keep commits small  
-✔ Pull latest `main` before merging  
+✔ Fetch and inspect upstream changes before integrating; choose the integration mode deliberately  
 ✔ Resolve conflicts locally  
 ✔ Use merge for shared branches  
 ✔ Prefer rebasing unpublished commits; coordinate published rewrites
