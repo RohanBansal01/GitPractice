@@ -1,12 +1,15 @@
 ---
+import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
+{!Astro.url.pathname.includes('/playground') && !/\/(contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname) && <LearningTools />}
 <Default />
 <p class="credits">Free and open source · Maintained by Rohan Bansal · <a href="https://github.com/RohanBansal01/GitPractice">Star on GitHub</a></p>
 <script>
-  import mermaid from 'mermaid';
+
   const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid');
   if (blocks.length) {
+    const { default: mermaid } = await import('mermaid');
     mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
     for (const block of blocks) {
       const pre = block.closest('pre');
@@ -16,7 +19,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       diagram.className = 'mermaid';
       diagram.textContent = pre.textContent;
       pre.after(diagram);
-      try { await mermaid.run({nodes:[diagram]}); pre.hidden = true; }
+      try { await mermaid.run({nodes:[diagram]}); pre.hidden = true; const frame = pre.closest('.expressive-code'); if (frame) { frame.after(diagram); (frame as HTMLElement).hidden = true; } }
       catch { diagram.remove(); }
     }
   }
