@@ -110,7 +110,7 @@ Important:
 
 * Branches are cheap  
 * Branches are not copies of code  
-* They only move forward as you commit
+* They normally advance on commit but can move backward or sideways through ref updates
 
 ---
 
@@ -233,7 +233,7 @@ Core terms:
 * **Green Build** → All checks passed  
 * **Red Build** → Something failed
 
-Never merge a red build.
+Follow required checks and investigate failures before merging.
 
 ---
 
