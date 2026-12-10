@@ -1,3 +1,4 @@
+# Render inventoried examples independently of the website; external URL probes are manual and advisory.
 name: Extended documentation audit
 on:
   workflow_dispatch:
