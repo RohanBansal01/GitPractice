@@ -200,3 +200,6 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .studio button,.studio-step-nav button,.gp-actions button { border-radius:var(--gp-radius-control); }
 .gp-tile:focus-visible,.pagination-links a:focus-visible { outline-offset:4px; }
 @media (prefers-reduced-motion:reduce) { .gp-tile,.sl-link-card,.sidebar-content a,.pagination-links a { transition:none!important; transform:none!important; } }
+
+.gp-diagram-toggle { font:inherit; min-height:var(--gp-touch); padding:.5rem .9rem; border:1px solid var(--gp-border); border-radius:var(--gp-radius-control); background:var(--gp-panel); color:var(--sl-color-accent-high); cursor:pointer; }
+.gp-diagram-toggle[hidden]{display:none!important;}
