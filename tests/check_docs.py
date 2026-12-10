@@ -15,7 +15,12 @@ errors = []
 anchor_warnings = []
 files = sorted(p for p in ROOT.rglob("*.md") if not {".git", "node_modules", "dist", ".astro"}.intersection(p.relative_to(ROOT).parts))
 def anchors(path):
-    """Approximate heading IDs and explicit anchors outside fenced examples; advisory only."""
+    """Return candidate GitHub-style fragment IDs from a Markdown file.
+
+    Normalize Unicode headings, suffix duplicate slugs and include explicit
+    anchors. Ignore fenced examples. This heuristic is advisory, not a full
+    GitHub Markdown parser; missing files and unclosed fences fail separately.
+    """
     result = set()
     counts = {}
     fence = None
