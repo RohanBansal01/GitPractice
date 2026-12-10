@@ -18,11 +18,9 @@ test('progress persists and practice links resolve', async ({page}) => {
   await page.getByRole('button',{name:'Mark lesson complete'}).click();
   await page.reload();
   await expect(page.getByRole('button',{name:'Completed · Undo'})).toBeVisible();
-  await page.getByRole('link',{name:'Open Git playground'}).click();
-  await expect(page.locator('h1')).toContainText('Interactive Git playground');
-  await page.getByRole('button',{name:'Stage changes'}).click();
-  await page.getByRole('button',{name:'Commit',exact:true}).click();
-  await expect(page.locator('[data-output]')).toContainText('Commit created');
+  await page.getByRole('link',{name:'Explore practice resources'}).click();
+  await expect(page).toHaveURL(/\/resources\/interactive-platforms\/$/);
+  await expect(page.locator('h1')).toContainText('Interactive Git Learning Platforms');
 });
 test('mobile layout and accessibility report', async ({page}, info) => {
   await page.setViewportSize({width:390,height:844});
@@ -63,7 +61,7 @@ test('cold navigation renders styled lessons without refresh', async ({page},inf
   const failures = [];
   page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.request().resourceType()) && r.status()>=400) failures.push(r.url()+': '+r.status());});
   page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.resourceType())) {const error=r.failure()?.errorText; if(error!=='net::ERR_ABORTED') failures.push(r.url()+': '+error);}});
-  for (const route of ['', 'basic-commands/', 'real-world-scenarios/', 'github-tricks/', 'playground/']) {
+  for (const route of ['', 'basic-commands/', 'real-world-scenarios/', 'github-tricks/', 'resources/interactive-platforms/']) {
     await page.goto(base+route);
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toBeVisible();
@@ -101,4 +99,26 @@ test('lesson studio supports guided reading and restores full content',async ({p
  await expect(studio.locator('[data-section-status]')).toContainText('Section 1');
  await studio.getByRole('button',{name:'Step-by-step mode'}).click();
  await expect(page.locator('.studio-step-hidden')).toHaveCount(0);
+});
+
+test('responsive lessons have no duplicate heading borders or page overflow', async ({page}, info) => {
+  for (const width of [320,375,390,430,768,1440]) {
+    await page.setViewportSize({width,height:844});
+    for (const route of ['basic-commands/','resources/interactive-platforms/','github-tricks/']) {
+      await page.goto(base+route);
+      await expect(page.locator('h1')).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2)).toBe(true);
+      expect(await page.locator('a[href="/GitPractice/playground/"]').count()).toBe(0);
+      expect(await page.locator('.sl-markdown-content h2').evaluateAll(nodes=>nodes.every(h=>getComputedStyle(h).borderTopWidth==='0px'))).toBe(true);
+    }
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(base+'basic-commands/');
+  for(const theme of ['light','dark']){
+    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+    const heading=page.getByRole('heading',{name:'4. Repository Status Explained',exact:true});
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeVisible();
+    await page.screenshot({path:info.outputPath('mobile-lesson-'+theme+'.png')});
+  }
 });
