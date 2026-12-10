@@ -35,7 +35,7 @@ test('mobile layout and accessibility report', async ({page}, info) => {
 
 test('premium learning page navigation and responsive layout', async ({page}, info) => {
   await page.goto(base);
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Great developers master their tools.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Master Git. Understand GitHub.');
   await expect(page.locator('.gp-landing')).toBeVisible();
   await expect(page.getByRole('link',{name:/try the playground|interactive git playground/i})).toHaveCount(0);
   await expect(page.locator('.hero .actions a')).toHaveCount(1);
@@ -122,5 +122,21 @@ test('responsive lessons have no duplicate heading borders or page overflow', as
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toBeVisible();
     await page.screenshot({path:info.outputPath('mobile-lesson-'+theme+'.png')});
+  }
+});
+
+test('completion ignores obsolete and non-lesson routes', async ({page}) => {
+  await page.goto(base+'basic-commands/');
+  await page.evaluate(()=>localStorage.setItem('gitpractice-completed-v1',JSON.stringify(['/GitPractice/playground','/GitPractice/security'])));
+  await page.reload();
+  await expect(page.locator('[data-progress]')).toHaveText(/^0 \/ \d+ lessons$/);
+  await page.getByRole('button',{name:'Mark lesson complete'}).click();
+  await expect(page.locator('[data-progress]')).toHaveText(/^1 \/ \d+ lessons$/);
+  await page.getByRole('button',{name:'Completed · Undo'}).click();
+  await expect(page.locator('[data-progress]')).toHaveText(/^0 \/ \d+ lessons$/);
+  for(const route of ['security/','resources/interactive-platforms/','404.html']) {
+    await page.goto(base+route);
+    await expect(page.locator('[data-complete]')).toHaveCount(0);
+    await expect(page.locator('[data-studio]')).toHaveCount(0);
   }
 });

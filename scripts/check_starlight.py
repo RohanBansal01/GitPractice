@@ -35,7 +35,7 @@ assert (dist / "resources/interactive-platforms/index.html").is_file()
 
 landing = (dist / "index.html").read_text(encoding="utf-8")
 assert Page(landing).h1 == 1
-for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/resources/interactive-platforms/"]:
+for marker in ["Master Git.", "gp-landing", "/GitPractice/introduction/", "/GitPractice/resources/interactive-platforms/"]:
     assert marker in landing, f"Missing landing marker: {marker}"
 
 # Validate local stylesheet and script URLs against the actual publish directory.
@@ -60,3 +60,13 @@ for file in dist.rglob("index.html"):
     html = file.read_text(encoding="utf-8").lower()
     assert "try the playground" not in html, file
     assert "interactive git playground" not in html, file
+
+# Validate internal navigation targets across all generated pages.
+for file in dist.rglob("*.html"):
+    for href in Page(file.read_text(encoding="utf-8")).links:
+        url = urlsplit(href)
+        if url.scheme or url.netloc or not url.path.startswith("/GitPractice/"):
+            continue
+        target = dist / unquote(url.path.removeprefix("/GitPractice/"))
+        assert target.is_file() or (target / "index.html").is_file(), f"{file}: broken link {href}"
+print("Validated internal navigation destinations.")

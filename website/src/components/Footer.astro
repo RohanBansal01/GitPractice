@@ -2,7 +2,7 @@
 import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
-{!/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname) && <LearningTools />}
+{!Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname) && <LearningTools />}
 <Default />
 <div class="gp-author"><span>Created and maintained by <strong>Rohan Bansal</strong></span><a href="https://github.com/RohanBansal01">@RohanBansal01</a><span>· MIT licensed</span><a href="https://github.com/RohanBansal01/GitPractice">Star GitPractice</a></div>
 <script>
