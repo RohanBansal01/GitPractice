@@ -10,7 +10,12 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, dirname } from 'node:path';
 import { spawn } from 'node:child_process';
 const root='dist', origin='http://127.0.0.1:4322', base='/GitPractice/';
-/** @param {string} dir - Directory to traverse. @returns {Promise<string[]>} Route entry paths. */
+/**
+ * Recursively discover generated index.html files.
+ * @param {string} dir - Directory within the publication tree.
+ * @returns {Promise<string[]>} Paths to generated route entry points.
+ * @throws {Error} If directory traversal fails.
+ */
 async function files(dir) {
   // Only route entry points are rewritten; other published assets remain untouched.
   return (await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?files(join(dir,e.name)):e.name==='index.html'?[join(dir,e.name)]:[]))).flat();
@@ -30,8 +35,19 @@ try {
     const html=await readFile(file,'utf8');
     const doc=parse(html);
     const frames=[];
+    /**
+     * Read an attribute from a parse5 node, including nodes without attributes.
+     * @param {object} n - Parsed HTML node.
+     * @param {string} k - Attribute name.
+     * @returns {string|undefined} Attribute value when present.
+     */
     const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
-    /** Collect Mermaid source frames in document order; retain Expressive Code wrappers for replacement. */
+    /**
+     * Collect Mermaid source frames in document order for static replacement.
+     * @param {object} n - Current parse5 node.
+     * @param {object|null} frame - Enclosing Expressive Code wrapper, if any.
+     * Appends matching frames to the route-local frames array.
+     */
     function walk(n,frame){
       if((attr(n,'class')||'').split(/\s+/).includes('expressive-code'))frame=n;
       if(n.tagName==='pre'&&(attr(n,'data-language')==='mermaid'||attr(n,'data-lang')==='mermaid'||n.childNodes?.some(c=>c.tagName==='code'&&(attr(c,'class')||'').split(/\s+/).includes('language-mermaid'))))frames.push(frame||n);
@@ -40,7 +56,11 @@ try {
     walk(doc,null);
     // Remove duplicate learning studios before first paint, not after hydration.
     const studios=[];
-    /** Collect studio nodes so duplicates can be removed from static HTML before hydration. */
+    /**
+     * Locate learning studio instances before hydration.
+     * @param {object} n - Current parse5 node.
+     * Appends matching nodes to studios in document order.
+     */
     function collect(n){
       if(attr(n,'data-studio')!==undefined)studios.push(n);
       for(const c of n.childNodes||[])collect(c);
@@ -93,7 +113,11 @@ try {
     // Reserve intrinsic image dimensions from the loaded page where available.
     const dimensions=await page.locator('img').evaluateAll(images=>images.filter(i=>i.naturalWidth&&i.naturalHeight).map(i=>[i.getAttribute('src'),[i.naturalWidth,i.naturalHeight]]));
     const sizes=new Map(dimensions);
-    /** Add intrinsic dimensions only when both attributes are absent and the image has loaded. */
+    /**
+     * Reserve layout space using intrinsic image dimensions captured in the preview.
+     * @param {object} n - Current parse5 node.
+     * Mutates matching image nodes only when both dimension attributes are absent.
+     */
     function reserve(n){
       if(n.tagName==='img' && sizes.has(attr(n,'src')) && !attr(n,'width') && !attr(n,'height')){
         const [width,height]=sizes.get(attr(n,'src'));
