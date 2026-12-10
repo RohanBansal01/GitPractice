@@ -23,7 +23,8 @@ for(const route of routes().sort()) {
         await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'));
         const sources=page.locator('pre[data-language="mermaid"], pre:has(> code.language-mermaid), pre[data-lang="mermaid"]');
         const count=await sources.count();
-        await expect(page.locator('.gp-diagram-group .mermaid svg')).toHaveCount(count);
+        await expect(page.locator('.gp-diagram-group .mermaid svg:visible')).toHaveCount(count);
+        await expect(page.locator('[data-gp-prerendered]')).toHaveCount(count);
         await expect(page.locator('.gp-diagram-group .mermaid:visible')).toHaveCount(count);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
         await expect(page.locator('a[href="/GitPractice/playground/"]')).toHaveCount(0);
