@@ -1,6 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Keep route eligibility aligned with Footer.astro and LearningTools.astro.
 const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname !== base && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname);
 ---
 <Default>
@@ -40,6 +41,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     const prev=document.createElement('button'),next=document.createElement('button');
     prev.type=next.type='button';
     prev.textContent='Previous section';next.textContent='Next section';nav.append(prev,next);article.after(nav);
+    /** Apply the active section to whole content blocks, including diagram wrappers. */
     function render(){
       groups.forEach((group,i)=>group.forEach(el=>{const block=el.closest<HTMLElement>('.gp-diagram-group') || el;block.classList.toggle('studio-step-hidden',active&&i!==index);}));
       nav.hidden=!active;prev.disabled=index===0;next.disabled=index===groups.length-1;
@@ -48,13 +50,16 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     }
     step.disabled=groups.length<2;
     step.addEventListener('click',()=>{active=!active;render();});
+    /** Navigate by a signed section offset, clamp to bounds, and move keyboard focus. */
     function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();const heading=groups[index]?.[0]?.querySelector<HTMLElement>('h2') || groups[index]?.[0];if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}}
     prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
     focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
     document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
+    /** Update visual and accessible reading progress using article and sticky-header geometry. */
     function progress(){const rect=article!.getBoundingClientRect();const top=document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;const total=Math.max(1,rect.height-innerHeight+top);const value=rect.bottom<=innerHeight?100:Math.round(Math.max(0,Math.min(1,(top-rect.top)/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
     let scheduled=false;
+    /** Coalesce geometry reads from scroll and resize events into one animation frame. */
     function scheduleProgress(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;progress();});}
     addEventListener('scroll',scheduleProgress,{passive:true});addEventListener('resize',scheduleProgress);new ResizeObserver(scheduleProgress).observe(article);progress();
   }
