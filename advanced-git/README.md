@@ -335,3 +335,14 @@ git diff --exit-code
 ```
 
 Expected: soft reset leaves the second change staged; restore --staged leaves it unstaged; final restore returns the file to the index version. The last diff is empty.
+
+## Related learning
+
+- [Basic commands](../basic-commands.md)
+- [Rebasing](../rebasing.md)
+- [Disaster recovery](../disaster-recovery.md)
+- [Production scenarios](../real-world-scenarios/README.md)
+- [Advanced curriculum](../advanced-curriculum.md)
+- [Main repository](../README.md)
+
+[Back to top](#advanced-daily-git)
