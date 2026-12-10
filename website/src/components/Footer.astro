@@ -8,9 +8,20 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <script>
 
   // Preserve table semantics while making horizontally scrolling tables keyboard reachable.
-  document.querySelectorAll('.sl-markdown-content table').forEach(table => {
-    table.setAttribute('tabindex','0');
-  });
+  const scrollRegions = document.querySelectorAll<HTMLElement>('.sl-markdown-content table, .sl-markdown-content pre');
+  const updateScrollFocus = () => {
+    for (const region of scrollRegions) {
+      if (region.scrollWidth > region.clientWidth + 1 || region.scrollHeight > region.clientHeight + 1) {
+        region.tabIndex = 0;
+      } else if (region.tabIndex === 0 && document.activeElement !== region) {
+        region.removeAttribute('tabindex');
+      }
+    }
+  };
+  const observer = new ResizeObserver(updateScrollFocus);
+  scrollRegions.forEach(region => observer.observe(region));
+  updateScrollFocus();
+  document.fonts.ready.then(updateScrollFocus);
   const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
   if (blocks.length) {
     document.documentElement.setAttribute('data-gp-diagrams-pending','');

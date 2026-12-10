@@ -140,3 +140,20 @@ test('completion ignores obsolete and non-lesson routes', async ({page}) => {
     await expect(page.locator('[data-studio]')).toHaveCount(0);
   }
 });
+
+
+test('overflowing terminal blocks support keyboard scrolling', async ({page}) => {
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/GitPractice/repository-management/');
+  await page.evaluate(()=>document.fonts.ready);
+  const blocks=page.locator('.sl-markdown-content pre');
+  await expect.poll(async()=>blocks.evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length && n.scrollWidth>n.clientWidth+1).length)).toBeGreaterThan(0);
+  const index=await blocks.evaluateAll(nodes=>nodes.findIndex(n=>n.getClientRects().length && n.scrollWidth>n.clientWidth+1));
+  const block=blocks.nth(index);
+  await expect(block).toHaveAttribute('tabindex','0');
+  await block.focus();
+  await expect(block).toBeFocused();
+  await block.evaluate(n=>n.scrollLeft=0);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(()=>block.evaluate(n=>n.scrollLeft)).toBeGreaterThan(0);
+});
