@@ -6,7 +6,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 <Default>
   {lesson && <div class="studio" data-studio>
     <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span></div>
-    <div class="studio-controls" hidden>
+    <div class="studio-controls" inert>
       <button type="button" data-focus aria-pressed="false">Focus mode</button>
       <button type="button" data-step aria-pressed="false">Step-by-step mode</button>
       <span data-section-status aria-live="polite"></span>
@@ -16,11 +16,13 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
   <slot />
 </Default>
 <script>
-  const studio = document.querySelector<HTMLElement>('[data-studio]');
+  const studios = document.querySelectorAll<HTMLElement>('[data-studio]');
+  const studio = studios[0];
+  studios.forEach((element,index)=>{if(index>0)element.remove();});
   const article = Array.from(document.querySelectorAll<HTMLElement>('.sl-markdown-content')).find(el=>el.querySelector('h2'));
   if(studio && article){
     const controls = studio.querySelector<HTMLElement>('.studio-controls')!;
-    controls.hidden=false;
+    controls.removeAttribute("inert");
     const focus=studio.querySelector<HTMLButtonElement>('[data-focus]')!;
     const step=studio.querySelector<HTMLButtonElement>('[data-step]')!;
     const status=studio.querySelector<HTMLElement>('[data-section-status]')!;
@@ -62,12 +64,14 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 .studio-top,.studio-controls,.studio-step-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
 .studio-top span{font-size:.72rem;letter-spacing:.1em;font-weight:700;}
 .studio-controls{justify-content:flex-start;margin-top:1rem;}
+.studio-controls[inert]{visibility:hidden;}
+[data-studio] ~ [data-studio]{display:none;}
 .studio button,.studio-step-nav button{font:inherit;border:1px solid var(--sl-color-hairline);border-radius:.65rem;padding:.65rem 1rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer;}
 .studio button[aria-pressed=true]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);}
 .studio button:disabled,.studio-step-nav button:disabled{opacity:.5;cursor:default;}
 .studio-progress{height:4px;background:var(--sl-color-hairline);margin-top:1rem;border-radius:4px;overflow:hidden;}
 .studio-progress span{display:block;width:var(--read,0%);height:100%;background:var(--sl-color-accent);}
-.studio-step-hidden,.studio-controls[hidden],.studio-step-nav[hidden]{display:none!important;}
+.studio-step-hidden,.studio-step-nav[hidden]{display:none!important;}
 .studio-step-nav{margin-block:2rem;}
 .studio-focus .right-sidebar{display:none;}
 .studio-focus .main-pane{width:100%;}
