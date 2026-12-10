@@ -2,7 +2,7 @@
 import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
-{!Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname) && <LearningTools />}
+{!Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname) && <LearningTools />}
 <Default />
 <div class="gp-author"><span>Created and maintained by <strong>Rohan Bansal</strong></span><a href="https://github.com/RohanBansal01">@RohanBansal01</a><span>· MIT licensed</span><a href="https://github.com/RohanBansal01/GitPractice">Star GitPractice</a></div>
 <script>
@@ -11,7 +11,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   const scrollRegions = document.querySelectorAll<HTMLElement>('.sl-markdown-content table, .sl-markdown-content pre');
   const updateScrollFocus = () => {
     for (const region of scrollRegions) {
-      if (region.scrollWidth > region.clientWidth + 1 || region.scrollHeight > region.clientHeight + 1) {
+      if (region.getClientRects().length && (region.scrollWidth > region.clientWidth + 1 || region.scrollHeight > region.clientHeight + 1)) {
         region.tabIndex = 0;
       } else if (region.tabIndex === 0 && document.activeElement !== region) {
         region.removeAttribute('tabindex');
@@ -39,13 +39,17 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       return {source,frame,diagram};
     });
     let generation = 0;
+    let requestedTheme = '';
     let queue = Promise.resolve();
     function redraw() {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
+      if (theme === requestedTheme) return;
+      requestedTheme = theme;
       const current = ++generation;
       document.documentElement.setAttribute('data-gp-diagrams-pending','');
-      queue = queue.then(async () => {
+      queue = queue.catch(() => {}).then(async () => {
         if(current !== generation) return;
-        mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
+        mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme});
         for (const [i, entry] of entries.entries()) {
           if(current !== generation) return;
           try {
