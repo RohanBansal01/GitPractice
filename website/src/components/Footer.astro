@@ -22,7 +22,20 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   scrollRegions.forEach(region => observer.observe(region));
   updateScrollFocus();
   document.fonts.ready.then(updateScrollFocus);
-  const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
+  for (const group of document.querySelectorAll<HTMLElement>('[data-gp-prerendered]')) {
+    const toggle = group.querySelector<HTMLButtonElement>('.gp-diagram-toggle')!;
+    const frame = group.querySelector<HTMLElement>('[data-gp-diagram-source]')!;
+    const diagram = group.querySelector<HTMLElement>('.mermaid')!;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'View diagram' : 'View source';
+      frame.hidden = !open;
+      diagram.hidden = open;
+      updateScrollFocus();
+    });
+  }
+  const blocks = Array.from(document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]')).filter(block => !block.closest('[data-gp-prerendered]'));
   if (blocks.length) {
     document.documentElement.setAttribute('data-gp-diagrams-pending','');
     const module = await import('mermaid').catch(() => null);
