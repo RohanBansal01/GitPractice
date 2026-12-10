@@ -50,7 +50,7 @@ header.header {
 .sl-markdown-content table { display: block; overflow-x: auto; }
 .sl-markdown-content th { background: var(--gp-panel); }
 .sl-markdown-content blockquote { background: var(--gp-panel); border: 0; border-radius: .85rem; padding: 1rem 1.25rem; }
-.sl-markdown-content pre, .expressive-code .frame { border-radius: .85rem; }
+.sl-markdown-content pre:not(.expressive-code pre) { border-radius: .85rem; }
 .sl-markdown-content .card, .pagination-links a { border-radius: 1.1rem; background: var(--gp-panel); border: 1px solid var(--sl-color-hairline); }
 .pagination-links a:hover { border-color: var(--sl-color-accent); }
 .right-sidebar a { font-size: .85rem; line-height: 1.5; }
@@ -69,7 +69,7 @@ header.header {
 /* Premium reading surface, without hiding any source content. */
 .sl-markdown-content > p:first-of-type { font-size:1.18em; line-height:1.65; }
 .sl-markdown-content a { overflow-wrap:anywhere; }
-.sl-markdown-content .expressive-code { margin-block:1.4rem; }
+.sl-markdown-content .expressive-code { margin-block:1.25rem; }
 .sidebar-content summary { font-weight:650; }
 @media (max-width: 50rem) { .gp-actions > * { min-height:44px; display:inline-flex; align-items:center; } .sl-markdown-content table { max-width:100%; } }
 
@@ -135,7 +135,7 @@ header.header { backdrop-filter:none; background:var(--sl-color-bg-nav); }
 .sidebar-content a[aria-current='page'] { box-shadow:inset 3px 0 var(--sl-color-accent); }
 .sl-markdown-content { color:var(--gp-reading); line-height:1.8; font-size:1.0625rem; }
 .sl-markdown-content h2,.sl-markdown-content h3 { color:var(--sl-color-white); }
-.sl-markdown-content h2 { border-top:1px solid var(--gp-border); padding-top:1.5rem; margin-top:3rem; }
+.sl-markdown-content h2 { margin-top:2rem; }
 .sl-markdown-content h3 { font-size:1.25rem; margin-top:2rem; }
 .sl-markdown-content li { padding-block:.15rem; }
 .sl-markdown-content > ol,.sl-markdown-content > ul { padding-inline-start:1.5rem; }
@@ -152,3 +152,25 @@ body:has(.gp-landing) .hero h1 { font-size:clamp(2.6rem,6.5vw,5.5rem); line-heig
 .gp-byline { text-align:center; font-size:.9rem; color:var(--gp-muted); margin-block:1.5rem; }
 .gp-byline a { color:var(--sl-color-accent-high); }
 @media(max-width:50rem) { .sl-markdown-content { font-size:1rem; line-height:1.75; } .sl-markdown-content h2 { margin-top:2rem; } }
+
+/* Keep Starlight's heading anchors and Expressive Code frames intact. */
+.sl-markdown-content .sl-heading-wrapper { min-width: 0; border: 0; }
+.sl-markdown-content .sl-heading-wrapper > :is(h2,h3,h4) { border: 0; padding-block-start: 0; margin-block: 0; }
+.sl-markdown-content hr { border: 0; border-top: 1px solid var(--gp-border); height: 0; margin-block: 1.75rem; }
+.sl-markdown-content :is(h2,h3,h4) { overflow-wrap: anywhere; scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 4rem); }
+.sl-markdown-content .expressive-code { max-width: 100%; min-width: 0; }
+.sl-markdown-content .expressive-code pre { max-width: 100%; }
+.sl-markdown-content .expressive-code .frame { min-width: 0; }
+.sl-markdown-content .mermaid { max-width: 100%; min-width: 0; }
+.sl-markdown-content .mermaid svg { display: block; margin-inline: auto; }
+.sl-markdown-content [hidden] { display: none !important; }
+@media (max-width: 50rem) {
+  .sl-markdown-content { line-height: 1.7; }
+  .sl-markdown-content h2 { font-size: clamp(1.35rem, 5.5vw, 1.8rem); line-height: 1.25; }
+  .sl-markdown-content h3 { font-size: 1.15rem; }
+  .sl-markdown-content hr { margin-block: 1.5rem; }
+  .sl-markdown-content .expressive-code { margin-block: 1rem; }
+  .studio, .gp-tools { padding: 1rem; }
+  .studio button, .studio-step-nav button, .gp-actions button, .gp-actions a { min-height: 44px; }
+  .gp-author { gap: .5rem; }
+}
