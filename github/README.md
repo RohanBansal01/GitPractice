@@ -407,3 +407,10 @@ gh api graphql -f query='{ viewer { login } }'
 
 [REST and GraphQL APIs reference](https://docs.github.com/en/rest) · [Back to contents](#table-of-contents)
 
+## Related learning
+
+- [git workflow](../git-workflow.md)
+- [docs/pull request guidelines](../docs/pull-request-guidelines.md)
+- [github tricks](../github-tricks.md)
+
+[Back to top](#professional-github-workflows)
