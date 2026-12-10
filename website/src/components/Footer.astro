@@ -9,6 +9,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 
   // Preserve table semantics while making horizontally scrolling tables keyboard reachable.
   const scrollRegions = document.querySelectorAll<HTMLElement>('.sl-markdown-content table, .sl-markdown-content pre');
+  /** Maintain tab stops for visible overflowing regions without interrupting current focus. */
   const updateScrollFocus = () => {
     for (const region of scrollRegions) {
       if (region.getClientRects().length && (region.scrollWidth > region.clientWidth + 1 || region.scrollHeight > region.clientHeight + 1)) {
@@ -22,6 +23,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   scrollRegions.forEach(region => observer.observe(region));
   updateScrollFocus();
   document.fonts.ready.then(updateScrollFocus);
+  // Published SVGs need only source-toggle listeners; do not render them again.
   for (const group of document.querySelectorAll<HTMLElement>('[data-gp-prerendered]')) {
     const toggle = group.querySelector<HTMLButtonElement>('.gp-diagram-toggle')!;
     const frame = group.querySelector<HTMLElement>('[data-gp-diagram-source]')!;
@@ -81,6 +83,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     let generation = 0;
     let requestedTheme = '';
     let queue = Promise.resolve();
+    /** Queue theme-specific renders; generation tokens prevent stale SVGs from replacing newer ones. */
     function redraw() {
       const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
       if (theme === requestedTheme) return;
