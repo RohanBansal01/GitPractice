@@ -545,4 +545,13 @@ flowchart TD
  T --> S["Subtree"]
 ```
 
+## Related learning
+
+- [Basic commands](basic-commands.md)
+- [Deep Git internals](internals/README.md)
+- [Debugging and investigation](debugging/README.md)
+- [Disaster recovery](disaster-recovery.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-internals)
