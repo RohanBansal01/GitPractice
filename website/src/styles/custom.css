@@ -184,3 +184,11 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .sl-markdown-content .mermaid:focus-visible { outline-offset:-3px; }
 .gp-actions button:disabled { opacity:.6; cursor:not-allowed; }
 @media(max-width:50rem) { .gp-actions { gap:.5rem; } .gp-author { line-height:1.6; } .pagination-links a { min-width:0; overflow-wrap:anywhere; } }
+
+/* Opaque, theme-aware edge labels prevent inherited low contrast. */
+.sl-markdown-content .mermaid .edgeLabel .labelBkg,
+.sl-markdown-content .mermaid .labelBkg .edgeLabel,
+.sl-markdown-content .mermaid .edgeLabel p { background-color: var(--gp-panel) !important; color: var(--sl-color-white) !important; opacity: 1 !important; }
+.sl-markdown-content table:focus-visible { outline-offset: -3px; }
+/* Adjacent standalone badge links need independent touch targets. */
+.sl-markdown-content p > a:has(> img) { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; margin: 2px; }
