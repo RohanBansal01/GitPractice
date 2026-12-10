@@ -77,3 +77,10 @@ Check each linked video page for its current title, channel, duration and availa
 flowchart LR
  A["Choose course by level and language"] --> B["Watch one concept"] --> C["Repeat in disposable repository"] --> D["Check command behavior in manual"] --> E["Continue course"]
 ```
+
+## Related learning
+
+- [gitpractice roadmap](../gitpractice-roadmap.md)
+- [advanced curriculum](../advanced-curriculum.md)
+
+[Back to top](#youtube-playlists--video-courses-)
