@@ -1,5 +1,29 @@
 # Ticketing Systems  (Industry Workflow Guide)
 
+## Table of contents
+
+- [1. What is a Ticket?](#1-what-is-a-ticket)
+- [2. Why Companies Use Ticketing Systems](#2-why-companies-use-ticketing-systems)
+- [3. Common Types of Tickets (Industry Standard)](#3-common-types-of-tickets-industry-standard)
+- [4. Ticket Priority vs Severity](#4-ticket-priority-vs-severity)
+- [5. Ticket Lifecycle (Typical Workflow)](#5-ticket-lifecycle-typical-workflow)
+- [6. What is a Ticketing System?](#6-what-is-a-ticketing-system)
+- [7. Common Ticketing Platforms Used in Industry](#7-common-ticketing-platforms-used-in-industry)
+- [8. Relationship Between Tickets and Git Platforms (GitHub/GitLab/Bitbucket)](#8-relationship-between-tickets-and-git-platforms-githubgitlabbitbucket)
+- [9. Branching Strategy (Ticket-Based Development)](#9-branching-strategy-ticket-based-development)
+- [10. Commit Message Standards (Professional Style)](#10-commit-message-standards-professional-style)
+- [11. What is a PR (Pull Request) / MR (Merge Request)?](#11-what-is-a-pr-pull-request--mr-merge-request)
+- [12. Why PR Review Is Useful in Collaborative Projects](#12-why-pr-review-is-useful-in-collaborative-projects)
+- [13. PR Description Format (Industry Standard)](#13-pr-description-format-industry-standard)
+- [14. Ticket to PR Linking (Professional Practice)](#14-ticket-to-pr-linking-professional-practice)
+- [15. Release and Deployment Mapping (Tickets in Production Delivery)](#15-release-and-deployment-mapping-tickets-in-production-delivery)
+- [16. Agile Concepts Related to Tickets (Basic Understanding)](#16-agile-concepts-related-to-tickets-basic-understanding)
+- [17. Common Beginner Mistakes (Must Avoid)](#17-common-beginner-mistakes-must-avoid)
+- [18. Senior Engineer Standard Expectations](#18-senior-engineer-standard-expectations)
+- [19. Summary (Professional Ticket-to-Code Workflow)](#19-summary-professional-ticket-to-code-workflow)
+- [Additional guidance](#additional-guidance)
+- [Visual summary](#visual-summary)
+
 ## 1. What is a Ticket?
 
 A **ticket** is a tracked work item used in software teams to manage development and support work in a structured way.
@@ -534,3 +558,11 @@ flowchart LR
  A["Backlog"] --> B["Prioritize"] --> C["Implement"] --> D["Review and validate"] --> E["Done under team criteria"]
  D -->|Needs changes| C
 ```
+
+## Related learning
+
+- [pull request guidelines](pull-request-guidelines.md)
+- [engineering foundations](engineering-foundations.md)
+- [real world scenarios](../real-world-scenarios/README.md)
+
+[Back to top](#ticketing-systems--industry-workflow-guide)
