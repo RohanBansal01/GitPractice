@@ -23,13 +23,13 @@ for(const route of routes().sort()) {
         await expect(page.locator('a[href="/GitPractice/playground/"]')).toHaveCount(0);
         await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
         await page.evaluate(()=>window.scrollTo(0,0));
+        if(full && width===390) {
+          const result=await new AxeBuilder({page}).analyze();
+          await info.attach('axe-'+theme,{body:JSON.stringify(result.violations,null,2),contentType:'application/json'});
+          expect(result.violations.filter(v=>v.impact==='critical')).toEqual([]);
+        }
         if(full) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png')});
       }
-    }
-    if(full){
-      const result=await new AxeBuilder({page}).analyze();
-      await info.attach('axe',{body:JSON.stringify(result.violations,null,2),contentType:'application/json'});
-      expect(result.violations.filter(v=>v.impact==='critical')).toEqual([]);
     }
     expect(errors).toEqual([]);
   });
