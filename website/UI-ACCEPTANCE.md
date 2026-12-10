@@ -25,3 +25,6 @@ Recruit consenting beginners and experienced developers. Ask them to find a firs
 - Field performance: pending availability
 - Learner study: pending recruitment
 - Resolve defects and repeat affected checks before claiming a 9.5 design target.
+
+## CI tiers
+Routine PRs run Chromium at 390 and 1440 with mobile axe checks; full three-browser, seven-width audit runs weekly or via workflow_dispatch. Full screenshots are captured at 390 and 1440 only. Before accepting this PR, manually dispatch the full audit on its branch and review the results. Superseded runs are cancelled. Scheduled audits do not deploy.
