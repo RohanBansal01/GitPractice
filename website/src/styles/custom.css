@@ -207,3 +207,8 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .gp-diagram-group { min-width:0; max-width:100%; }
 .gp-diagram-group [hidden] { display:none!important; }
 .gp-diagram-group .gp-diagram-toggle { margin-block-end:.5rem; }
+
+/* Both static variants are present before first paint; only the active theme participates in layout. */
+[data-gp-diagram-theme="dark"] { display:none; }
+html[data-theme="dark"] [data-gp-diagram-theme="light"] { display:none; }
+html[data-theme="dark"] [data-gp-diagram-theme="dark"] { display:block; }
