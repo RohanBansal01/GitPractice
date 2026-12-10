@@ -27,6 +27,7 @@ class Metadata(HTMLParser):
             self.descriptions.append(a.get("content", ""))
 
 def main():
+    """Inject structured metadata and verify canonical URLs and sitemap membership."""
     routes = set()
     for path in DIST.rglob("index.html"):
         relative = path.parent.relative_to(DIST).as_posix()
