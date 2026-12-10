@@ -306,3 +306,12 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 
 [Back to contents](#table-of-contents)
 
+## Related learning
+
+- [Stashing](../stashing.md)
+- [Git workflow](../git-workflow.md)
+- [Git tools](../resources/git-tools.md)
+- [Advanced curriculum](../advanced-curriculum.md)
+- [Main repository](../README.md)
+
+[Back to top](#repository-management)
