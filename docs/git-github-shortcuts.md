@@ -215,3 +215,11 @@ flowchart TD
  A --> D["Shell alias or function"] --> C
  A --> E["GitHub web shortcut"] --> F["Browser navigation"]
 ```
+
+## Related learning
+
+- [github tricks](../github-tricks.md)
+- [basic commands](../basic-commands.md)
+- [git tools industry guide](git-tools-industry-guide.md)
+
+[Back to top](#-git--github-shortcuts-cheatsheet)
