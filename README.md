@@ -11,7 +11,7 @@
 
 This repository focuses on **how Git actually works**, not just memorizing commands.
 
-Created and maintained by [Rohan Bansal (@RohanBansal01)](https://github.com/RohanBansal01). GitPractice is a free, MIT-licensed learning resource for students and software developers. Start with the [learning roadmap](gitpractice-roadmap.md), practice in the [browser playground](https://rohanbansal01.github.io/GitPractice/playground/), or explore the [advanced curriculum](advanced-curriculum.md).
+Created and maintained by [Rohan Bansal (@RohanBansal01)](https://github.com/RohanBansal01). GitPractice is a free, MIT-licensed learning resource for students and software developers. Start with the [learning roadmap](gitpractice-roadmap.md), practice in the [interactive learning platforms](resources/interactive-platforms.md), or explore the [advanced curriculum](advanced-curriculum.md).
 
 
 ---
