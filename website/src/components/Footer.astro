@@ -10,18 +10,42 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
   if (blocks.length) {
     const { default: mermaid } = await import('mermaid');
-    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
-    for (const block of blocks) {
-      const pre = block.closest('pre');
-      if (!pre || pre.dataset.diagramRendered) continue;
-      pre.dataset.diagramRendered = 'true';
+    const entries = [...new Set(Array.from(blocks, block => block.closest('pre')).filter(Boolean))].map(pre => {
+      const source = Array.from(pre!.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre!.textContent || '';
+      const frame = (pre!.closest('.expressive-code') || pre) as HTMLElement;
       const diagram = document.createElement('div');
       diagram.className = 'mermaid';
-      diagram.textContent = Array.from(pre.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre.textContent;
-      pre.after(diagram);
-      try { await mermaid.run({nodes:[diagram]}); const frame = pre.closest('.expressive-code'); if (frame) { frame.after(diagram); (frame as HTMLElement).hidden = true; } else { pre.hidden = true; } }
-      catch { diagram.remove(); }
+      diagram.tabIndex = 0;
+      diagram.setAttribute('role','region');
+      diagram.setAttribute('aria-label','Git diagram, scroll horizontally if needed');
+      diagram.hidden = true;
+      frame.after(diagram);
+      return {source,frame,diagram};
+    });
+    let generation = 0;
+    let queue = Promise.resolve();
+    function redraw() {
+      const current = ++generation;
+      queue = queue.then(async () => {
+        if(current !== generation) return;
+        mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
+        for (const [i, entry] of entries.entries()) {
+          if(current !== generation) return;
+          try {
+            const {svg} = await mermaid.render('gp-diagram-'+current+'-'+i,entry.source);
+            if(current !== generation) return;
+            entry.diagram.innerHTML = svg;
+            entry.diagram.hidden = false;
+            entry.frame.hidden = true;
+          } catch {
+            entry.diagram.hidden = true;
+            entry.frame.hidden = false;
+          }
+        }
+      });
     }
+    redraw();
+    new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   }
 </script>
 <style>.credits { font-size: .85rem; color: var(--sl-color-gray-3); margin-top: 2rem; }</style>
