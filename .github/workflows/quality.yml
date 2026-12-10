@@ -10,6 +10,7 @@ permissions:
 jobs:
   git-labs:
     strategy:
+      # Collect results from every OS even if one runner exposes a platform-specific regression.
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
@@ -24,6 +25,7 @@ jobs:
           python-version: '3.12'
       - run: git --version
       - run: python tests/git_labs.py
+  # Source link and fence checks do not require a website build or network probes.
   markdown:
     runs-on: ubuntu-latest
     steps:
