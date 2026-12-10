@@ -30,12 +30,17 @@ jobs:
       - name: Render diagrams
         shell: bash
         run: |
+          # Configure Chromium for this CI audit; sandbox disabling is limited to this invocation.
           echo '{"args":["--no-sandbox"]}' > audit-output/puppeteer.json
+          # Aggregate failures so successful diagrams remain available for diagnosis.
           failed=0
+          # Input: inventory-generated Mermaid files. Output: sibling SVG files.
+          # Skip an unmatched glob instead of passing it to the renderer.
           for file in audit-output/diagrams/*.mmd; do
             [ -f "$file" ] || continue
             npx --no-install mmdc -p audit-output/puppeteer.json -i "$file" -o "${file%.mmd}.svg" || failed=1
           done
+          # Return nonzero if any render failed; artifact upload still runs on failure.
           exit "$failed"
       - uses: actions/upload-artifact@v7
         if: always()
