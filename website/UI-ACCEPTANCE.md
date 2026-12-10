@@ -28,3 +28,6 @@ Recruit consenting beginners and experienced developers. Ask them to find a firs
 
 ## CI tiers
 Routine PRs run Chromium at 390 and 1440 with mobile axe checks; full three-browser, seven-width audit runs weekly or via workflow_dispatch. Full screenshots are captured at 390 and 1440 only. Before accepting this PR, manually dispatch the full audit on its branch and review the results. Superseded runs are cancelled. Scheduled audits do not deploy.
+
+## Final refinement acceptance
+Full audit adds 1920px; captures viewport screenshots at 390 and 1440 (not entire long documents). Inspect long pages by scrolling manually. Routine tests include enlarged text/landscape and guided-reading focus. Lab guardrails: navigation duration <15s and CLS <=0.25; these are coarse regression limits, not field CWV certification. Verify manual/scheduled audit does not deploy. Record actual visual/device/learner evidence before assigning a final score.
