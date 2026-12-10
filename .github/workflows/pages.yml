@@ -35,6 +35,8 @@ jobs:
       - run: python scripts/check_starlight.py
       - run: npx playwright install --with-deps ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && 'chromium firefox webkit' || 'chromium' }}
         working-directory: website
+      - run: npm run prerender:diagrams
+        working-directory: website
       - run: npm run test:browser
         env:
           FULL_UI_AUDIT: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && '1' || '0' }}
@@ -75,7 +77,7 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           for attempt in 1 2 3 4 5; do
-            if curl -fsSL --max-time 30 "$SITE_URL" -o /tmp/gitpractice-home.html && grep -q 'gp-landing' /tmp/gitpractice-home.html && ! grep -qiE 'try the playground|interactive git playground|href="[^" ]*/playground/?"' /tmp/gitpractice-home.html; then exit 0; fi
+            if curl -fsSL --max-time 30 "$SITE_URL" -o /tmp/gitpractice-home.html && grep -q 'gp-landing' /tmp/gitpractice-home.html && ! grep -qiE 'try the playground|interactive git playground|href="[^" ]*/playground/?"' /tmp/gitpractice-home.html; && curl -fsSL --max-time 30 "${SITE_URL%/}/advanced-curriculum/" -o /tmp/gitpractice-diagrams.html && grep -q 'data-gp-prerendered' /tmp/gitpractice-diagrams.html; then exit 0; fi
             sleep 15
           done
           exit 1

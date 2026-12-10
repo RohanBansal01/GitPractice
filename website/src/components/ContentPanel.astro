@@ -66,6 +66,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 .studio-controls{justify-content:flex-start;margin-top:1rem;}
 .studio-controls[inert]{visibility:hidden;}
 [data-studio] ~ [data-studio]{display:none;}
+.sl-container:has([data-studio]) ~ .sl-container [data-studio]{display:none;}
 .studio button,.studio-step-nav button{font:inherit;border:1px solid var(--sl-color-hairline);border-radius:.65rem;padding:.65rem 1rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer;}
 .studio button[aria-pressed=true]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);}
 .studio button:disabled,.studio-step-nav button:disabled{opacity:.5;cursor:default;}

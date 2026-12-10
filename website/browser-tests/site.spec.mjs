@@ -179,13 +179,23 @@ test('landscape and enlarged text retain readable layout',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(base+'gitpractice-roadmap/');
   const group=page.locator('.gp-diagram-group').first();
-  await expect(group.locator('.mermaid svg')).toBeVisible({timeout:30000});
+  await expect(group.locator('.mermaid svg:visible')).toBeVisible({timeout:30000});
   await expect(group.locator('[data-gp-diagram-source]')).toBeHidden();
   await group.getByRole('button',{name:'View source',exact:true}).click();
   await expect(group.locator('[data-gp-diagram-source]')).toBeVisible();
   await group.getByRole('button',{name:'View diagram',exact:true}).click();
-  await expect(group.locator('.mermaid svg')).toBeVisible();
+  await expect(group.locator('.mermaid svg:visible')).toBeVisible();
   await page.evaluate(()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark');
   await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'));
-  await expect(group.locator('.mermaid svg')).toBeVisible();
+  await expect(group.locator('.mermaid svg:visible')).toBeVisible();
+ });
+
+ test('published diagrams are visible without JavaScript', async ({browser})=>{
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try {
+    const page=await context.newPage();
+    await page.goto('http://127.0.0.1:4321/GitPractice/advanced-curriculum/');
+    await expect(page.locator('[data-gp-prerendered] .mermaid svg:visible').first()).toBeVisible();
+    await expect(page.locator('[data-gp-diagram-source]:visible')).toHaveCount(0);
+  } finally { await context.close(); }
  });
