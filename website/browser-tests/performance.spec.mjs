@@ -4,6 +4,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
   await page.addInitScript(()=>{
     window.gpMetrics={lcp:null,cls:0,interactionSamples:[],shifts:[]};
     let sessionStart=0,lastShift=0,sessionValue=0;
+    // Track the largest CLS session window rather than summing unrelated shifts.
     for(const type of ['largest-contentful-paint','layout-shift','event']){
       if(!PerformanceObserver.supportedEntryTypes.includes(type))continue;
       new PerformanceObserver(list=>{
