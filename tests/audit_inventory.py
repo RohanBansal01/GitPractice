@@ -8,10 +8,13 @@ out = root / "audit-output"
 out.mkdir(exist_ok=True)
 diagrams = out / "diagrams"
 diagrams.mkdir(exist_ok=True)
+for pattern in ('diagram-*.mmd', 'diagram-*.svg'):
+    for stale in diagrams.glob(pattern):
+        stale.unlink()
 urls = {}
 examples = []
 for path in sorted(root.rglob("*.md")):
-    if any(part in (".git", "node_modules", "audit-output") for part in path.parts):
+    if any(part in (".git", "node_modules", "audit-output", "dist", ".astro", "site-source") for part in path.parts):
         continue
     rel = str(path.relative_to(root))
     source = path.read_text(encoding="utf-8-sig")
