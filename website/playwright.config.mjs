@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+// Preview the built artifact rather than the development server to exercise publication behavior.
 export default defineConfig({
   testDir: './browser-tests',
   webServer: { command: 'npm run preview -- --host 127.0.0.1 --port 4321', url: 'http://127.0.0.1:4321/GitPractice/', reuseExistingServer: false },
