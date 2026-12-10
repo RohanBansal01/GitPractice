@@ -8,8 +8,14 @@ class Page(HTMLParser):
         super().__init__()
         self.h1 = 0
         self.links = []
+        self.ids = set()
         self.feed(html)
     def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if attributes.get("id"):
+            self.ids.add(attributes["id"])
+        if tag == "a" and attributes.get("name"):
+            self.ids.add(attributes["name"])
         if tag == "h1":
             self.h1 += 1
         if tag == "a":
@@ -70,3 +76,22 @@ for file in dist.rglob("*.html"):
         target = dist / unquote(url.path.removeprefix("/GitPractice/"))
         assert target.is_file() or (target / "index.html").is_file(), f"{file}: broken link {href}"
 print("Validated internal navigation destinations.")
+
+# Report actual rendered fragment mismatches separately until legacy anchors are reconciled.
+from urllib.parse import urljoin
+pages = {file: Page(file.read_text(encoding="utf-8")) for file in dist.rglob("*.html")}
+fragment_warnings = []
+for file, page in pages.items():
+    base = "/GitPractice/" + file.relative_to(dist).as_posix()
+    for href in page.links:
+        url = urlsplit(urljoin(base, href))
+        if url.scheme or url.netloc or not url.fragment or not url.path.startswith("/GitPractice/"):
+            continue
+        target = dist / unquote(url.path.removeprefix("/GitPractice/"))
+        if target.is_dir():
+            target = target / "index.html"
+        if target in pages and unquote(url.fragment) not in pages[target].ids:
+            fragment_warnings.append(f"{file.relative_to(dist)}: {href}")
+for warning in sorted(set(fragment_warnings)):
+    print("Review rendered fragment:", warning)
+print(f"{len(set(fragment_warnings))} rendered fragment warnings (advisory)")
