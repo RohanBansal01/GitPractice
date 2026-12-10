@@ -358,4 +358,14 @@ flowchart TD
  D --> H["Abort active merge"]
 ```
 
+## Related learning
+
+- [Branching](branching.md)
+- [Rebasing](rebasing.md)
+- [Stashing](stashing.md)
+- [Rerere](debugging/README.md#8-rerere)
+- [Disaster recovery](disaster-recovery.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-merge--rebase-conflicts--step-by-step)
