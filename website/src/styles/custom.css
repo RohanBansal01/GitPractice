@@ -1,4 +1,7 @@
-/* Apple-inspired, independent GitPractice visual identity. No external fonts. */
+/* Starlight overrides and GitPractice component styles.
+ * Theme tokens are shared with Astro components; later rules refine earlier defaults.
+ * Preserve local overflow, visible focus and reduced-motion behavior when editing.
+ */
 :root {
   --sl-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --sl-color-accent-low: #102b49;
@@ -180,6 +183,7 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 
 /* Accessible reading surfaces and locally scrollable diagrams. */
 .sl-markdown-content .mermaid { padding:clamp(.5rem,2vw,1rem); }
+/* Preserve diagram label readability by scrolling the container instead of shrinking SVG text. */
 .sl-markdown-content .mermaid svg { width:auto; max-width:none; height:auto; }
 .sl-markdown-content .mermaid:focus-visible { outline-offset:-3px; }
 .gp-actions button:disabled { opacity:.6; cursor:not-allowed; }
@@ -201,6 +205,7 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .gp-tile:focus-visible,.pagination-links a:focus-visible { outline-offset:4px; }
 @media (prefers-reduced-motion:reduce) { .gp-tile,.sl-link-card,.sidebar-content a,.pagination-links a { transition:none!important; transform:none!important; } }
 
+/* Footer toggles source visibility via hidden and aria-expanded; retain native button focus. */
 .gp-diagram-toggle { font:inherit; min-height:var(--gp-touch); padding:.5rem .9rem; border:1px solid var(--gp-border); border-radius:var(--gp-radius-control); background:var(--gp-panel); color:var(--sl-color-accent-high); cursor:pointer; }
 .gp-diagram-toggle[hidden]{display:none!important;}
 
@@ -208,6 +213,7 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .gp-diagram-group [hidden] { display:none!important; }
 .gp-diagram-group .gp-diagram-toggle { margin-block-end:.5rem; }
 
+/* Keep the inactive SVG out of layout and accessibility traversal; theme selection must match Footer.astro. */
 /* Both static variants are present before first paint; only the active theme participates in layout. */
 [data-gp-diagram-theme="dark"] { display:none; }
 html[data-theme="dark"] [data-gp-diagram-theme="light"] { display:none; }

@@ -1,5 +1,11 @@
 ---
+/**
+ * Derive the completion denominator from generated lesson routes at build time.
+ * Client state is browser-local and has no account or server dependency.
+ * Storage failures leave completion usable for the current page session.
+ */
 import { getCollection } from 'astro:content';
+// Match lesson eligibility in ContentPanel and Footer; exclude non-curriculum routes.
 const excluded = new Set(['introduction','learn','resources','docs','quality-assurance','gitpractice-roadmap','advanced-curriculum','contributing','security','code_of_conduct','discoverability','agents']);
 const lessons = (await getCollection('docs')).map(entry => entry.id.replace(/\/$/, '')).filter(id => id && id !== 'index' && !excluded.has(id) && !id.startsWith('resources/'));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -14,6 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <small>Progress stays in this browser. No account required.</small>
 </section>
 <script>
+  // Versioned browser-local storage; filter obsolete routes before calculating progress.
   const key = 'gitpractice-completed-v1';
   const route = location.pathname.replace(/\/$/, '');
   const allowed = new Set<string>(JSON.parse(document.querySelector<HTMLElement>('[data-lessons]')?.dataset.lessons || '[]'));
@@ -22,6 +29,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const button = document.querySelector<HTMLButtonElement>('[data-complete]');
   const meter = document.querySelector<HTMLProgressElement>('[data-meter]');
   const status = document.querySelector('[data-progress]');
+  /**
+   * Reflect the validated completion set in the button, live status and progress meter.
+   * Persistence is handled by the click listener, not this rendering function.
+   */
   function render() {
     if (button) { button.textContent = completed.has(route) ? 'Completed · Undo' : 'Mark lesson complete'; button.setAttribute('aria-pressed', String(completed.has(route))); }
     if (meter) meter.value = completed.size;

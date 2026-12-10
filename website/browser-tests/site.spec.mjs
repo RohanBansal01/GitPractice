@@ -1,6 +1,8 @@
+// Target interaction regressions that route-level layout audits cannot establish.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const base = '/GitPractice/';
+// Verify theme persistence across a real navigation reload, not only a DOM attribute change.
 test('README and native theme switch', async ({page}) => {
   await page.goto(base+'introduction/');
   await expect(page.locator('h1')).toHaveCount(1);
@@ -13,6 +15,7 @@ test('README and native theme switch', async ({page}) => {
   await theme.selectOption('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });
+// Completion must survive reload; external practice resources remain reachable without a simulator.
 test('progress persists and practice links resolve', async ({page}) => {
   await page.goto(base+'basic-commands/');
   await page.getByRole('button',{name:'Mark lesson complete'}).click();
@@ -22,6 +25,7 @@ test('progress persists and practice links resolve', async ({page}) => {
   await expect(page).toHaveURL(/\/resources\/interactive-platforms\/$/);
   await expect(page.locator('h1')).toContainText('Interactive Git Learning Platforms');
 });
+// Retain the axe report for diagnosis and fail on serious or critical findings.
 test('mobile layout and accessibility report', async ({page}, info) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto(base);

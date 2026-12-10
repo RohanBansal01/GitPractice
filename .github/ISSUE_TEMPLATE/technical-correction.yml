@@ -1,3 +1,4 @@
+# Collect reproduction details without requesting credentials or private repository data.
 name: Technical correction
 description: Report an inaccurate or unsafe example
 body:

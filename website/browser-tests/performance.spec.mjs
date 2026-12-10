@@ -1,9 +1,12 @@
+/** Laboratory regression budgets for representative routes, not field Core Web Vitals. */
 import {test,expect} from '@playwright/test';
 test('laboratory performance evidence',async({page,browserName},info)=>{
   test.skip(browserName!=='chromium','Chromium performance observer coverage');
+  // Install observers before page scripts so initial rendering shifts are included.
   await page.addInitScript(()=>{
     window.gpMetrics={lcp:null,cls:0,interactionSamples:[],shifts:[]};
     let sessionStart=0,lastShift=0,sessionValue=0;
+    // Track the largest CLS session window rather than summing unrelated shifts.
     for(const type of ['largest-contentful-paint','layout-shift','event']){
       if(!PerformanceObserver.supportedEntryTypes.includes(type))continue;
       new PerformanceObserver(list=>{
@@ -11,6 +14,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
           if(type==='largest-contentful-paint')window.gpMetrics.lcp=e.startTime;
           if(type==='layout-shift'&&!e.hadRecentInput){
             window.gpMetrics.shifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>({node:s.node?.nodeName,cls:s.node?.getAttribute?.('class'),id:s.node?.id,previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});
+            // A CLS session ends after a one-second gap or five seconds from its first shift.
             if(sessionValue && e.startTime-lastShift<1000 && e.startTime-sessionStart<5000)sessionValue+=e.value;
             else {sessionStart=e.startTime;sessionValue=e.value;}
             lastShift=e.startTime;window.gpMetrics.cls=Math.max(window.gpMetrics.cls,sessionValue);
@@ -29,6 +33,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
       await page.waitForTimeout(1500);
       await page.keyboard.press('Tab');
       const data=await page.evaluate(()=>({ ...window.gpMetrics,navigation:performance.getEntriesByType('navigation')[0]?.toJSON(),resources:performance.getEntriesByType('resource').length}));
+      // Preserve evidence before assertions so failed budgets retain route-specific diagnostics.
       await info.attach('lab-'+width+'-'+(route.replaceAll('/','-')||'home'),{body:JSON.stringify(data,null,2),contentType:'application/json'});
       expect.soft(data.navigation?.duration,route+' @ '+width).toBeLessThan(15000);
       if(data.cls>0.25) console.error('CLS evidence',route,width,JSON.stringify(data.shifts));

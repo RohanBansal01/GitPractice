@@ -9,6 +9,13 @@ from urllib.parse import urlsplit
 out = Path(__file__).resolve().parents[1] / "audit-output"
 urls = json.loads((out / "urls.json").read_text(encoding="utf-8"))
 def probe(url):
+    """Probe an inventoried URL and return a JSON-serializable outcome dictionary.
+
+    Only allowlisted HTTPS hosts without credentials, explicit ports or known
+    placeholders are eligible. Record HTTP status and final destination or an
+    error detail. urllib follows redirects; the allowlist applies to initial URLs.
+    HTTP success does not establish content relevance or fragment validity.
+    """
     try:
         parsed = urlsplit(url)
         port = parsed.port

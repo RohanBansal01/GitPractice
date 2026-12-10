@@ -6,7 +6,13 @@ import unittest
 from pathlib import Path
 
 class GitLabs(unittest.TestCase):
+    """Exercise real Git commands in isolated temporary repositories.
+
+    Each test starts from a baseline commit and uses deterministic identity,
+    line endings and configuration. Cleanup runs even after assertion failures.
+    """
     def setUp(self):
+        """Create a disposable repository and baseline commit for each independent test."""
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -22,20 +28,28 @@ class GitLabs(unittest.TestCase):
         self.commit("base")
 
     def git(self, *args, code=0):
+        """Run Git with argument tokens in the isolated repository.
+
+        Assert the expected exit code (including intentional failures), return
+        stdout without trailing line endings, and fail on a 60-second timeout.
+        """
         p = subprocess.run(["git", *args], cwd=self.repo, env=self.env, capture_output=True, text=True, timeout=60)
         self.assertEqual(p.returncode, code, (args, p.stdout, p.stderr))
         return p.stdout.rstrip("\r\n")
 
     def write(self, value, name="example.txt"):
+        """Replace a fixture file with UTF-8 content and a deterministic LF ending."""
         (self.repo / name).write_bytes((value + "\n").encode())
 
     def commit(self, value):
+        """Write and stage example.txt, commit it, and return the resulting HEAD SHA."""
         self.write(value)
         self.git("add", "example.txt")
         self.git("commit", "-m", value)
         return self.git("rev-parse", "HEAD")
 
     def test_reset_restore(self):
+        """Verify soft reset preserves staged changes and restore clears each layer independently."""
         base = self.git("rev-parse", "HEAD")
         self.commit("second")
         self.git("reset", "--soft", base)
@@ -46,6 +60,7 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
 
     def test_revert(self):
+        """Verify a compensating commit restores content without rewriting the reverted commit."""
         base = self.git("rev-parse", "HEAD")
         second = self.commit("second")
         self.git("revert", "--no-edit", second)
@@ -53,6 +68,7 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD^"), second)
 
     def test_cherry_pick(self):
+        """Verify a change transfers to divergent history with a distinct commit identity."""
         self.git("switch", "-c", "feature")
         self.write("fix", "fix.txt")
         self.git("add", "fix.txt")
@@ -65,6 +81,7 @@ class GitLabs(unittest.TestCase):
         self.assertEqual((self.repo / "fix.txt").read_bytes(), b"fix\n")
 
     def test_conflict_abort(self):
+        """Verify three conflict stages exist and abort restores the original clean branch tip."""
         self.git("switch", "-c", "feature")
         self.commit("feature")
         self.git("switch", "main")
@@ -76,6 +93,7 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
 
     def test_rerere(self):
+        """Verify a recorded resolution is reused when the same conflict recurs."""
         self.git("config", "rerere.enabled", "true")
         self.git("config", "rerere.autoupdate", "false")
         self.git("switch", "-c", "feature")
@@ -92,6 +110,7 @@ class GitLabs(unittest.TestCase):
         self.git("commit", "-m", "resolved merge")
 
     def test_bisect(self):
+        """Locate the first bad commit using ref boundaries and restore the original tip."""
         good = self.git("rev-parse", "HEAD")
         self.commit("still good")
         bad = self.commit("bug")
@@ -120,12 +139,14 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), tip)
 
     def test_tags(self):
+        """Distinguish lightweight commit references from annotated tag objects."""
         self.git("tag", "light")
         self.git("tag", "-a", "annotated", "-m", "release")
         self.assertEqual(self.git("cat-file", "-t", "light"), "commit")
         self.assertEqual(self.git("cat-file", "-t", "annotated"), "tag")
 
     def test_stash(self):
+        """Verify stash apply restores changes without consuming the stash entry."""
         self.write("edit")
         self.git("stash", "push", "-m", "practice")
         self.assertEqual(self.git("status", "--porcelain"), "")
@@ -134,6 +155,7 @@ class GitLabs(unittest.TestCase):
         self.assertNotEqual(self.git("stash", "list"), "")
 
     def test_fast_forward(self):
+        """Verify an ancestor branch advances directly to the feature tip."""
         self.git("switch", "-c", "feature")
         tip = self.commit("feature")
         self.git("switch", "main")
@@ -141,6 +163,7 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), tip)
 
     def test_reflog_recovery(self):
+        """Recover a commit discarded by hard reset through its reflog entry."""
         base = self.git("rev-parse", "HEAD")
         tip = self.commit("recoverable")
         self.git("reset", "--hard", base)
@@ -149,16 +172,19 @@ class GitLabs(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "recovered"), tip)
 
     def test_ignore(self):
+        """Verify Git recognizes a fixture matching the repository ignore pattern."""
         self.write("*.tmp", ".gitignore")
         self.write("temporary", "sample.tmp")
         self.assertEqual(self.git("check-ignore", "sample.tmp"), "sample.tmp")
 
     def test_clean_dry_run(self):
+        """Verify dry-run clean reports untracked files without deleting them."""
         self.write("temporary", "sample.tmp")
         self.assertIn("sample.tmp", self.git("clean", "-nd"))
         self.assertTrue((self.repo / "sample.tmp").exists())
 
     def test_detached_head(self):
+        """Verify detached HEAD has no symbolic branch and can be recovered into a branch."""
         tip = self.git("rev-parse", "HEAD")
         self.git("switch", "--detach", tip)
         self.git("symbolic-ref", "-q", "HEAD", code=1)

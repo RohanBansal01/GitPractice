@@ -1,4 +1,9 @@
 ---
+/**
+ * Extend the native footer with lesson progress, accessible overflow and diagrams.
+ * Published pages use pre-rendered SVGs; local builds fall back to Mermaid at runtime.
+ * Keep data attributes synchronized with prerender-diagrams.mjs and custom.css.
+ */
 import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
@@ -9,6 +14,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 
   // Preserve table semantics while making horizontally scrolling tables keyboard reachable.
   const scrollRegions = document.querySelectorAll<HTMLElement>('.sl-markdown-content table, .sl-markdown-content pre');
+  /** Maintain tab stops for visible overflowing regions without interrupting current focus. */
   const updateScrollFocus = () => {
     for (const region of scrollRegions) {
       if (region.getClientRects().length && (region.scrollWidth > region.clientWidth + 1 || region.scrollHeight > region.clientHeight + 1)) {
@@ -22,6 +28,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   scrollRegions.forEach(region => observer.observe(region));
   updateScrollFocus();
   document.fonts.ready.then(updateScrollFocus);
+  // Published SVGs need only source-toggle listeners; do not render them again.
   for (const group of document.querySelectorAll<HTMLElement>('[data-gp-prerendered]')) {
     const toggle = group.querySelector<HTMLButtonElement>('.gp-diagram-toggle')!;
     const frame = group.querySelector<HTMLElement>('[data-gp-diagram-source]')!;
@@ -42,6 +49,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     if (!module) document.documentElement.removeAttribute('data-gp-diagrams-pending');
     else {
     const { default: mermaid } = module;
+    // Preserve source line breaks from Expressive Code and keep the entire frame available as fallback.
     const entries = [...new Set(Array.from(blocks, block => block.closest('pre')).filter(Boolean))].map((pre, index) => {
       const source = Array.from(pre!.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre!.textContent || '';
       const frame = (pre!.closest('.expressive-code') || pre) as HTMLElement;
@@ -81,6 +89,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     let generation = 0;
     let requestedTheme = '';
     let queue = Promise.resolve();
+    /**
+     * Schedule a render only when the requested theme changes.
+     * Mermaid configuration is shared, so serialize rendering and reject stale generations.
+     * On failure expose the original source; clear the pending marker only for the latest request.
+     */
     function redraw() {
       const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
       if (theme === requestedTheme) return;

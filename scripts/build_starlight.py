@@ -36,9 +36,20 @@ DESCRIPTIONS = {
 GITHUB = "https://github.com/RohanBansal01/GitPractice/blob/master/"
 
 def slug(name):
+    """Return a route stem for a repository-relative Markdown path.
+
+    Nested README files map to their parent directory; callers handle the root
+    README separately and normalize case when publishing.
+    """
     return name.removesuffix("/README.md") if name.endswith("/README.md") else name.removesuffix(".md")
 
 def main():
+    """Rebuild generated content and public assets from canonical repository files.
+
+    Deletes and recreates DOCS and PUBLIC, converts headings to frontmatter,
+    preserves original title anchors and rewrites links outside fenced examples.
+    Run before Astro build; missing source files and count mismatches fail CI.
+    """
     build_export()
     for directory in (DOCS, PUBLIC):
         if directory.exists():
@@ -52,6 +63,11 @@ def main():
             anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
             source = source[:title_match.start()] + f'<a id="{anchor}"></a>\n' + source[title_match.end():]
         def rewrite(match):
+            """Resolve a Markdown link relative to the current source document.
+
+            Published documents become Pages routes; other existing files link to
+            GitHub. Preserve external, absolute and unresolved links for validation.
+            """
             link = match.group(1)
             parsed = urlsplit(link)
             if parsed.scheme or parsed.netloc or not parsed.path or link.startswith("/"):

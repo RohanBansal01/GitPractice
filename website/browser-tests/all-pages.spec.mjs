@@ -1,8 +1,15 @@
+// Discover routes from dist so new lessons automatically receive responsive and accessibility coverage.
 import { test, expect } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 const base='/GitPractice/';
+/**
+ * Discover generated index pages recursively, using URL-style prefixes independent of OS paths.
+ * @param {string} dir - Current directory in the published tree.
+ * @param {string} prefix - Accumulated route prefix.
+ * @returns {string[]} Relative routes, including the empty homepage route.
+ */
 function routes(dir='dist',prefix='') {
   return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?routes(join(dir,e.name),prefix+e.name+'/'):e.name==='index.html'?[prefix]:[]);
 }
@@ -12,6 +19,7 @@ for(const route of routes().sort()) {
     test.setTimeout(300000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
+    // Routine runs cover mobile and desktop; full audits expand widths and browser engines.
     for(const width of full?[320,375,390,430,768,1024,1440,1920]:[390,1440]){
       await page.setViewportSize({width,height:900});
       const response=await page.goto(base+route, {waitUntil:'load'});
@@ -21,6 +29,7 @@ for(const route of routes().sort()) {
         await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
         await page.evaluate(async()=>{await document.fonts.ready;});
         await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'));
+        // Each source frame must have exactly one visible SVG and one static wrapper per theme.
         const sources=page.locator('pre[data-language="mermaid"], pre:has(> code.language-mermaid), pre[data-lang="mermaid"]');
         const count=await sources.count();
         await expect(page.locator('.gp-diagram-group .mermaid svg:visible')).toHaveCount(count);

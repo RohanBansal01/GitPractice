@@ -1,3 +1,4 @@
+# Validate the publish artifact on PRs; only master pushes may deploy to Pages.
 name: Documentation website
 on:
   pull_request:
@@ -6,6 +7,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * 1'
+ # Separate event types so a PR or scheduled audit cannot cancel a master publication.
 concurrency:
   group: website-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
@@ -26,6 +28,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      # The deploy job is skipped on PRs. Keep extraction markers aligned with the retry block below.
       - name: Validate deployment smoke-check shell syntax
         run: |
           sed -n '/^          for attempt in 1 2 3 4 5; do$/,/^          exit 1$/p' .github/workflows/pages.yml > /tmp/gitpractice-smoke-check.sh
@@ -46,6 +49,7 @@ jobs:
       - run: python scripts/publish_metadata.py
       - run: npx playwright install --with-deps ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && 'chromium firefox webkit' || 'chromium' }}
         working-directory: website
+      # Mutate the artifact before HTML and browser checks so tests exercise the published output.
       - run: npm run prerender:diagrams
         working-directory: website
       - run: python scripts/check_starlight.py
@@ -66,6 +70,7 @@ jobs:
         if: github.event_name == 'push'
         with:
           path: website/dist
+  # Serialize publication and grant write permissions only to this job.
   deploy:
     concurrency:
       group: gitpractice-pages
@@ -84,6 +89,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
 
+      # Retry live checks to tolerate Pages propagation; a successful upload alone is insufficient.
       - name: Verify deployed homepage
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
