@@ -1,3 +1,4 @@
+# This configuration updates Actions dependencies only; website npm dependencies are maintained separately.
 version: 2
 updates:
   - package-ecosystem: github-actions
