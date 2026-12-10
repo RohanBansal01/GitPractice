@@ -29,7 +29,21 @@ try {
       for(const c of n.childNodes||[])walk(c,frame);
     }
     walk(doc,null);
-    if(!frames.length)continue;
+    // Remove duplicate learning studios before first paint, not after hydration.
+    const studios=[];
+    function collect(n){
+      if(attr(n,'data-studio')!==undefined)studios.push(n);
+      for(const c of n.childNodes||[])collect(c);
+    }
+    collect(doc);
+    for(const n of studios.slice(1)){
+      const parent=n.parentNode;
+      parent.childNodes.splice(parent.childNodes.indexOf(n),1);
+    }
+    if(!frames.length){
+      if(studios.length>1)await writeFile(file,serialize(doc));
+      continue;
+    }
     const route=relative(root,dirname(file)).split('\\').join('/');
     await page.goto(origin+base+(route?route+'/':''),{waitUntil:'load'});
     async function capture(theme){
@@ -60,6 +74,17 @@ try {
       parent.childNodes.splice(parent.childNodes.indexOf(frame),1,replacement);
       total++;
     }
+    // Reserve intrinsic image dimensions from the loaded page where available.
+    const dimensions=await page.locator('img').evaluateAll(images=>images.filter(i=>i.naturalWidth&&i.naturalHeight).map(i=>[i.getAttribute('src'),[i.naturalWidth,i.naturalHeight]]));
+    const sizes=new Map(dimensions);
+    function reserve(n){
+      if(n.tagName==='img' && sizes.has(attr(n,'src')) && !attr(n,'width') && !attr(n,'height')){
+        const [width,height]=sizes.get(attr(n,'src'));
+        n.attrs.push({name:'width',value:String(width)},{name:'height',value:String(height)});
+      }
+      for(const c of n.childNodes||[])reserve(c);
+    }
+    reserve(doc);
     await writeFile(file,serialize(doc));
     console.log(file+': '+frames.length+' diagrams');
   }
