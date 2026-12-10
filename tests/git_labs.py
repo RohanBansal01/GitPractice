@@ -7,6 +7,7 @@ from pathlib import Path
 
 class GitLabs(unittest.TestCase):
     def setUp(self):
+        """Create a disposable repository and baseline commit for each independent test."""
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
