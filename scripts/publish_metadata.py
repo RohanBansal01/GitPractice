@@ -11,13 +11,16 @@ AUTHOR = {"@type": "Person", "name": "Rohan Bansal", "url": "https://github.com/
 REPO = "https://github.com/RohanBansal01/GitPractice"
 
 class Metadata(HTMLParser):
+    """Collect canonical URLs, description values and title counts for one HTML page."""
     def __init__(self, html):
+        """Parse HTML immediately so callers can assert metadata cardinality."""
         super().__init__()
         self.canonical = []
         self.descriptions = []
         self.titles = 0
         self.feed(html)
     def handle_starttag(self, tag, attrs):
+        """Record only tags relevant to canonical and search metadata validation."""
         a = dict(attrs)
         if tag == "title":
             self.titles += 1
@@ -27,7 +30,12 @@ class Metadata(HTMLParser):
             self.descriptions.append(a.get("content", ""))
 
 def main():
-    """Inject structured metadata and verify canonical URLs and sitemap membership."""
+    """Inject structured metadata and verify canonical URLs and sitemap membership.
+
+    Mutates freshly built dist HTML in place; run once per clean build to avoid
+    duplicate JSON-LD. Validate sitemap entries against generated routes and
+    require nonempty discovery assets. Does not verify search-engine indexing.
+    """
     routes = set()
     for path in DIST.rglob("index.html"):
         relative = path.parent.relative_to(DIST).as_posix()
