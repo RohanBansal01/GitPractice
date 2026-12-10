@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+const base='/GitPractice/';
+function routes(dir='dist',prefix='') {
+  return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?routes(join(dir,e.name),prefix+e.name+'/'):e.name==='index.html'?[prefix]:[]);
+}
+const full=process.env.FULL_UI_AUDIT==='1';
+for(const route of routes().sort()) {
+  test('route audit: '+(route||'home'),async({page},info)=>{
+    test.setTimeout(120000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    for(const width of full?[320,375,390,430,768,1024,1440]:[390,1440]){
+      await page.setViewportSize({width,height:900});
+      const response=await page.goto(base+route);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      for(const theme of ['light','dark']){
+        await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+        await expect(page.locator('a[href="/GitPractice/playground/"]')).toHaveCount(0);
+        await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+        await page.evaluate(()=>window.scrollTo(0,0));
+        if(full) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png')});
+      }
+    }
+    if(full){
+      const result=await new AxeBuilder({page}).analyze();
+      await info.attach('axe',{body:JSON.stringify(result.violations,null,2),contentType:'application/json'});
+      expect(result.violations.filter(v=>v.impact==='critical')).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+}
