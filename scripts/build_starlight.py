@@ -39,6 +39,7 @@ def slug(name):
     return name.removesuffix("/README.md") if name.endswith("/README.md") else name.removesuffix(".md")
 
 def main():
+    """Rebuild generated content and public assets; edit repository Markdown, not generated files."""
     build_export()
     for directory in (DOCS, PUBLIC):
         if directory.exists():
