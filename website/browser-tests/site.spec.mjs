@@ -90,22 +90,34 @@ test('homepage heading is not covered by header', async ({page})=>{
   }
 });
 
-test('lesson studio supports guided reading and restores full content',async ({page})=>{
+test('lesson studio defaults to guided reading and keeps modes exclusive',async ({page})=>{
  await page.goto(base+'basic-commands/');
  const studio=page.locator('[data-studio]').first();
- await expect(studio).toBeVisible();
- await studio.getByRole('button',{name:'Focus mode'}).click();
- await expect(page.locator('body')).toHaveClass(/studio-focus/);
- await studio.getByRole('button',{name:'Focus mode'}).click();
- await expect(studio.getByRole('button',{name:'Step-by-step mode'})).toBeEnabled();
- await studio.getByRole('button',{name:'Step-by-step mode'}).click();
+ const focus=studio.getByRole('button',{name:'Focus mode'});
+ const step=studio.getByRole('button',{name:'Step-by-step mode'});
+ await expect(step).toHaveAttribute('aria-pressed','true');
+ await expect(focus).toHaveAttribute('aria-pressed','false');
+ await expect(studio.locator('[data-section-status]')).toContainText('Section 1');
  await expect(page.locator('.studio-step-hidden').first()).toBeHidden();
+ await step.click();
+ await expect(step).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'Next section'}).click();
  await expect(studio.locator('[data-section-status]')).toContainText('Section 2');
  await page.getByRole('button',{name:'Previous section'}).click();
  await expect(studio.locator('[data-section-status]')).toContainText('Section 1');
- await studio.getByRole('button',{name:'Step-by-step mode'}).click();
+ await focus.click();
+ await expect(focus).toHaveAttribute('aria-pressed','true');
+ await expect(step).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('body')).toHaveClass(/studio-focus/);
  await expect(page.locator('.studio-step-hidden')).toHaveCount(0);
+ await focus.click();
+ await expect(focus).toHaveAttribute('aria-pressed','true');
+ await step.click();
+ await expect(step).toHaveAttribute('aria-pressed','true');
+ await expect(focus).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('body')).not.toHaveClass(/studio-focus/);
+ await page.reload();
+ await expect(step).toHaveAttribute('aria-pressed','true');
 });
 
 test('responsive lessons have no duplicate heading borders or page overflow', async ({page}, info) => {
@@ -123,6 +135,7 @@ test('responsive lessons have no duplicate heading borders or page overflow', as
   await page.goto(base+'basic-commands/');
   for(const theme of ['light','dark']){
     await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+    await page.getByRole('button',{name:'Focus mode'}).click();
     const heading=page.getByRole('heading',{name:'4. Repository Status Explained',exact:true});
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toBeVisible();
@@ -151,6 +164,7 @@ test('overflowing terminal blocks support keyboard scrolling', async ({page}) =>
   await page.setViewportSize({width:390,height:900});
   await page.goto('/GitPractice/repository-management/');
   await page.evaluate(()=>document.fonts.ready);
+  await page.getByRole('button',{name:'Focus mode'}).click();
   const blocks=page.locator('.sl-markdown-content pre');
   await expect.poll(async()=>blocks.evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length && n.scrollWidth>n.clientWidth+1).length)).toBeGreaterThan(0);
   const index=await blocks.evaluateAll(nodes=>nodes.findIndex(n=>n.getClientRects().length && n.scrollWidth>n.clientWidth+1));
@@ -166,7 +180,7 @@ test('overflowing terminal blocks support keyboard scrolling', async ({page}) =>
 
 test('guided reading moves keyboard focus to the next section',async({page})=>{
   await page.goto(base+'basic-commands/');
-  await page.getByRole('button',{name:'Step-by-step mode'}).click();
+  await expect(page.getByRole('button',{name:'Step-by-step mode'})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Next section'}).click();
   await expect(page.locator('[data-studio]')).toHaveCount(1);
   await expect(page.locator('[data-section-status]')).toContainText('Section 2');
