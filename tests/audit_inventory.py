@@ -12,6 +12,7 @@ for pattern in ('diagram-*.mmd', 'diagram-*.svg'):
     for stale in diagrams.glob(pattern):
         stale.unlink()
 urls = {}
+# Inventory examples as data; never execute arbitrary tutorial snippets.
 examples = []
 for path in sorted(root.rglob("*.md")):
     if any(part in (".git", "node_modules", "audit-output", "dist", ".astro", "site-source") for part in path.parts):
