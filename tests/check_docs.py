@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 anchor_warnings = []
-files = sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts)
+files = sorted(p for p in ROOT.rglob("*.md") if not {".git", "node_modules", "dist", ".astro"}.intersection(p.relative_to(ROOT).parts))
 def anchors(path):
     result = set()
     counts = {}
@@ -65,6 +65,18 @@ for path in files:
                     anchor_warnings.append(f"{path.relative_to(ROOT)}:{number}: review anchor {match.group(1)}")
     if fence:
         errors.append(f"{path.relative_to(ROOT)}: unclosed fence")
+# Curriculum entry points must link directly to their core chapters.
+required = {
+    "gitpractice-roadmap.md": ["basic-commands.md", "branching.md", "stashing.md", "rebasing.md", "conflicts.md", "git-workflow.md", "git-internals.md", "disaster-recovery.md", "advanced-curriculum.md"],
+    "advanced-curriculum.md": ["gitpractice-roadmap.md", "advanced-git/README.md", "debugging/README.md", "repository-management/README.md", "internals/README.md", "github/README.md", "real-world-scenarios/README.md"],
+}
+for source, destinations in required.items():
+    content = (ROOT / source).read_text(encoding="utf-8")
+    for destination in destinations:
+        if f"]({destination})" not in content:
+            errors.append(f"{source}: missing curriculum link {destination}")
+if "/GitPractice/playground/" in (ROOT / "README.md").read_text(encoding="utf-8"):
+    errors.append("README.md: retired playground link")
 print(f"Scanned {len(files)} Markdown files")
 for error in errors:
     print(error)
