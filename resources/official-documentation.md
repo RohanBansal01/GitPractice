@@ -73,3 +73,10 @@ flowchart TD
  A --> C["Pro Git conceptual guide"]
  D["Question about GitHub"] --> E["GitHub Docs"]
 ```
+
+## Related learning
+
+- [gitpractice roadmap](../gitpractice-roadmap.md)
+- [advanced curriculum](../advanced-curriculum.md)
+
+[Back to top](#official-documentation-)
