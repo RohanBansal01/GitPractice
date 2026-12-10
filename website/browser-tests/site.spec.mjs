@@ -124,3 +124,19 @@ test('responsive lessons have no duplicate heading borders or page overflow', as
     await page.screenshot({path:info.outputPath('mobile-lesson-'+theme+'.png')});
   }
 });
+
+test('completion ignores obsolete and non-lesson routes', async ({page}) => {
+  await page.goto(base+'basic-commands/');
+  await page.evaluate(()=>localStorage.setItem('gitpractice-completed-v1',JSON.stringify(['/GitPractice/playground','/GitPractice/security'])));
+  await page.reload();
+  await expect(page.locator('[data-progress]')).toHaveText(/^0 \/ \d+ lessons$/);
+  await page.getByRole('button',{name:'Mark lesson complete'}).click();
+  await expect(page.locator('[data-progress]')).toHaveText(/^1 \/ \d+ lessons$/);
+  await page.getByRole('button',{name:'Completed · Undo'}).click();
+  await expect(page.locator('[data-progress]')).toHaveText(/^0 \/ \d+ lessons$/);
+  for(const route of ['security/','resources/interactive-platforms/','404.html']) {
+    await page.goto(base+route);
+    await expect(page.locator('[data-complete]')).toHaveCount(0);
+    await expect(page.locator('[data-studio]')).toHaveCount(0);
+  }
+});
