@@ -71,7 +71,7 @@ jobs:
             website/playwright-report/
       # Require nonempty homepage, discovery corpus and sitemap before artifact upload.
       - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         if: github.event_name == 'push'
         with:
           path: website/dist
