@@ -6,12 +6,14 @@ from build_starlight import ROOT, PATHS, slug
 class Page(HTMLParser):
     """Collect headings, links and fragment targets from the actual publish artifact."""
     def __init__(self, html):
+        """Parse a complete HTML string and populate heading, link and ID collections."""
         super().__init__()
         self.h1 = 0
         self.links = []
         self.ids = set()
         self.feed(html)
     def handle_starttag(self, tag, attrs):
+        """Collect explicit IDs, legacy named anchors and navigation references."""
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.add(attributes["id"])
@@ -48,6 +50,10 @@ for marker in ["Master Git.", "gp-landing", "/GitPractice/introduction/", "/GitP
 # Validate local stylesheet and script URLs against the actual publish directory.
 from urllib.parse import urlsplit, unquote
 class Assets(HTMLParser):
+    """Assert that project-relative script and stylesheet URLs resolve in dist.
+
+    External assets and other link relations are outside this check's scope.
+    """
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         url = a.get("src") if tag == "script" else a.get("href") if tag == "link" and a.get("rel") in ("stylesheet", "modulepreload") else None
