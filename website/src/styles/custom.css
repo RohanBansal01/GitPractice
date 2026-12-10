@@ -192,3 +192,6 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .sl-markdown-content table:focus-visible { outline-offset: -3px; }
 /* Adjacent standalone badge links need independent touch targets. */
 .sl-markdown-content p > a:has(> img) { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; margin: 2px; }
+
+.sl-markdown-content pre:focus-visible,
+.sl-markdown-content table:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: -3px; }
