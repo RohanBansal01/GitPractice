@@ -26,6 +26,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Validate deployment smoke-check shell syntax
+        run: |
+          sed -n '/^          for attempt in 1 2 3 4 5; do$/,/^          exit 1$/p' .github/workflows/pages.yml > /tmp/gitpractice-smoke-check.sh
+          test -s /tmp/gitpractice-smoke-check.sh
+          bash -n /tmp/gitpractice-smoke-check.sh
       - run: python scripts/build_starlight.py
       - run: npm install --no-audit --no-fund
         working-directory: website
@@ -77,7 +82,13 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           for attempt in 1 2 3 4 5; do
-            if curl -fsSL --max-time 30 "$SITE_URL" -o /tmp/gitpractice-home.html && grep -q 'gp-landing' /tmp/gitpractice-home.html && ! grep -qiE 'try the playground|interactive git playground|href="[^" ]*/playground/?"' /tmp/gitpractice-home.html; && curl -fsSL --max-time 30 "${SITE_URL%/}/advanced-curriculum/" -o /tmp/gitpractice-diagrams.html && grep -q 'data-gp-prerendered' /tmp/gitpractice-diagrams.html; then exit 0; fi
+            if curl -fsSL --max-time 30 "$SITE_URL" -o /tmp/gitpractice-home.html &&
+               grep -q 'gp-landing' /tmp/gitpractice-home.html &&
+               ! grep -qiE 'try the playground|interactive git playground|href="[^" ]*/playground/?"' /tmp/gitpractice-home.html &&
+               curl -fsSL --max-time 30 "${SITE_URL%/}/advanced-curriculum/" -o /tmp/gitpractice-diagrams.html &&
+               grep -q 'data-gp-prerendered' /tmp/gitpractice-diagrams.html; then
+              exit 0
+            fi
             sleep 15
           done
           exit 1
