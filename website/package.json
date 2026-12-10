@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "prerender:diagrams": "node scripts/prerender-diagrams.mjs"
   },
   "dependencies": {
     "astro": "5.13.2",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.55.1",
-    "@axe-core/playwright": "4.10.2"
+    "@axe-core/playwright": "4.10.2",
+    "parse5": "7.3.0"
   }
 }
