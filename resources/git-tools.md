@@ -466,3 +466,11 @@ flowchart TD
  A --> D["Credential manager for authentication"]
  A --> E["Hosting and CI tools for collaboration"]
 ```
+
+## Related learning
+
+- [docs/git tools industry guide](../docs/git-tools-industry-guide.md)
+- [github tricks](../github-tricks.md)
+- [repository management](../repository-management/README.md)
+
+[Back to top](#git-tools-and-industry-setup-guide)
