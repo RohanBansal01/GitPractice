@@ -43,6 +43,7 @@ PATHS = [
 BASE = "https://github.com/RohanBansal01/GitPractice/blob/master/"
 
 def main():
+    """Recreate staging and export the canonical learning corpus without editing sources."""
     if SOURCE.exists():
         shutil.rmtree(SOURCE)
     SOURCE.mkdir()
