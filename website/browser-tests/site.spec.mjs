@@ -1,3 +1,4 @@
+// Target interaction regressions that route-level layout audits cannot establish.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const base = '/GitPractice/';
