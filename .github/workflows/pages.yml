@@ -10,7 +10,7 @@ jobs:
   build:
     # Playwright 1.55 supports Ubuntu 24.04, not Ubuntu 26.04.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -28,17 +28,19 @@ jobs:
         working-directory: website
       - run: python scripts/publish_metadata.py
       - run: python scripts/check_starlight.py
-      - run: npx playwright install --with-deps ${{ github.event_name == 'workflow_dispatch' && 'chromium firefox webkit' || 'chromium' }}
+      - run: npx playwright install --with-deps chromium firefox webkit
         working-directory: website
       - run: npm run test:browser
         env:
-          FULL_UI_AUDIT: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FULL_UI_AUDIT: '1'
         working-directory: website
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: website-browser-evidence
-          path: website/test-results/
+          path: |
+            website/test-results/
+            website/playwright-report/
       - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.event_name != 'pull_request'
