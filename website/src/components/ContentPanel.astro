@@ -1,7 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const lesson = !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname !== base && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname);
+const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname !== base && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname);
 ---
 <Default>
   {lesson && <div class="studio" data-studio>
@@ -50,8 +50,8 @@ const lesson = !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && 
     focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
     document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
-    function progress(){const rect=article!.getBoundingClientRect();const total=Math.max(1,rect.height-innerHeight);const value=Math.round(Math.max(0,Math.min(1,-rect.top/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
-    addEventListener('scroll',progress,{passive:true});progress();
+    function progress(){const rect=article!.getBoundingClientRect();const top=document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;const total=Math.max(1,rect.height-innerHeight+top);const value=rect.bottom<=innerHeight?100:Math.round(Math.max(0,Math.min(1,(top-rect.top)/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
+    addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);new ResizeObserver(progress).observe(article);progress();
   }
 </script>
 <style is:global>
