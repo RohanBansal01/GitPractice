@@ -35,7 +35,7 @@ test('mobile layout and accessibility report', async ({page}, info) => {
 
 test('premium learning page navigation and responsive layout', async ({page}, info) => {
   await page.goto(base);
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Great developers master their tools.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Master Git. Understand GitHub.');
   await expect(page.locator('.gp-landing')).toBeVisible();
   await expect(page.getByRole('link',{name:/try the playground|interactive git playground/i})).toHaveCount(0);
   await expect(page.locator('.hero .actions a')).toHaveCount(1);
