@@ -36,7 +36,22 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       diagram.setAttribute('aria-label','Git diagram, scroll horizontally if needed');
       diagram.hidden = true;
       frame.after(diagram);
-      return {source,frame,diagram};
+      // Keep source in normal flow until the reader explicitly opens the diagram.
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'gp-diagram-toggle';
+      toggle.textContent = 'View diagram';
+      toggle.setAttribute('aria-expanded','false');
+      toggle.hidden = true;
+      frame.before(toggle);
+      toggle.addEventListener('click',()=>{
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.textContent = open ? 'View diagram source' : 'View diagram';
+        diagram.hidden = !open;
+        frame.hidden = open;
+      });
+      return {source,frame,diagram,toggle};
     });
     let generation = 0;
     let requestedTheme = '';
@@ -56,11 +71,13 @@ import Default from '@astrojs/starlight/components/Footer.astro';
             const {svg} = await mermaid.render('gp-diagram-'+current+'-'+i,entry.source);
             if(current !== generation) return;
             entry.diagram.innerHTML = svg;
-            entry.diagram.hidden = false;
-            entry.frame.hidden = true;
+            entry.toggle.hidden = false;
           } catch {
             entry.diagram.hidden = true;
             entry.frame.hidden = false;
+            entry.toggle.hidden = true;
+            entry.toggle.setAttribute('aria-expanded','false');
+            entry.toggle.textContent = 'View diagram';
           }
         }
       }).finally(() => { if(current === generation) document.documentElement.removeAttribute('data-gp-diagrams-pending'); });
