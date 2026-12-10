@@ -4,6 +4,7 @@ from pathlib import Path
 from build_starlight import ROOT, PATHS, slug
 
 class Page(HTMLParser):
+    """Collect headings, links and fragment targets from the actual publish artifact."""
     def __init__(self, html):
         super().__init__()
         self.h1 = 0
