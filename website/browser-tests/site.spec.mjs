@@ -18,7 +18,7 @@ test('progress persists and practice links resolve', async ({page}) => {
   await page.getByRole('button',{name:'Mark lesson complete'}).click();
   await page.reload();
   await expect(page.getByRole('button',{name:'Completed · Undo'})).toBeVisible();
-  await page.getByRole('link',{name:'Explore practice resources'}).click();
+  await page.goto(base+'resources/interactive-platforms/');
   await expect(page).toHaveURL(/\/resources\/interactive-platforms\/$/);
   await expect(page.locator('h1')).toContainText('Interactive Git Learning Platforms');
 });
@@ -37,6 +37,8 @@ test('premium learning page navigation and responsive layout', async ({page}, in
   await page.goto(base);
   await expect(page.getByRole('heading',{level:1})).toHaveText('Great developers master their tools.');
   await expect(page.locator('.gp-landing')).toBeVisible();
+  await expect(page.getByRole('link',{name:/try the playground|interactive git playground/i})).toHaveCount(0);
+  await expect(page.locator('.hero .actions a')).toHaveCount(1);
   for (const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2)).toBe(true);

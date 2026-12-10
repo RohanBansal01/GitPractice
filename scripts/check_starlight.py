@@ -56,3 +56,7 @@ assert (dist / "googlec00729fd92996018.html").read_bytes() == (ROOT / "website/a
 
 for file in dist.rglob("index.html"):
     assert "/GitPractice/playground/" not in Page(file.read_text(encoding="utf-8")).links, file
+
+    html = file.read_text(encoding="utf-8").lower()
+    assert "try the playground" not in html, file
+    assert "interactive git playground" not in html, file
