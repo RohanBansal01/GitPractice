@@ -9,10 +9,14 @@ from urllib.parse import urlsplit
 out = Path(__file__).resolve().parents[1] / "audit-output"
 urls = json.loads((out / "urls.json").read_text(encoding="utf-8"))
 def probe(url):
-    parsed = urlsplit(url)
+    try:
+        parsed = urlsplit(url)
+        port = parsed.port
+    except ValueError as error:
+        return {"url": url, "status": "manual review", "detail": str(error)}
     # Only probe explicit public documentation hosts. Other URLs need manual review.
     allowed = {"github.com", "docs.github.com", "git-scm.com", "cli.github.com", "github.blog", "raw.githubusercontent.com", "www.youtube.com", "youtube.com", "youtu.be", "github.dev", "gitdiagram.com", "gitingest.com", "gitmcp.io", "deepwiki.com", "github1s.com", "gitreverse.com", "forgithub.com"}
-    if parsed.scheme != "https" or parsed.hostname not in allowed or parsed.username or parsed.password or parsed.port or any(x in url for x in ("OWNER", "USERNAME", "REPO", "SHA", "PATH", "{", "}")):
+    if parsed.scheme != "https" or parsed.hostname not in allowed or parsed.username or parsed.password or port or any(x in url for x in ("OWNER", "USERNAME", "REPO", "SHA", "PATH", "{", "}")):
         return {"url": url, "status": "manual review"}
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "GitPractice-documentation-audit/1.0"})
