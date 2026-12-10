@@ -1,3 +1,4 @@
+// Discover routes from dist so new lessons automatically receive responsive and accessibility coverage.
 import { test, expect } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
