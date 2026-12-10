@@ -265,3 +265,13 @@ Check the command exit status and inspect `git status` and relevant refs or outp
 
 [Back to contents](#table-of-contents)
 
+## Related learning
+
+- [Git internals](../git-internals.md)
+- [Conflicts](../conflicts.md)
+- [Disaster recovery](../disaster-recovery.md)
+- [Production scenarios](../real-world-scenarios/README.md)
+- [Advanced curriculum](../advanced-curriculum.md)
+- [Main repository](../README.md)
+
+[Back to top](#debugging-and-investigation)
