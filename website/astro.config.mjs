@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://rohanbansal01.github.io',
+  // Keep this project Pages prefix aligned with generation scripts, tests and published URLs.
   base: '/GitPractice/',
   build: { inlineStylesheets: 'always' },
   integrations: [starlight({
