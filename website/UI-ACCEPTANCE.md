@@ -1,0 +1,27 @@
+# UI acceptance protocol
+
+Automated evidence is not manual sign-off. Record commit, deployment URL, date, tester, device, OS, browser, viewport, theme, route, expected and actual result, screenshot and issue severity. Do not record personal information without consent.
+
+## Visual review
+Download website-browser-evidence from CI. Review every generated route at all seven widths and both themes across Chromium, Firefox and WebKit. Review full-page captures at 390 and 1440; scroll other widths manually. Check headings, dividers, code frames, diagrams, tables, navigation, sticky elements, footer, overflow, spacing, typography and focus. Record each route and pass/fail; fix defects and rerun.
+
+## Real devices
+Use physical iPhone Safari, Android Chrome, tablet and desktop. Test portrait and landscape, touch targets, pinch zoom, keyboard, browser back, search, menu, theme, code copy, focus mode, step navigation, completion/undo, links and 404. Record actual hardware; emulation does not count.
+
+## Accessibility
+Target WCAG 2.2 AA. Automated axe checks are a subset. Manually verify keyboard-only operation, focus visibility/order and not obscured, skip link, screen reader (VoiceOver/NVDA/TalkBack), headings, meaningful link names, diagrams and alternatives, contrast, 200% zoom, 320px reflow, target size, reduced motion and status announcements. Record applicable success criteria and evidence. No compliance claim until reviewed.
+
+## Performance
+CI records lab LCP, cumulative layout-shift sum (not session-window CLS), navigation timing and event samples (not INP). Review representative pages on mobile and desktop. For real Core Web Vitals use Search Console/CrUX field data where available: p75 LCP <=2.5s, INP <=200ms, CLS <=0.1. If insufficient traffic, report unavailable, not passed. Lab measurements are diagnostic, not field data.
+
+## Learner study
+Recruit consenting beginners and experienced developers. Ask them to find a first lesson, explain staging, locate a recovery command, copy an example, switch theme, resume progress and find an external practice resource. Observe without coaching; record completion, time, errors, confusion and voluntary feedback. No fabricated participants or results.
+
+## Sign-off
+- Automated build and full browser matrix: pending CI
+- Manual every-page visual review: pending
+- Physical devices: pending
+- Manual WCAG review: pending
+- Field performance: pending availability
+- Learner study: pending recruitment
+- Resolve defects and repeat affected checks before claiming a 9.5 design target.
