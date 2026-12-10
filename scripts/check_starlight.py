@@ -55,6 +55,15 @@ class Assets(HTMLParser):
     External assets and other link relations are outside this check's scope.
     """
     def handle_starttag(self, tag, attrs):
+        """Validate local script, stylesheet and modulepreload references.
+
+        Args:
+            tag: HTML element name supplied by HTMLParser.
+            attrs: Attribute name/value pairs supplied by HTMLParser.
+
+        Raises:
+            AssertionError: A project-relative asset is absent from dist.
+        """
         a = dict(attrs)
         url = a.get("src") if tag == "script" else a.get("href") if tag == "link" and a.get("rel") in ("stylesheet", "modulepreload") else None
         if url and url.startswith("/GitPractice/"):
