@@ -340,3 +340,11 @@ flowchart TD
  A --> D["Hosting collaboration: browser or gh"]
  A --> E["Automation: CI runner"]
 ```
+
+## Related learning
+
+- [resources/git tools](../resources/git-tools.md)
+- [git github shortcuts](git-github-shortcuts.md)
+- [repository management](../repository-management/README.md)
+
+[Back to top](#git-tools-industry-guide)

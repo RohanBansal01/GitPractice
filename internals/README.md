@@ -290,3 +290,10 @@ git log --show-signature -1
 
 [Commit signing reference](https://git-scm.com/docs/git-verify-commit) · [Back to contents](#table-of-contents)
 
+## Related learning
+
+- [git internals](../git-internals.md)
+- [debugging](../debugging/README.md)
+- [disaster recovery](../disaster-recovery.md)
+
+[Back to top](#deep-git-internals)

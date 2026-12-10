@@ -7,6 +7,7 @@
 - [Run the checks](#run-the-checks)
 - [What is covered](#what-is-covered)
 - [Review checklist](#review-checklist)
+- [Extended audit](#extended-audit)
 
 ## Run the checks
 
@@ -53,4 +54,8 @@ The Markdown checker covers common inline local link paths and fenced block bala
 
 ## Extended audit
 
-External URLs, Mermaid rendering, hosted CLI examples and minimum-version compatibility still require independent verification. Do not infer these from passing local labs. Future checks should inventory examples, use an allowlisted public link probe and render diagrams without executing untrusted examples.
+The extended documentation workflow inventories examples and renders Mermaid diagrams; the external URL probe is a separate manual check. Website CI builds the published site and runs browser regression tests. Inspect actual workflow results; passing local labs does not prove hosted CLI examples, external links or minimum-version compatibility.
+
+See the [advanced curriculum](advanced-curriculum.md), [contribution guide](CONTRIBUTING.md) and [UI acceptance protocol](website/UI-ACCEPTANCE.md).
+
+[Back to top](#quality-assurance)

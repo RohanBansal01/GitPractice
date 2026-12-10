@@ -161,3 +161,10 @@ flowchart TD
  A --> C["PRs and issue tracking"]
  A --> D["Tools, shortcuts and Markdown"]
 ```
+
+## Related learning
+
+- [gitpractice roadmap](../gitpractice-roadmap.md)
+- [advanced curriculum](../advanced-curriculum.md)
+
+[Back to top](#-engineering-documentation)

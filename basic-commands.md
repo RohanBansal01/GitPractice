@@ -280,4 +280,11 @@ flowchart LR
  H["HEAD snapshot"] -->|git restore --staged| I
 ```
 
+## Related learning
+
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Branching](branching.md)
+- [Advanced daily Git](advanced-git/README.md)
+- [Main repository](README.md)
+
 [Back to top](#basic-git-commands--complete-guide-mental-model-first)

@@ -29,14 +29,20 @@ Use disposable repositories for local experiments and authorized sandbox reposit
 
 ## Validation status
 
-This curriculum covers 68 topics with topic-specific diagrams and expanded technical notes. A self-contained reset and restore lab is available in the advanced daily Git chapter. Examples have not been exhaustively executed, links and Mermaid rendering have not been independently validated, and some prerequisites require manual setup. Consult the linked official documentation before production use.
+This curriculum covers 68 topics with topic-specific diagrams and expanded technical notes. A self-contained reset and restore lab is available in the advanced daily Git chapter. Automated workflows cover selected Git labs, local Markdown links, example inventory and Mermaid rendering. Check actual CI results; examples and external references have not been exhaustively verified, and some prerequisites require manual setup. Consult the linked official documentation before production use.
 
 ## Automated practice
 
-See [quality assurance](quality-assurance.md) for eight isolated Git labs and the scope of automated checks.
+See [quality assurance](quality-assurance.md) for 13 isolated Git labs and the scope of automated checks.
 
 ## GitHub tricks and developer productivity
 
 Explore [GitHub tricks](github-tricks.md) for URL transformations, search, shortcuts, CLI recipes and hosted developer tools.
 
 For baseline exercises use Git 2.28 or newer; newer features have individual requirements (SSH signing 2.34, rebase --update-refs 2.38). Prefer a supported release.
+
+## Supporting study
+
+Use the [engineering guides](docs/README.md), [learning resources](resources/README.md) and [foundation roadmap](gitpractice-roadmap.md) as needed. Demonstrate each workflow in a disposable repository before applying it to shared history.
+
+[Back to top](#advanced-git-and-github-curriculum)

@@ -342,3 +342,11 @@ flowchart TD
  D -->|No| E["Address feedback"] --> C
  D -->|Yes| F["Authorized merge"]
 ```
+
+## Related learning
+
+- [git workflow](../git-workflow.md)
+- [github](../github/README.md)
+- [tickets and issue tracking](tickets-and-issue-tracking.md)
+
+[Back to top](#github-pull-request-pr-guide-templates--reviews)

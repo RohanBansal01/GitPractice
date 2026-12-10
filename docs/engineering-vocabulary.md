@@ -291,3 +291,11 @@ A branch reference can move backward or sideways. Squash merging does not preser
 flowchart LR
  A["Issue or ticket"] --> B["Branch"] --> C["Commits"] --> D["Pull request"] --> E["Review and checks"] --> F["Integration"]
 ```
+
+## Related learning
+
+- [engineering foundations](engineering-foundations.md)
+- [basic commands](../basic-commands.md)
+- [pull request guidelines](pull-request-guidelines.md)
+
+[Back to top](#engineering-vocabulary)

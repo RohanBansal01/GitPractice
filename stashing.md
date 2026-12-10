@@ -60,7 +60,7 @@ Without committing unfinished work.
 ## 3. What Git Stash Is NOT
 
 ❌ Not normally part of ordinary branch history  
-❌ Not pushed to remote  
+❌ Not transferred by ordinary branch pushes  
 ❌ Not safe forever  
 ❌ Not visible to teammates  
 
@@ -194,7 +194,7 @@ Commit History:
 
 ### 10.2 After `git stash`
 ```
-Working Directory: clean
+Working Directory: saved paths restored; excluded changes may remain
 Index: matches HEAD for saved tracked paths
 
 Stash Stack:
@@ -304,7 +304,7 @@ git stash clear
 
 ## Technical qualifications and practice prerequisites
 
-Default stash excludes untracked and ignored files. Use git stash push -u to include untracked files, or -a to include ignored files too. The index remains populated. Stash entries are internal commits. Use git stash apply --index to attempt restoration of staged state. A conflicting pop retains the stash. Clearing all stashes is destructive; inspect and drop individual entries instead.
+Default stash excludes untracked and ignored files. Use git stash push -u to include untracked files, or -a to include ignored files too. The index is reset to HEAD for saved paths; `--keep-index` changes this behavior. Stash entries are internal commits. Use git stash apply --index to attempt restoration of staged state. A conflicting pop retains the stash. Clearing all stashes is destructive; inspect and drop individual entries instead.
 
 Use a fresh disposable repository for each exercise. See [official Git manuals](https://git-scm.com/docs).
 
@@ -319,5 +319,12 @@ flowchart TD
  B -->|successful pop| E["Restore changes; drop entry"]
  B -->|conflicting pop| F["Resolve conflict; entry retained"]
 ```
+
+## Related learning
+
+- [Foundation roadmap](gitpractice-roadmap.md)
+- [Merge and rebase conflicts](conflicts.md)
+- [Worktrees and repository management](repository-management/README.md)
+- [Reproducible stash lab](quality-assurance.md)
 
 [Back to top](#git-stash)

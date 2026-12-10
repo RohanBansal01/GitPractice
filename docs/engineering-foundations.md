@@ -279,3 +279,11 @@ flowchart LR
  A["Requirement"] --> B["Design and implementation"] --> C["Review and testing"] --> D["Deployment"] --> E["Observe and learn"]
  E --> A
 ```
+
+## Related learning
+
+- [engineering vocabulary](engineering-vocabulary.md)
+- [tickets and issue tracking](tickets-and-issue-tracking.md)
+- [real world scenarios](../real-world-scenarios/README.md)
+
+[Back to top](#engineering-foundations--github)

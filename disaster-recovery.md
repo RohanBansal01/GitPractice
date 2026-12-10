@@ -254,4 +254,13 @@ flowchart TD
  D -->|No| G["Check backups or other clones"]
 ```
 
+## Related learning
+
+- [Git internals](git-internals.md)
+- [Advanced daily Git](advanced-git/README.md)
+- [Quality assurance](quality-assurance.md)
+- [Production scenarios](real-world-scenarios/README.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-disaster-recovery)

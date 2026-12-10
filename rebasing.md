@@ -328,4 +328,12 @@ flowchart TD
  end
 ```
 
+## Related learning
+
+- [Branching](branching.md)
+- [Interactive rebase](advanced-git/README.md#5-interactive-rebase)
+- [Disaster recovery](disaster-recovery.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-rebase--step-by-step)

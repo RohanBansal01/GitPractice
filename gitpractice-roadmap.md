@@ -53,7 +53,7 @@ git diff
 
 * You understand what a commit represents
 * You know what is staged vs unstaged
-* You are not afraid of making commits
+* You can stage selected edits, commit them and inspect the resulting history
 
 ---
 
@@ -66,10 +66,12 @@ git diff
 * Branches as pointers
 * Merging vs rebasing
 * Conflict basics
+* Temporarily shelving work with stash
 
 ### 2.2 Practice From Repo
 
 * [branching.md](branching.md)
+* [stashing.md](stashing.md)
 * [rebasing.md](rebasing.md)
 * [conflicts.md](conflicts.md)
 
@@ -81,6 +83,7 @@ git switch
 git merge
 git rebase
 git cherry-pick
+git stash
 ```
 
 ### 2.4 Common Mistakes to Learn From
@@ -153,7 +156,7 @@ git push
 ### 4.4 You’re Ready to Move On When
 
 * You understand that deleting commits usually means losing refs
-* You trust Git’s safety model
+* You can identify HEAD, a branch ref and a reflog recovery point
 
 ---
 
@@ -189,6 +192,8 @@ git revert
 
 ## 6. Additional Documentation / Reference Material
 
+Open the [engineering documentation index](docs/README.md) for clickable guides.
+
 To **master Git in a professional, team-based environment**, refer to the following **engineering reference documents**. These go beyond commands and focus on **workflow discipline, collaboration standards, and engineering culture**.
 
 ```
@@ -207,6 +212,8 @@ To **master Git in a professional, team-based environment**, refer to the follow
 ---
 
 ## 7. Git Learning Resources
+
+Open the [resource index](resources/README.md) for clickable guides.
 
 This folder contains **curated learning resources** to master Git and GitHub in an **industry-ready way**.
 
@@ -299,6 +306,10 @@ Once this clicks, Git stops being scary.
 
 This is how real Git mastery is built.
 
+Before moving on, recover a lost commit in a disposable repository and explain why recovery of uncommitted edits is not guaranteed. Use the [automated practice labs](quality-assurance.md) to check selected workflows.
+
+Continue to the [advanced curriculum](advanced-curriculum.md) for 68 specialized topics. Return to this roadmap whenever a prerequisite needs revision.
+
 ---
 
 
@@ -311,7 +322,7 @@ Command names are study topics, not a runnable script; supply required arguments
 
 ```mermaid
 flowchart TD
- A["Foundations"] --> B["Branching"] --> C["Remote collaboration"] --> D["Internals"] --> E["Recovery"] --> F["Advanced curriculum"]
+ A["Foundations"] --> B["Branching, stash and rebase"] --> C["Remote collaboration"] --> D["Internals"] --> E["Recovery"] --> F["Advanced curriculum"]
 ```
 
 [Back to top](#gitpractice--learning-roadmap-)

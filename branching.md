@@ -459,4 +459,13 @@ gitGraph
  merge feature id: "M"
 ```
 
+## Related learning
+
+- [Basic commands](basic-commands.md)
+- [Rebasing](rebasing.md)
+- [Conflicts](conflicts.md)
+- [Git workflow](git-workflow.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-branching--merging--step-by-step)

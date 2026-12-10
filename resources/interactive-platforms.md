@@ -85,3 +85,11 @@ Learn Git Branching is a simulator rather than a complete Git implementation. Pl
 flowchart LR
  A["Learn concept in simulator"] --> B["Repeat in disposable real repository"] --> C["Inspect actual refs and status"] --> D["Compare with official documentation"]
 ```
+
+## Related learning
+
+- [gitpractice roadmap](../gitpractice-roadmap.md)
+- [branching](../branching.md)
+- [quality assurance](../quality-assurance.md)
+
+[Back to top](#interactive-git-learning-platforms-)

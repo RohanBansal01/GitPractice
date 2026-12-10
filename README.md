@@ -34,6 +34,8 @@ Created and maintained by [Rohan Bansal (@RohanBansal01)](https://github.com/Roh
 - [Visual summary](#visual-summary)
 - [Quality assurance and reproducible labs](#quality-assurance-and-reproducible-labs)
 - [GitHub tricks and developer productivity](#github-tricks-and-developer-productivity)
+- [Cite, share and explore](#cite-share-and-explore)
+- [Interactive practice](#interactive-practice)
 
 ---
 
@@ -195,8 +197,7 @@ This repository focuses primarily on **Git**, while demonstrating how it is used
 | **GitLab** | A DevOps platform built around Git                  |
 
 > Git manages history.
-> GitHub manages collaboration.
-> GitLab manages the software lifecycle.
+> GitHub and GitLab both provide Git hosting, collaboration, CI/CD and other software lifecycle capabilities.
 
 If you understand Git deeply, switching between GitHub, GitLab, or any future tool becomes easy.
 
@@ -308,8 +309,6 @@ flowchart TD
  A["Start with basic commands"] --> B["Branching and collaboration"] --> C["Conflicts and recovery"] --> D["Git internals"] --> E["Advanced curriculum"]
 ```
 
-[Back to top](#gitpractice-)
-
 ## Quality assurance and reproducible labs
 
 [Run the automated Git exercises and documentation checks](quality-assurance.md).
@@ -329,4 +328,6 @@ GitPractice is a free Git and GitHub learning resource for students and develope
 
 ## Interactive practice
 
-Try the [browser-based Git playground](https://rohanbansal01.github.io/GitPractice/playground/) and [download the quick reference](https://rohanbansal01.github.io/GitPractice/git-cheat-sheet.txt). The playground is a simplified simulation, not a real Git shell. The website also supports browser-local lesson completion tracking.
+Practice using the [external interactive learning platforms](resources/interactive-platforms.md), [reproducible labs](quality-assurance.md) and [downloadable quick reference](https://rohanbansal01.github.io/GitPractice/git-cheat-sheet.txt). The website supports browser-local lesson completion tracking.
+
+[Back to top](#gitpractice-)

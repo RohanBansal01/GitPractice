@@ -362,3 +362,10 @@ Expected: repository name and numeric star count; then changed file paths. Requi
 GitHub.dev is official; all other listed URL tools are independent third-party services. Authentication, retention and availability must be checked with each provider. No individual live verification date is claimed. Generated diagrams and documentation are not authoritative; inspect source. GitMCP requires a compatible client and explicitly approved access. GitIngest output can contain sensitive data even from public repos. Browser editing does not provide a Codespaces terminal. Git rebase --update-refs requires Git 2.38; SSH signing requires 2.34.
 
 [Back to contents](#table-of-contents)
+
+## Related learning
+
+- [docs/git github shortcuts](docs/git-github-shortcuts.md)
+- [resources/git tools](resources/git-tools.md)
+
+[Back to top](#github-tricks-and-developer-productivity)

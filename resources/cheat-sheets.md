@@ -103,3 +103,11 @@ flowchart TD
  C -->|Yes| D["Back up and inspect dry run if supported"] --> E["Practice in sandbox"]
  C -->|No| E
 ```
+
+## Related learning
+
+- [basic commands](../basic-commands.md)
+- [advanced git](../advanced-git/README.md)
+- [docs/git github shortcuts](../docs/git-github-shortcuts.md)
+
+[Back to top](#git-cheat-sheets-)
