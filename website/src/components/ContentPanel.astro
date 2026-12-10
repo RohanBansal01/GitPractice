@@ -41,7 +41,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     prev.type=next.type='button';
     prev.textContent='Previous section';next.textContent='Next section';nav.append(prev,next);article.after(nav);
     function render(){
-      groups.forEach((group,i)=>group.forEach(el=>el.classList.toggle('studio-step-hidden',active&&i!==index)));
+      groups.forEach((group,i)=>group.forEach(el=>{const block=el.closest<HTMLElement>('.gp-diagram-group') || el;block.classList.toggle('studio-step-hidden',active&&i!==index);}));
       nav.hidden=!active;prev.disabled=index===0;next.disabled=index===groups.length-1;
       status.textContent=active?'Section '+(index+1)+' of '+groups.length:'';
       step.setAttribute('aria-pressed',String(active));

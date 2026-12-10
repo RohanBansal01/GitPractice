@@ -174,3 +174,18 @@ test('landscape and enlarged text retain readable layout',async({page})=>{
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });
+
+ test('Mermaid diagrams render automatically and source remains optional', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(base+'gitpractice-roadmap/');
+  const group=page.locator('.gp-diagram-group').first();
+  await expect(group.locator('.mermaid svg')).toBeVisible({timeout:30000});
+  await expect(group.locator('[data-gp-diagram-source]')).toBeHidden();
+  await group.getByRole('button',{name:'View source',exact:true}).click();
+  await expect(group.locator('[data-gp-diagram-source]')).toBeVisible();
+  await group.getByRole('button',{name:'View diagram',exact:true}).click();
+  await expect(group.locator('.mermaid svg')).toBeVisible();
+  await page.evaluate(()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark');
+  await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'));
+  await expect(group.locator('.mermaid svg')).toBeVisible();
+ });
