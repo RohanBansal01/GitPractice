@@ -5,6 +5,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "site-source"
+# Publication allowlist shared with Starlight. Add new learning documents here and in llms.txt.
 PATHS = [
     "README.md",
     "basic-commands.md",
@@ -43,7 +44,12 @@ PATHS = [
 BASE = "https://github.com/RohanBansal01/GitPractice/blob/master/"
 
 def main():
-    """Recreate staging and export the canonical learning corpus without editing sources."""
+    """Recreate staging and export the canonical learning corpus without editing sources.
+
+    Reads PATHS and repository metadata; replaces site-source recursively.
+    Produces MkDocs-compatible paths and a consolidated text export with source URLs.
+    Missing inputs or inconsistent license/index metadata fail the build.
+    """
     if SOURCE.exists():
         shutil.rmtree(SOURCE)
     SOURCE.mkdir()
