@@ -25,8 +25,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
   if (blocks.length) {
     document.documentElement.setAttribute('data-gp-diagrams-pending','');
-    const { default: mermaid } = await import('mermaid').catch(error => { document.documentElement.removeAttribute('data-gp-diagrams-pending'); throw error; });
-    const entries = [...new Set(Array.from(blocks, block => block.closest('pre')).filter(Boolean))].map(pre => {
+    const module = await import('mermaid').catch(() => null);
+    if (!module) document.documentElement.removeAttribute('data-gp-diagrams-pending');
+    else {
+    const { default: mermaid } = module;
+    const entries = [...new Set(Array.from(blocks, block => block.closest('pre')).filter(Boolean))].map((pre, index) => {
       const source = Array.from(pre!.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre!.textContent || '';
       const frame = (pre!.closest('.expressive-code') || pre) as HTMLElement;
       const diagram = document.createElement('div');
@@ -35,21 +38,30 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       diagram.setAttribute('role','region');
       diagram.setAttribute('aria-label','Git diagram, scroll horizontally if needed');
       diagram.hidden = true;
-      frame.after(diagram);
-      // Keep source in normal flow until the reader explicitly opens the diagram.
+      const wrapper = document.createElement('div');
+      wrapper.className = 'gp-diagram-group';
+      wrapper.classList.toggle('studio-step-hidden', frame.classList.contains('studio-step-hidden'));
+      frame.classList.remove('studio-step-hidden');
+      frame.before(wrapper);
+      wrapper.append(frame, diagram);
+      frame.dataset.gpDiagramSource = '';
+      frame.id ||= 'gp-diagram-source-' + index;
+      // Render the diagram by default; retain the original source as a fallback.
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'gp-diagram-toggle';
-      toggle.textContent = 'View diagram';
+      toggle.textContent = 'View source';
       toggle.setAttribute('aria-expanded','false');
       toggle.hidden = true;
-      frame.before(toggle);
+      toggle.setAttribute('aria-controls', frame.id);
+      wrapper.prepend(toggle);
       toggle.addEventListener('click',()=>{
         const open = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded',String(open));
-        toggle.textContent = open ? 'View diagram source' : 'View diagram';
-        diagram.hidden = !open;
-        frame.hidden = open;
+        toggle.textContent = open ? 'View diagram' : 'View source';
+        diagram.hidden = open;
+        frame.hidden = !open;
+        updateScrollFocus();
       });
       return {source,frame,diagram,toggle};
     });
@@ -71,19 +83,24 @@ import Default from '@astrojs/starlight/components/Footer.astro';
             const {svg} = await mermaid.render('gp-diagram-'+current+'-'+i,entry.source);
             if(current !== generation) return;
             entry.diagram.innerHTML = svg;
+            const sourceOpen = entry.toggle.getAttribute('aria-expanded') === 'true';
+            entry.diagram.hidden = sourceOpen;
+            entry.frame.hidden = !sourceOpen;
             entry.toggle.hidden = false;
+            updateScrollFocus();
           } catch {
             entry.diagram.hidden = true;
             entry.frame.hidden = false;
             entry.toggle.hidden = true;
             entry.toggle.setAttribute('aria-expanded','false');
-            entry.toggle.textContent = 'View diagram';
+            entry.toggle.textContent = 'View source';
           }
         }
       }).finally(() => { if(current === generation) document.documentElement.removeAttribute('data-gp-diagrams-pending'); });
     }
     redraw();
     new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    }
   }
 </script>
 <style>.credits { font-size: .85rem; color: var(--sl-color-gray-3); margin-top: 2rem; }</style>
