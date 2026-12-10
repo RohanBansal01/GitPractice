@@ -25,6 +25,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
     for(const route of ['','basic-commands/','github-tricks/','internals/']){
       const response=await page.goto('/GitPractice/'+route);
       expect(response?.ok()).toBe(true);
+      await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'),{},{timeout:60000});
       await page.waitForTimeout(1500);
       await page.keyboard.press('Tab');
       const data=await page.evaluate(()=>({ ...window.gpMetrics,navigation:performance.getEntriesByType('navigation')[0]?.toJSON(),resources:performance.getEntriesByType('resource').length}));
