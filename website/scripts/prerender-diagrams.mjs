@@ -76,6 +76,9 @@ try {
     }
     const route=relative(root,dirname(file)).split('\\').join('/');
     await page.goto(origin+base+(route?route+'/':''),{waitUntil:'load'});
+    // Render every diagram with all lesson sections visible, regardless of the learner default.
+    const focus=page.locator('[data-studio] [data-focus]').first();
+    if(await focus.count())await focus.click();
     /**
      * Switch the preview theme and wait for Footer's pending-render marker to clear.
      * @param {'light'|'dark'} theme - Starlight theme value.

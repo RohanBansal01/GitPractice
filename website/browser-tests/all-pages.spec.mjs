@@ -25,6 +25,9 @@ for(const route of routes().sort()) {
       const response=await page.goto(base+route, {waitUntil:'load'});
       expect([200,304]).toContain(response?.status());
       await expect(page.locator('h1')).toHaveCount(1);
+      // Audit the entire lesson, including sections hidden by the default guided mode.
+      const focus=page.locator('[data-studio] [data-focus]').first();
+      if(await focus.count())await focus.click();
       for(const theme of ['light','dark']){
         await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
         await page.evaluate(async()=>{await document.fonts.ready;});

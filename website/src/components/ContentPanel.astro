@@ -28,7 +28,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
   const article = Array.from(document.querySelectorAll<HTMLElement>('.sl-markdown-content')).find(el=>el.querySelector('h2'));
   if(studio && article){
     const controls = studio.querySelector<HTMLElement>('.studio-controls')!;
-    controls.removeAttribute("inert");
+
     const focus=studio.querySelector<HTMLButtonElement>('[data-focus]')!;
     const step=studio.querySelector<HTMLButtonElement>('[data-step]')!;
     const status=studio.querySelector<HTMLElement>('[data-section-status]')!;
@@ -40,7 +40,8 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
       if(headings.includes(el)){current=[];groups.push(current);}
       if(current)current.push(el);
     }
-    let index=0, active=false;
+    let index=0;
+    let mode: 'step' | 'focus' = groups.length >= 2 ? 'step' : 'focus';
     const nav=document.createElement('nav');
     nav.className='studio-step-nav';nav.setAttribute('aria-label','Lesson steps');nav.hidden=true;
     const prev=document.createElement('button'),next=document.createElement('button');
@@ -48,13 +49,24 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     prev.textContent='Previous section';next.textContent='Next section';nav.append(prev,next);article.after(nav);
     /** Apply the active section to whole content blocks, including diagram wrappers. */
     function render(){
+      const active=mode==='step';
+      document.body.classList.toggle('studio-focus',mode==='focus');
+      focus.setAttribute('aria-pressed',String(mode==='focus'));
       groups.forEach((group,i)=>group.forEach(el=>{const block=el.closest<HTMLElement>('.gp-diagram-group') || el;block.classList.toggle('studio-step-hidden',active&&i!==index);}));
       nav.hidden=!active;prev.disabled=index===0;next.disabled=index===groups.length-1;
       status.textContent=active?'Section '+(index+1)+' of '+groups.length:'';
       step.setAttribute('aria-pressed',String(active));
     }
     step.disabled=groups.length<2;
-    step.addEventListener('click',()=>{active=!active;render();});
+    /**
+     * Select one reading mode without toggling it off on repeated clicks.
+     * @param nextMode - Requested mode; guided reading requires at least two sections.
+     */
+    function selectMode(nextMode: 'step' | 'focus'){
+      if(nextMode==='step' && groups.length<2)return;
+      mode=nextMode;render();
+    }
+    step.addEventListener('click',()=>selectMode('step'));
     /**
      * Navigate to an adjacent section and synchronize visibility before focusing its heading.
      * @param delta - Signed section offset; clamped to the available groups.
@@ -62,8 +74,22 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
      */
     function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();const heading=groups[index]?.[0]?.querySelector<HTMLElement>('h2') || groups[index]?.[0];if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}}
     prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-    focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
-    document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
+    focus.addEventListener('click',()=>selectMode('focus'));
+    /** Reveal the section containing a same-page fragment before native anchor scrolling. */
+    function revealFragment(hash: string){
+      if(mode!=='step'||!hash)return;
+      let id: string;
+      try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+      const target=document.getElementById(id);
+      const section=groups.findIndex(group=>group.some(el=>target && (el===target||el.contains(target))));
+      if(section>=0){index=section;render();}
+    }
+    document.addEventListener('click',e=>{
+      const a=(e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+      if(a && a.origin===location.origin && a.pathname===location.pathname && a.search===location.search)revealFragment(a.hash);
+    });
+    addEventListener('hashchange',()=>revealFragment(location.hash));
+    render();revealFragment(location.hash);controls.removeAttribute('inert');
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
     /**
      * Derive a bounded percentage from the visible article and sticky header.
