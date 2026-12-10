@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 out = Path(__file__).resolve().parents[1] / "audit-output"
 urls = json.loads((out / "urls.json").read_text(encoding="utf-8"))
 def probe(url):
+    """Record eligible HTTPS probe outcomes; unsupported URLs require manual review."""
     try:
         parsed = urlsplit(url)
         port = parsed.port
