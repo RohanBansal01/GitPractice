@@ -1,3 +1,4 @@
+# Validate the publish artifact on PRs; only master pushes may deploy to Pages.
 name: Documentation website
 on:
   pull_request:
