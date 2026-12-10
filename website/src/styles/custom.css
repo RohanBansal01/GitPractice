@@ -10,6 +10,9 @@
   --sl-color-hairline: #303034;
   --gp-panel: #161617;
   --gp-muted: #a1a1a6;
+  --gp-radius-control: .65rem;
+  --gp-radius-card: 1.1rem;
+  --gp-touch: 44px;
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #e7f1ff;
@@ -45,7 +48,6 @@
 .pagination-links a:hover { border-color: var(--sl-color-accent); }
 .right-sidebar a { font-size: .85rem; line-height: 1.5; }
 .mermaid { overflow-x: auto; padding: 1rem; border-radius: 1rem; background: var(--gp-panel); }
-.mermaid svg { max-width: 100%; height: auto; }
 :focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
 @media (min-width: 72rem) { .main-pane .content-panel:first-child { padding-top: 2rem; } }
 @media (prefers-reduced-motion: no-preference) { .sidebar-content a, .pagination-links a { transition: background-color .18s, border-color .18s; } }
@@ -61,18 +63,18 @@
 .sl-markdown-content a { overflow-wrap:anywhere; }
 .sl-markdown-content .expressive-code { margin-block:1.25rem; }
 .sidebar-content summary { font-weight:650; }
-@media (max-width: 50rem) { .gp-actions > * { min-height:44px; display:inline-flex; align-items:center; } .sl-markdown-content table { max-width:100%; } }
+@media (max-width: 50rem) { .gp-actions > * { min-height:var(--gp-touch); display:inline-flex; align-items:center; } .sl-markdown-content table { max-width:100%; } }
 
 /* Editorial learning landing page. Native Starlight navigation stays intact. */
 :root { --gp-radius: 1.5rem; --gp-line: var(--sl-color-hairline); }
 .hero h1 { font-size: clamp(2.75rem, 7vw, 5.6rem); line-height: 1.02; letter-spacing: -.065em; text-wrap: balance; }
 .hero .tagline { max-width: 38rem; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; text-wrap: pretty; }
-.hero .actions a { min-height: 44px; border-radius: 999px; }
+.hero .actions a { min-height: var(--gp-touch); border-radius: 999px; }
 .gp-showcase { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(1.25rem,4vw,3rem); padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--gp-line); border-radius:var(--gp-radius); background:var(--gp-panel); margin-block:2rem; }
 .gp-showcase h2,.gp-closing h2 { font-size:clamp(1.8rem,4vw,3rem); line-height:1.1; letter-spacing:-.05em; text-wrap:balance; margin:.6rem 0 1rem; }
 .gp-showcase-copy p,.gp-closing p { line-height:1.65; color:var(--gp-muted); }
 .gp-eyebrow { font-size:.75rem; font-weight:700; letter-spacing:.12em; }
-.gp-showcase a,.gp-closing a { color:var(--sl-color-accent-high); display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:.2em; }
+.gp-showcase a,.gp-closing a { color:var(--sl-color-accent-high); display:inline-flex; min-height:var(--gp-touch); align-items:center; text-decoration:underline; text-underline-offset:.2em; }
 .gp-terminal { min-width:0; background:#101114; color:#e8eaf0; border:1px solid #383a42; border-radius:1rem; overflow:hidden; }
 .gp-terminal-bar { display:flex; justify-content:space-between; gap:1rem; padding:.8rem 1rem; border-bottom:1px solid #383a42; color:#b9beca; font-size:.8rem; }
 .gp-terminal pre { padding:1.2rem; overflow:auto; font-size:clamp(.75rem,1.4vw,.95rem); line-height:1.8; background:transparent; }
@@ -90,7 +92,6 @@
 
 /* Root product experience: scoped to the landing page, no remote assets. */
 .gp-landing { --gp-tile-bg:var(--gp-panel); }
-.hero:has(+ *) h1 { text-wrap:balance; }
 body:has(.gp-landing) .hero .stack { align-items:center; }
 body:has(.gp-landing) .hero .tagline { margin-inline:auto; }
 body:has(.gp-landing) .hero .actions { justify-content:center; }
@@ -149,13 +150,13 @@ body { background:var(--sl-color-bg); }
 .sl-markdown-content .mermaid svg { display: block; margin-inline: auto; }
 .sl-markdown-content [hidden] { display: none !important; }
 @media (max-width: 50rem) {
-  .sl-markdown-content { line-height: 1.7; }
+  .sl-markdown-content { line-height: 1.75; }
   .sl-markdown-content h2 { font-size: clamp(1.35rem, 5.5vw, 1.8rem); line-height: 1.25; }
   .sl-markdown-content h3 { font-size: 1.15rem; }
   .sl-markdown-content hr { margin-block: 1.5rem; }
   .sl-markdown-content .expressive-code { margin-block: 1rem; }
   .studio, .gp-tools { padding: 1rem; }
-  .studio button, .studio-step-nav button, .gp-actions button, .gp-actions a { min-height: 44px; }
+  .studio button, .studio-step-nav button, .gp-actions button, .gp-actions a { min-height: var(--gp-touch); }
   .gp-author { gap: .5rem; }
 }
 
@@ -168,13 +169,12 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .sl-markdown-content hr + .sl-heading-wrapper { margin-block-start:0; }
 .sl-markdown-content .mermaid { overflow:auto; }
 
-.studio button,.studio-step-nav button,.gp-actions button { min-height:44px; border-radius:.65rem; }
-.gp-actions a { display:inline-flex; align-items:center; min-height:44px; }
+.studio button,.studio-step-nav button,.gp-actions button { min-height:var(--gp-touch); border-radius:.65rem; }
+.gp-actions a { display:inline-flex; align-items:center; min-height:var(--gp-touch); }
 @media(max-width:50rem) {
   .gp-section { margin-block:2.5rem; }
   .gp-tile { min-height:0; padding:1.25rem; }
   .gp-metrics { gap:.5rem; }
-  .sl-markdown-content .mermaid svg { max-width:none; }
   .sl-markdown-content .sl-heading-wrapper { margin-block-start:1.75rem; }
 }
 
@@ -189,9 +189,17 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 .sl-markdown-content .mermaid .edgeLabel .labelBkg,
 .sl-markdown-content .mermaid .labelBkg .edgeLabel,
 .sl-markdown-content .mermaid .edgeLabel p { background-color: var(--gp-panel) !important; color: var(--sl-color-white) !important; opacity: 1 !important; }
-.sl-markdown-content table:focus-visible { outline-offset: -3px; }
 /* Adjacent standalone badge links need independent touch targets. */
 .sl-markdown-content p > a:has(> img) { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; margin: 2px; }
 
 .sl-markdown-content pre:focus-visible,
 .sl-markdown-content table:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: -3px; }
+
+/* Keep long labels and controls inside their layout at text zoom. */
+.studio-controls > *, .gp-actions > *, .gp-tool-head > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.studio button,.studio-step-nav button,.gp-actions button { border-radius:var(--gp-radius-control); }
+.gp-tile:focus-visible,.pagination-links a:focus-visible { outline-offset:4px; }
+@media (prefers-reduced-motion:reduce) { .gp-tile,.sl-link-card,.sidebar-content a,.pagination-links a { transition:none!important; transform:none!important; } }
+
+.gp-diagram-toggle { font:inherit; min-height:var(--gp-touch); padding:.5rem .9rem; border:1px solid var(--gp-border); border-radius:var(--gp-radius-control); background:var(--gp-panel); color:var(--sl-color-accent-high); cursor:pointer; }
+.gp-diagram-toggle[hidden]{display:none!important;}

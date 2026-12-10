@@ -6,7 +6,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 <Default>
   {lesson && <div class="studio" data-studio>
     <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span></div>
-    <div class="studio-controls" hidden>
+    <div class="studio-controls" inert>
       <button type="button" data-focus aria-pressed="false">Focus mode</button>
       <button type="button" data-step aria-pressed="false">Step-by-step mode</button>
       <span data-section-status aria-live="polite"></span>
@@ -16,11 +16,13 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
   <slot />
 </Default>
 <script>
-  const studio = document.querySelector<HTMLElement>('[data-studio]');
+  const studios = document.querySelectorAll<HTMLElement>('[data-studio]');
+  const studio = studios[0];
+  studios.forEach((element,index)=>{if(index>0)element.remove();});
   const article = Array.from(document.querySelectorAll<HTMLElement>('.sl-markdown-content')).find(el=>el.querySelector('h2'));
   if(studio && article){
     const controls = studio.querySelector<HTMLElement>('.studio-controls')!;
-    controls.hidden=false;
+    controls.removeAttribute("inert");
     const focus=studio.querySelector<HTMLButtonElement>('[data-focus]')!;
     const step=studio.querySelector<HTMLButtonElement>('[data-step]')!;
     const status=studio.querySelector<HTMLElement>('[data-section-status]')!;
@@ -36,6 +38,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     const nav=document.createElement('nav');
     nav.className='studio-step-nav';nav.setAttribute('aria-label','Lesson steps');nav.hidden=true;
     const prev=document.createElement('button'),next=document.createElement('button');
+    prev.type=next.type='button';
     prev.textContent='Previous section';next.textContent='Next section';nav.append(prev,next);article.after(nav);
     function render(){
       groups.forEach((group,i)=>group.forEach(el=>el.classList.toggle('studio-step-hidden',active&&i!==index)));
@@ -45,13 +48,15 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     }
     step.disabled=groups.length<2;
     step.addEventListener('click',()=>{active=!active;render();});
-    function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();groups[index]?.[0]?.scrollIntoView({block:'start'});}
+    function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();const heading=groups[index]?.[0]?.querySelector<HTMLElement>('h2') || groups[index]?.[0];if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}}
     prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
     focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
     document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
     function progress(){const rect=article!.getBoundingClientRect();const top=document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;const total=Math.max(1,rect.height-innerHeight+top);const value=rect.bottom<=innerHeight?100:Math.round(Math.max(0,Math.min(1,(top-rect.top)/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
-    addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);new ResizeObserver(progress).observe(article);progress();
+    let scheduled=false;
+    function scheduleProgress(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;progress();});}
+    addEventListener('scroll',scheduleProgress,{passive:true});addEventListener('resize',scheduleProgress);new ResizeObserver(scheduleProgress).observe(article);progress();
   }
 </script>
 <style is:global>
@@ -59,15 +64,17 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 .studio-top,.studio-controls,.studio-step-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
 .studio-top span{font-size:.72rem;letter-spacing:.1em;font-weight:700;}
 .studio-controls{justify-content:flex-start;margin-top:1rem;}
+.studio-controls[inert]{visibility:hidden;}
+[data-studio] ~ [data-studio]{display:none;}
 .studio button,.studio-step-nav button{font:inherit;border:1px solid var(--sl-color-hairline);border-radius:.65rem;padding:.65rem 1rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer;}
 .studio button[aria-pressed=true]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);}
 .studio button:disabled,.studio-step-nav button:disabled{opacity:.5;cursor:default;}
 .studio-progress{height:4px;background:var(--sl-color-hairline);margin-top:1rem;border-radius:4px;overflow:hidden;}
 .studio-progress span{display:block;width:var(--read,0%);height:100%;background:var(--sl-color-accent);}
-.studio-step-hidden,.studio-controls[hidden],.studio-step-nav[hidden]{display:none!important;}
+.studio-step-hidden,.studio-step-nav[hidden]{display:none!important;}
 .studio-step-nav{margin-block:2rem;}
 .studio-focus .right-sidebar{display:none;}
 .studio-focus .main-pane{width:100%;}
-.sl-markdown-content img{max-width:100%;height:auto;border-radius:.75rem;}
+
 
 </style>

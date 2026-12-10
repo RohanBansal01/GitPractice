@@ -134,7 +134,7 @@ test('completion ignores obsolete and non-lesson routes', async ({page}) => {
   await expect(page.locator('[data-progress]')).toHaveText(/^1 \/ \d+ lessons$/);
   await page.getByRole('button',{name:'Completed · Undo'}).click();
   await expect(page.locator('[data-progress]')).toHaveText(/^0 \/ \d+ lessons$/);
-  for(const route of ['security/','resources/interactive-platforms/','404.html']) {
+  for(const route of ['security/','resources/interactive-platforms/','introduction/','learn/','404.html']) {
     await page.goto(base+route);
     await expect(page.locator('[data-complete]')).toHaveCount(0);
     await expect(page.locator('[data-studio]')).toHaveCount(0);
@@ -156,4 +156,21 @@ test('overflowing terminal blocks support keyboard scrolling', async ({page}) =>
   await block.evaluate(n=>n.scrollLeft=0);
   await page.keyboard.press('ArrowRight');
   await expect.poll(()=>block.evaluate(n=>n.scrollLeft)).toBeGreaterThan(0);
+});
+
+
+test('guided reading moves keyboard focus to the next section',async({page})=>{
+  await page.goto(base+'basic-commands/');
+  await page.getByRole('button',{name:'Step-by-step mode'}).click();
+  await page.getByRole('button',{name:'Next section'}).click();
+  await expect(page.locator('[data-studio]')).toHaveCount(1);
+  await expect(page.locator('[data-section-status]')).toContainText('Section 2');
+  expect(await page.evaluate(()=>document.activeElement?.matches('h2, .sl-heading-wrapper'))).toBe(true);
+});
+test('landscape and enlarged text retain readable layout',async({page})=>{
+  await page.setViewportSize({width:844,height:390});
+  await page.goto(base+'basic-commands/');
+  await page.evaluate(()=>document.documentElement.style.fontSize='125%');
+  await expect(page.locator('h1')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });

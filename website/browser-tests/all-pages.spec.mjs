@@ -12,14 +12,14 @@ for(const route of routes().sort()) {
     test.setTimeout(300000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    for(const width of full?[320,375,390,430,768,1024,1440]:[390,1440]){
+    for(const width of full?[320,375,390,430,768,1024,1440,1920]:[390,1440]){
       await page.setViewportSize({width,height:900});
       const response=await page.goto(base+route, {waitUntil:'load'});
       expect([200,304]).toContain(response?.status());
       await expect(page.locator('h1')).toHaveCount(1);
       for(const theme of ['light','dark']){
         await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-        await page.evaluate(()=>document.fonts.ready);
+        await page.evaluate(async()=>{await document.fonts.ready;});
         await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-gp-diagrams-pending'));
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
         await expect(page.locator('a[href="/GitPractice/playground/"]')).toHaveCount(0);
@@ -30,7 +30,7 @@ for(const route of routes().sort()) {
           await info.attach('axe-'+width+'-'+theme,{body:JSON.stringify(result.violations,null,2),contentType:'application/json'});
           expect.soft(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
         }
-        if(full && [390,1440].includes(width)) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png'),fullPage:width===390 || width===1440,animations:'disabled'});
+        if(full && [390,1440].includes(width)) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png'),fullPage:false,animations:'disabled'});
       }
     }
     expect(errors).toEqual([]);
