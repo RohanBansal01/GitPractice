@@ -1,4 +1,9 @@
 ---
+/**
+ * Derive the completion denominator from generated lesson routes at build time.
+ * Client state is browser-local and has no account or server dependency.
+ * Storage failures leave completion usable for the current page session.
+ */
 import { getCollection } from 'astro:content';
 // Match lesson eligibility in ContentPanel and Footer; exclude non-curriculum routes.
 const excluded = new Set(['introduction','learn','resources','docs','quality-assurance','gitpractice-roadmap','advanced-curriculum','contributing','security','code_of_conduct','discoverability','agents']);
@@ -24,7 +29,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const button = document.querySelector<HTMLButtonElement>('[data-complete]');
   const meter = document.querySelector<HTMLProgressElement>('[data-meter]');
   const status = document.querySelector('[data-progress]');
-  /** Synchronize the completion button, accessible status and progress meter with local state. */
+  /**
+   * Reflect the validated completion set in the button, live status and progress meter.
+   * Persistence is handled by the click listener, not this rendering function.
+   */
   function render() {
     if (button) { button.textContent = completed.has(route) ? 'Completed · Undo' : 'Mark lesson complete'; button.setAttribute('aria-pressed', String(completed.has(route))); }
     if (meter) meter.value = completed.size;
