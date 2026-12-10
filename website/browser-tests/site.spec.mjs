@@ -30,7 +30,7 @@ test('mobile layout and accessibility report', async ({page}, info) => {
   expect(overflow).toBe(false);
   const results = await new AxeBuilder({page}).analyze();
   await info.attach('accessibility-report',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
-  console.log('Accessibility findings:',results.violations.map(v=>v.id));
+  expect(results.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>v.id)).toEqual([]);
 });
 
 test('premium learning page navigation and responsive layout', async ({page}, info) => {
@@ -48,6 +48,7 @@ test('premium learning page navigation and responsive layout', async ({page}, in
   await page.screenshot({path:info.outputPath('learning-mobile.png'),fullPage:true});
   const results = await new AxeBuilder({page}).analyze();
   await info.attach('learning-accessibility',{body:JSON.stringify(results.violations,null,2),contentType:'application/json'});
+  expect(results.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>v.id)).toEqual([]);
   await page.getByRole('link',{name:'Start learning',exact:true}).click();
   await expect(page).toHaveURL(/\/basic-commands\/$/);
 });
