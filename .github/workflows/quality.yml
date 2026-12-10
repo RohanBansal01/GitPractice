@@ -1,3 +1,4 @@
+# Exercise isolated Git labs across operating systems independently of website generation.
 name: Git practice quality
 on:
   pull_request:
