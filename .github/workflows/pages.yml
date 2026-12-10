@@ -4,6 +4,11 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+concurrency:
+  group: website-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,22 +33,23 @@ jobs:
         working-directory: website
       - run: python scripts/publish_metadata.py
       - run: python scripts/check_starlight.py
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright install --with-deps ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && 'chromium firefox webkit' || 'chromium' }}
         working-directory: website
       - run: npm run test:browser
         env:
-          FULL_UI_AUDIT: '1'
+          FULL_UI_AUDIT: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && '1' || '0' }}
         working-directory: website
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          retention-days: 7
           name: website-browser-evidence
           path: |
             website/test-results/
             website/playwright-report/
       - run: test -s website/dist/index.html && test -s website/dist/llms-full.txt && test -s website/dist/sitemap-index.xml
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push'
         with:
           path: website/dist
   deploy:
