@@ -203,3 +203,7 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 
 .gp-diagram-toggle { font:inherit; min-height:var(--gp-touch); padding:.5rem .9rem; border:1px solid var(--gp-border); border-radius:var(--gp-radius-control); background:var(--gp-panel); color:var(--sl-color-accent-high); cursor:pointer; }
 .gp-diagram-toggle[hidden]{display:none!important;}
+
+.gp-diagram-group { min-width:0; max-width:100%; }
+.gp-diagram-group [hidden] { display:none!important; }
+.gp-diagram-group .gp-diagram-toggle { margin-block-end:.5rem; }
