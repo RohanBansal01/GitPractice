@@ -365,3 +365,9 @@ git ls-remote origin
 
 [Hosting migration reference](../git-workflow.md) · [Back to contents](#table-of-contents)
 
+## Related learning
+
+- [quality assurance](../quality-assurance.md)
+- [docs/engineering foundations](../docs/engineering-foundations.md)
+
+[Back to top](#production-scenarios)
