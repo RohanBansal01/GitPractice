@@ -28,14 +28,14 @@ for marker in ["Project Overview", "Repository Structure", "Installation and Set
     assert marker in home, f"README introduction missing {marker}"
 print("Verified README homepage and single H1 on all learning pages.")
 
-assert (dist / "playground/index.html").is_file()
+assert not (dist / "playground/index.html").exists()
 assert (dist / "favicon.svg").is_file()
 assert (dist / "git-cheat-sheet.txt").is_file()
-assert "Interactive Git playground" in (dist / "playground/index.html").read_text(encoding="utf-8")
+assert (dist / "resources/interactive-platforms/index.html").is_file()
 
 landing = (dist / "index.html").read_text(encoding="utf-8")
 assert Page(landing).h1 == 1
-for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/playground/"]:
+for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/resources/interactive-platforms/"]:
     assert marker in landing, f"Missing landing marker: {marker}"
 
 # Validate local stylesheet and script URLs against the actual publish directory.
@@ -53,3 +53,6 @@ print("Validated published stylesheet and script paths.")
 
 # Preserve the Google Search Console ownership proof across deployments.
 assert (dist / "googlec00729fd92996018.html").read_bytes() == (ROOT / "website/assets/googlec00729fd92996018.html").read_bytes()
+
+for file in dist.rglob("index.html"):
+    assert "/GitPractice/playground/" not in Page(file.read_text(encoding="utf-8")).links, file
