@@ -1,3 +1,4 @@
+# Legacy MkDocs configuration consumes scripts/build_site.py output; production Pages uses Astro/Starlight.
 site_name: GitPractice — Learn Git and GitHub
 site_description: Free Git and GitHub tutorials, commands, diagrams, troubleshooting and practical labs.
 site_url: https://rohanbansal01.github.io/GitPractice/
