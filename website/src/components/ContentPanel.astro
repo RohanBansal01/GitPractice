@@ -1,4 +1,9 @@
 ---
+/**
+ * Extend Starlight's content panel with lesson-only reading controls.
+ * Client code groups article children by H2 and preserves diagram wrappers.
+ * Keep route eligibility and CSS state selectors aligned with the footer.
+ */
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // Keep route eligibility aligned with Footer.astro and LearningTools.astro.
@@ -50,13 +55,20 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
     }
     step.disabled=groups.length<2;
     step.addEventListener('click',()=>{active=!active;render();});
-    /** Navigate by a signed section offset, clamp to bounds, and move keyboard focus. */
+    /**
+     * Navigate to an adjacent section and synchronize visibility before focusing its heading.
+     * @param delta - Signed section offset; clamped to the available groups.
+     * Focus is moved without automatic scrolling, then the heading is scrolled into view.
+     */
     function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();const heading=groups[index]?.[0]?.querySelector<HTMLElement>('h2') || groups[index]?.[0];if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}}
     prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
     focus.addEventListener('click',()=>{const on=document.body.classList.toggle('studio-focus');focus.setAttribute('aria-pressed',String(on));});
     document.addEventListener('click',e=>{const a=(e.target as Element).closest('a[href*="#"]');if(active&&a){active=false;render();}});
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
-    /** Update visual and accessible reading progress using article and sticky-header geometry. */
+    /**
+     * Derive a bounded percentage from the visible article and sticky header.
+     * Update aria-valuenow and --read together; short articles finish at 100%.
+     */
     function progress(){const rect=article!.getBoundingClientRect();const top=document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;const total=Math.max(1,rect.height-innerHeight+top);const value=rect.bottom<=innerHeight?100:Math.round(Math.max(0,Math.min(1,(top-rect.top)/total))*100);bar.setAttribute('aria-valuenow',String(value));bar.style.setProperty('--read',value+'%');}
     let scheduled=false;
     /** Coalesce geometry reads from scroll and resize events into one animation frame. */
@@ -69,6 +81,7 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 .studio-top,.studio-controls,.studio-step-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
 .studio-top span{font-size:.72rem;letter-spacing:.1em;font-weight:700;}
 .studio-controls{justify-content:flex-start;margin-top:1rem;}
+/* Reserve control geometry before hydration to avoid shifting article content. */
 .studio-controls[inert]{visibility:hidden;}
 [data-studio] ~ [data-studio]{display:none;}
 .sl-container:has([data-studio]) ~ .sl-container [data-studio]{display:none;}
