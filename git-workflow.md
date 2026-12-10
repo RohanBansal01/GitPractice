@@ -282,4 +282,13 @@ flowchart LR
  L -->|push if accepted| S
 ```
 
+## Related learning
+
+- [Branching](branching.md)
+- [Professional GitHub workflows](github/README.md)
+- [Pull request guidelines](docs/pull-request-guidelines.md)
+- [Disaster recovery](disaster-recovery.md)
+- [Gitpractice roadmap](gitpractice-roadmap.md)
+- [Main repository](README.md)
+
 [Back to top](#git-remote-workflow)
