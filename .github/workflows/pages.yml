@@ -31,17 +31,24 @@ jobs:
           sed -n '/^          for attempt in 1 2 3 4 5; do$/,/^          exit 1$/p' .github/workflows/pages.yml > /tmp/gitpractice-smoke-check.sh
           test -s /tmp/gitpractice-smoke-check.sh
           bash -n /tmp/gitpractice-smoke-check.sh
+      - run: python -m compileall -q scripts tests
       - run: python scripts/build_starlight.py
       - run: npm install --no-audit --no-fund
         working-directory: website
+      - name: Check JavaScript syntax
+        working-directory: website
+        run: |
+          for file in *.mjs scripts/*.mjs browser-tests/*.mjs; do
+            node --check "$file" || exit 1
+          done
       - run: npm run build
         working-directory: website
       - run: python scripts/publish_metadata.py
-      - run: python scripts/check_starlight.py
       - run: npx playwright install --with-deps ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && 'chromium firefox webkit' || 'chromium' }}
         working-directory: website
       - run: npm run prerender:diagrams
         working-directory: website
+      - run: python scripts/check_starlight.py
       - run: npm run test:browser
         env:
           FULL_UI_AUDIT: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && '1' || '0' }}
