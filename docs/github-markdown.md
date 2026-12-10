@@ -336,3 +336,11 @@ flowchart LR
  B --> D["Code blocks and tables"]
  B --> E["Supported Mermaid diagrams"]
 ```
+
+## Related learning
+
+- [pull request guidelines](pull-request-guidelines.md)
+- [CONTRIBUTING](../CONTRIBUTING.md)
+- [github tricks](../github-tricks.md)
+
+[Back to top](#github-markdown)
