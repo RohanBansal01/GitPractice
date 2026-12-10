@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
       - run: python tests/audit_inventory.py
       - run: npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@11.4.2
+      # Continue rendering after individual failures to retain a complete diagnostic inventory.
       - name: Render diagrams
         shell: bash
         run: |
@@ -41,6 +42,7 @@ jobs:
         with:
           name: documentation-inventory
           path: audit-output/
+  # Network availability is variable; keep URL probes out of mandatory PR checks.
   external-links:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
