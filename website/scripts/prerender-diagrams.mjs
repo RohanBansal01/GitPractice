@@ -5,6 +5,7 @@ import { join, relative, dirname } from 'node:path';
 import { spawn } from 'node:child_process';
 const root='dist', origin='http://127.0.0.1:4322', base='/GitPractice/';
 async function files(dir) {
+  // Only route entry points are rewritten; other published assets remain untouched.
   return (await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?files(join(dir,e.name)):e.name==='index.html'?[join(dir,e.name)]:[]))).flat();
 }
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4322'],{stdio:'inherit',detached:true});
