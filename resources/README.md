@@ -79,3 +79,11 @@ flowchart TD
  A --> D["Video courses"]
  A --> E["Cheat sheets and tools"]
 ```
+
+## Related learning
+
+- [gitpractice roadmap](../gitpractice-roadmap.md)
+- [advanced curriculum](../advanced-curriculum.md)
+- [quality assurance](../quality-assurance.md)
+
+[Back to top](#git-learning-resources)
