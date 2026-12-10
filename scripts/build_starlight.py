@@ -68,14 +68,13 @@ def main():
         chunks = re.split(r"(^[ \t]*`{3,}[^\n]*\n.*?^[ \t]*`{3,}[ \t]*$)", source, flags=re.M | re.S)
         source = "".join(chunk if i % 2 else re.sub(r"\]\(([^)\s]+)\)", rewrite, chunk) for i, chunk in enumerate(chunks))
         if name == "README.md":
-            source = "\n[Explore the learning experience](/GitPractice/) · [Open the interactive playground](/GitPractice/playground/)\n\n" + source
+            source = "\n[Explore the learning experience](/GitPractice/) · [Explore interactive learning platforms](/GitPractice/resources/interactive-platforms/)\n\n" + source
         dest = DOCS / ("introduction.md" if name == "README.md" else slug(name).lower() + ".md")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("---\ntitle: " + json.dumps(title) + "\ndescription: " + json.dumps(DESCRIPTIONS.get(name, title + " — GitPractice open-source learning resource by Rohan Bansal.")) + "\n---\n\n" + source, encoding="utf-8")
     assert len(list(DOCS.rglob("*.md"))) == len(PATHS) + 5
     shutil.copyfile(WEB / "home.mdx", DOCS / "index.mdx")
     (DOCS / "learn.mdx").write_text("---\ntitle: Learning experience\ntemplate: splash\n---\n\n[Visit the GitPractice homepage](/GitPractice/)\n", encoding="utf-8")
-    shutil.copyfile(WEB / "playground.mdx", DOCS / "playground.mdx")
     for asset in ["favicon.svg", "git-cheat-sheet.txt", "googlec00729fd92996018.html"]:
         shutil.copyfile(WEB / "assets" / asset, PUBLIC / asset)
     (PUBLIC / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap-index.xml\n", encoding="utf-8")

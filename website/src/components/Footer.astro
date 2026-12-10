@@ -2,7 +2,7 @@
 import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
-{Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !Astro.url.pathname.includes('/playground') && !/\/(contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname) && <LearningTools />}
+{Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname) && <LearningTools />}
 <Default />
 <div class="gp-author"><span>Created and maintained by <strong>Rohan Bansal</strong></span><a href="https://github.com/RohanBansal01">@RohanBansal01</a><span>· MIT licensed</span><a href="https://github.com/RohanBansal01/GitPractice">Star GitPractice</a></div>
 <script>
@@ -19,7 +19,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       diagram.className = 'mermaid';
       diagram.textContent = Array.from(pre.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre.textContent;
       pre.after(diagram);
-      try { await mermaid.run({nodes:[diagram]}); pre.hidden = true; const frame = pre.closest('.expressive-code'); if (frame) { frame.after(diagram); (frame as HTMLElement).hidden = true; } }
+      try { await mermaid.run({nodes:[diagram]}); const frame = pre.closest('.expressive-code'); if (frame) { frame.after(diagram); (frame as HTMLElement).hidden = true; } else { pre.hidden = true; } }
       catch { diagram.remove(); }
     }
   }
