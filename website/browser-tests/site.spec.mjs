@@ -120,6 +120,43 @@ test('lesson studio defaults to guided reading and keeps modes exclusive',async 
  await expect(step).toHaveAttribute('aria-pressed','true');
 });
 
+// Verify rendered selection, not just the controller's ARIA attributes.
+for (const theme of ['light','dark']) {
+  test('learning mode selection is visually exclusive in '+theme, async ({page}) => {
+    await page.goto(base+'basic-commands/');
+    await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+    const studio=page.locator('[data-studio]').first();
+    const focus=studio.getByRole('button',{name:'Focus mode'});
+    const step=studio.getByRole('button',{name:'Step-by-step mode'});
+    // Move the pointer away so hover styling cannot mask the selected state.
+    async function assertSelection(active,inactive){
+      await page.mouse.move(0,0);
+      await expect(active).toHaveAttribute('aria-pressed','true');
+      await expect(inactive).toHaveAttribute('aria-pressed','false');
+      await expect(studio.locator('button[aria-pressed="true"]')).toHaveCount(1);
+      const appearance=button=>button.evaluate(node=>{
+        const style=getComputedStyle(node);
+        return {background:style.backgroundColor,border:style.borderTopColor};
+      });
+      const selected=await appearance(active);
+      const unselected=await appearance(inactive);
+      expect(selected.background).not.toBe(unselected.background);
+      expect(selected.border).not.toBe(unselected.border);
+    }
+    await assertSelection(step,focus);
+    await focus.click();
+    await assertSelection(focus,step);
+    await focus.click();
+    await assertSelection(focus,step);
+    await step.click();
+    await assertSelection(step,focus);
+    await step.click();
+    await assertSelection(step,focus);
+    await page.reload();
+    await assertSelection(step,focus);
+  });
+}
+
 test('responsive lessons have no duplicate heading borders or page overflow', async ({page}, info) => {
   for (const width of [320,375,390,430,768,1440]) {
     await page.setViewportSize({width,height:844});
