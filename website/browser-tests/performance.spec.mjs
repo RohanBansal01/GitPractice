@@ -10,7 +10,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
         for(const e of list.getEntries()){
           if(type==='largest-contentful-paint')window.gpMetrics.lcp=e.startTime;
           if(type==='layout-shift'&&!e.hadRecentInput){
-            window.gpMetrics.shifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>({node:s.node?.nodeName,cls:s.node?.getAttribute?.('class')}))});
+            window.gpMetrics.shifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>({node:s.node?.nodeName,cls:s.node?.getAttribute?.('class'),id:s.node?.id,previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});
             if(sessionValue && e.startTime-lastShift<1000 && e.startTime-sessionStart<5000)sessionValue+=e.value;
             else {sessionStart=e.startTime;sessionValue=e.value;}
             lastShift=e.startTime;window.gpMetrics.cls=Math.max(window.gpMetrics.cls,sessionValue);
@@ -31,6 +31,7 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
       const data=await page.evaluate(()=>({ ...window.gpMetrics,navigation:performance.getEntriesByType('navigation')[0]?.toJSON(),resources:performance.getEntriesByType('resource').length}));
       await info.attach('lab-'+width+'-'+(route.replaceAll('/','-')||'home'),{body:JSON.stringify(data,null,2),contentType:'application/json'});
       expect.soft(data.navigation?.duration,route+' @ '+width).toBeLessThan(15000);
+      if(data.cls>0.25) console.error('CLS evidence',route,width,JSON.stringify(data.shifts));
       expect.soft(data.cls,route+' @ '+width).toBeLessThanOrEqual(0.25);
     }
   }
