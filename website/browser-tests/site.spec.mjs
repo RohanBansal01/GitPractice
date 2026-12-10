@@ -163,6 +163,7 @@ test('guided reading moves keyboard focus to the next section',async({page})=>{
   await page.goto(base+'basic-commands/');
   await page.getByRole('button',{name:'Step-by-step mode'}).click();
   await page.getByRole('button',{name:'Next section'}).click();
+  await expect(page.locator('[data-studio]')).toHaveCount(1);
   await expect(page.locator('[data-section-status]')).toContainText('Section 2');
   expect(await page.evaluate(()=>document.activeElement?.matches('h2, .sl-heading-wrapper'))).toBe(true);
 });
