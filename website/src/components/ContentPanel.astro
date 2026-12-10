@@ -1,11 +1,11 @@
 ---
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const lesson = Astro.url.pathname !== base && !/\/(learn|playground|introduction|contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname);
+const lesson = Astro.url.pathname !== base && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents)\/?$/.test(Astro.url.pathname);
 ---
 <Default>
   {lesson && <div class="studio" data-studio>
-    <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span><a href={base+'playground/'}>Practice in playground ↗</a></div>
+    <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span><a href={base+'resources/interactive-platforms/'}>Practice resources ↗</a></div>
     <div class="studio-controls" hidden>
       <button type="button" data-focus aria-pressed="false">Focus mode</button>
       <button type="button" data-step aria-pressed="false">Step-by-step mode</button>
@@ -69,5 +69,5 @@ const lesson = Astro.url.pathname !== base && !/\/(learn|playground|introduction
 .studio-focus .right-sidebar{display:none;}
 .studio-focus .main-pane{width:100%;}
 .sl-markdown-content img{max-width:100%;height:auto;border-radius:.75rem;}
-.sl-markdown-content h2{scroll-margin-top:5rem;}
+
 </style>
