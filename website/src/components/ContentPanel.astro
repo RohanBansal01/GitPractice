@@ -112,7 +112,11 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 [data-studio] ~ [data-studio]{display:none;}
 .sl-container:has([data-studio]) ~ .sl-container [data-studio]{display:none;}
 .studio button,.studio-step-nav button{font:inherit;border:1px solid var(--sl-color-hairline);border-radius:.65rem;padding:.65rem 1rem;background:var(--sl-color-bg);color:var(--sl-color-white);cursor:pointer;}
-.studio button[aria-pressed=true]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);}
+/* Mode appearance follows the same ARIA state as the reading controller.
+   Explicit neutral styling prevents generic button styles from implying selection. */
+.studio .studio-controls button[aria-pressed="false"]{background:var(--sl-color-bg);color:var(--sl-color-white);border-color:var(--sl-color-hairline);}
+.studio .studio-controls button[aria-pressed="true"]{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);border-color:var(--sl-color-accent);box-shadow:inset 0 0 0 1px var(--sl-color-accent);}
+.studio .studio-controls button:focus-visible{outline:2px solid var(--sl-color-text-accent);outline-offset:3px;}
 .studio button:disabled,.studio-step-nav button:disabled{opacity:.5;cursor:default;}
 .studio-progress{height:4px;background:var(--sl-color-hairline);margin-top:1rem;border-radius:4px;overflow:hidden;}
 .studio-progress span{display:block;width:var(--read,0%);height:100%;background:var(--sl-color-accent);}
