@@ -7,9 +7,14 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <div class="gp-author"><span>Created and maintained by <strong>Rohan Bansal</strong></span><a href="https://github.com/RohanBansal01">@RohanBansal01</a><span>· MIT licensed</span><a href="https://github.com/RohanBansal01/GitPractice">Star GitPractice</a></div>
 <script>
 
+  // Preserve table semantics while making horizontally scrolling tables keyboard reachable.
+  document.querySelectorAll('.sl-markdown-content table').forEach(table => {
+    table.setAttribute('tabindex','0');
+  });
   const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre > code.language-mermaid, pre[data-lang="mermaid"]');
   if (blocks.length) {
-    const { default: mermaid } = await import('mermaid');
+    document.documentElement.setAttribute('data-gp-diagrams-pending','');
+    const { default: mermaid } = await import('mermaid').catch(error => { document.documentElement.removeAttribute('data-gp-diagrams-pending'); throw error; });
     const entries = [...new Set(Array.from(blocks, block => block.closest('pre')).filter(Boolean))].map(pre => {
       const source = Array.from(pre!.querySelectorAll('.ec-line .code')).map(line => line.textContent).join('\n') || pre!.textContent || '';
       const frame = (pre!.closest('.expressive-code') || pre) as HTMLElement;
@@ -26,6 +31,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     let queue = Promise.resolve();
     function redraw() {
       const current = ++generation;
+      document.documentElement.setAttribute('data-gp-diagrams-pending','');
       queue = queue.then(async () => {
         if(current !== generation) return;
         mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme === 'light' ? 'default' : 'dark'});
@@ -42,7 +48,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
             entry.frame.hidden = false;
           }
         }
-      });
+      }).finally(() => { if(current === generation) document.documentElement.removeAttribute('data-gp-diagrams-pending'); });
     }
     redraw();
     new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
