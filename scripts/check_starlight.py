@@ -35,7 +35,7 @@ assert (dist / "resources/interactive-platforms/index.html").is_file()
 
 landing = (dist / "index.html").read_text(encoding="utf-8")
 assert Page(landing).h1 == 1
-for marker in ["Great developers", "gp-landing", "/GitPractice/introduction/", "/GitPractice/resources/interactive-platforms/"]:
+for marker in ["Master Git.", "gp-landing", "/GitPractice/introduction/", "/GitPractice/resources/interactive-platforms/"]:
     assert marker in landing, f"Missing landing marker: {marker}"
 
 # Validate local stylesheet and script URLs against the actual publish directory.
