@@ -13,8 +13,10 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
   {lesson && <div class="studio" data-studio>
     <div class="studio-top"><span>GITPRACTICE / LEARNING STUDIO</span></div>
     <div class="studio-controls" inert>
+      <div class="studio-mode-switch" role="group" aria-label="Reading mode">
       <button type="button" data-focus aria-pressed="false">Focus mode</button>
       <button type="button" data-step aria-pressed="false">Step-by-step mode</button>
+      </div>
       <span data-section-status aria-live="polite"></span>
     </div>
     <div class="studio-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -122,4 +124,12 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
 .studio-focus .main-pane{width:100%;}
 
 
+/* The indicator follows existing aria-pressed state; no additional mode state. */
+.studio-mode-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); position:relative; isolation:isolate; padding:4px; border:1px solid var(--gp-border); border-radius:999px; background:var(--gp-track); max-width:100%; }
+.studio-mode-switch::before { content:""; position:absolute; inset:4px auto 4px 4px; width:calc((100% - 8px)/2); border-radius:999px; background:var(--gp-selection); box-shadow:inset 0 1px var(--gp-reflection); z-index:-1; pointer-events:none; }
+.studio-mode-switch:has([data-step][aria-pressed=true])::before { transform:translateX(100%); }
+.studio .studio-mode-switch button { background:transparent; border:0; box-shadow:none; border-radius:999px; min-width:0; padding:.55rem .85rem; }
+.studio .studio-mode-switch button[aria-pressed=true] { color:var(--sl-color-accent-high); background:transparent; }
+@media(prefers-reduced-motion:no-preference) { .studio-mode-switch::before { transition:transform var(--gp-motion-slow) var(--gp-ease); } }
+@media(max-width:30rem) { .studio .studio-mode-switch button { font-size:.8rem; padding:.5rem; } }
 </style>
