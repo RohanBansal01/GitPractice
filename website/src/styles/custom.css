@@ -325,14 +325,14 @@ header.header site-search button {
       border-color var(--gp-motion-standard) var(--gp-ease),
       box-shadow var(--gp-motion-standard) var(--gp-ease);
   }
-  .gp-graph svg > path[pathLength='1'] {
+  .gp-graph svg > .gp-graph-path {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
   }
   /* Normalize the decorative path with pathLength in the landing markup.
    * The animation runs once and does not affect instructional diagrams.
    */
-  .gp-graph svg > path[pathLength='1'] {
+  .gp-graph svg > .gp-graph-path {
     animation: gp-branch-reveal 850ms var(--gp-ease) both;
   }
   @keyframes gp-branch-reveal {
@@ -372,4 +372,22 @@ header.header site-search button {
 }
 @media (prefers-reduced-motion: reduce) {
   .gp-graph svg > path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* A single reflection travels across primary links on pointer entry. The
+ * pseudo-element is clipped to the pill and cannot intercept interaction.
+ */
+.hero .actions a { position: relative; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero .actions a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 25%, var(--gp-reflection) 50%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 650ms var(--gp-ease);
+  }
+  .hero .actions a:hover::after { transform: translateX(110%); }
 }
