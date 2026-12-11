@@ -7,12 +7,12 @@ test('README and native theme switch', async ({page}) => {
   await page.goto(base+'introduction/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByRole('heading', {name:'Project Overview',exact:false}).first()).toBeVisible();
-  const theme = page.locator('starlight-theme-select select').first();
-  await theme.selectOption('dark');
+  const theme = page.getByRole('button',{name:'Dark theme',exact:true});
+  await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
-  await theme.selectOption('light');
+  await page.getByRole('button',{name:'Light theme',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });
 // Completion must survive reload; external practice resources remain reachable without a simulator.
@@ -228,7 +228,7 @@ test('shared visual tokens and reduced motion remain consistent across routes', 
     let baseline;
     for (const route of ['', 'basic-commands/', 'resources/interactive-platforms/']) {
       await page.goto(base+route);
-      await page.locator('starlight-theme-select select').first().selectOption(theme);
+      await page.getByRole('button',{name:theme === 'dark' ? 'Dark theme' : 'Light theme',exact:true}).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
       const tokens = await page.evaluate(() => {
         const style = getComputedStyle(document.documentElement);
@@ -248,4 +248,22 @@ test('shared visual tokens and reduced motion remain consistent across routes', 
       }
     }
   }
+});
+
+
+// Exercise the visible control, native persistence and system preference together.
+test('theme segments preserve automatic preference and exclusive selection', async ({page}) => {
+  await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+  await page.goto(base+'basic-commands/');
+  const auto = page.getByRole('button',{name:'Automatic theme',exact:true});
+  await auto.click();
+  await expect(auto).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.reload();
+  await expect(auto).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.gp-theme-segments button[aria-pressed=true]')).toHaveCount(1);
+  await expect(page.locator('.gp-native-theme')).toBeHidden();
+  await expect(page.locator('body')).toHaveCSS('background-color','rgb(16, 21, 30)');
 });
