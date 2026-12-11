@@ -7,26 +7,26 @@
   --sl-color-accent-low: #102b49;
   --sl-color-accent: #2997ff;
   --sl-color-accent-high: #a8d5ff;
-  --sl-color-bg: #000;
-  --sl-color-bg-nav: #101010;
-  --sl-color-bg-sidebar: #101010;
-  --sl-color-hairline: #303034;
-  --gp-panel: #161617;
-  --gp-muted: #a1a1a6;
-  --gp-radius-control: .65rem;
-  --gp-radius-card: 1.1rem;
+  --sl-color-bg: #101319;
+  --sl-color-bg-nav: #171c24;
+  --sl-color-bg-sidebar: #151922;
+  --sl-color-hairline: #303946;
+  --gp-panel: #1a202a;
+  --gp-muted: #aab5c5;
+  --gp-radius-control: 999px;
+  --gp-radius-card: 1rem;
   --gp-touch: 44px;
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #e7f1ff;
   --sl-color-accent: #0066cc;
   --sl-color-accent-high: #004b99;
-  --sl-color-bg: #fff;
-  --sl-color-bg-nav: #f5f5f7;
-  --sl-color-bg-sidebar: #f5f5f7;
+  --sl-color-bg: #fafbfc;
+  --sl-color-bg-nav: #f1f4f8;
+  --sl-color-bg-sidebar: #f1f4f8;
   --sl-color-hairline: #d9d9de;
-  --gp-panel: #f5f5f7;
-  --gp-muted: #626267;
+  --gp-panel: #f0f3f8;
+  --gp-muted: #526174;
 }
 .site-title { font-weight: 650; }
 .sidebar-content { padding-inline: .8rem; }
@@ -218,3 +218,176 @@ body:has(.gp-landing) .hero h1 { max-width:19ch; font-size:clamp(2.35rem,6vw,5re
 [data-gp-diagram-theme="dark"] { display:none; }
 html[data-theme="dark"] [data-gp-diagram-theme="light"] { display:none; }
 html[data-theme="dark"] [data-gp-diagram-theme="dark"] { display:block; }
+
+
+/* Shared interaction tokens: use the same geometry and timing on every route.
+ * Keep article text and diagram surfaces opaque; glass belongs to navigation.
+ */
+:root {
+  --gp-motion-fast: 140ms;
+  --gp-motion-standard: 240ms;
+  --gp-motion-slow: 380ms;
+  --gp-ease: cubic-bezier(.22, 1, .36, 1);
+  --gp-hover: #8bb9ff18;
+  --gp-glass: #171c24ed;
+  --gp-shadow: 0 6px 18px #00000026;
+  --gp-reflection: #b4d5ff20;
+}
+:root[data-theme='light'] {
+  --gp-hover: #0066cc0d;
+  --gp-glass: #f1f4f8ed;
+  --gp-shadow: 0 6px 18px #243b6014;
+  --gp-reflection: #ffffffa0;
+}
+
+/* The opaque header remains the fallback when backdrop filtering is unavailable.
+ * Limit blur to the header rather than the scrolling article or sidebar.
+ */
+@supports (backdrop-filter: blur(12px)) {
+  header.header {
+    background: var(--gp-glass);
+    backdrop-filter: blur(12px) saturate(115%);
+  }
+}
+.sidebar-content a,
+.right-sidebar a {
+  border-radius: .65rem;
+}
+.right-sidebar a:hover,
+.right-sidebar a:focus-visible,
+.sidebar-content summary:hover {
+  background-color: var(--gp-hover);
+}
+.sidebar-content summary { border-radius: .65rem; }
+.sidebar-content a[aria-current='page'] {
+  box-shadow: inset 3px 0 var(--sl-color-accent);
+}
+
+/* Shared control shapes preserve native hit targets, disabled states and focus.
+ * Selected learning modes remain driven exclusively by aria-pressed.
+ */
+.studio,
+.gp-tools,
+.gp-terminal,
+.pagination-links a,
+.sl-markdown-content .sl-link-card {
+  border-radius: var(--gp-radius-card);
+}
+.studio button,
+.studio-step-nav button,
+.gp-actions button,
+.gp-diagram-toggle,
+header.header site-search button {
+  border-radius: var(--gp-radius-control);
+}
+.studio button[aria-pressed='true'],
+.gp-actions button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--sl-color-accent);
+}
+.studio-progress,
+.gp-tools progress { border-radius: 999px; }
+.studio-progress span { border-radius: inherit; }
+
+/* Static ambient lighting is restricted to the landing graph. Its SVG geometry,
+ * labels and accessible name remain unchanged.
+ */
+.gp-graph {
+  background: radial-gradient(ellipse at 50% 0%, var(--gp-hover), transparent 72%), var(--gp-panel);
+}
+.gp-tile,
+.pagination-links a {
+  background-image: linear-gradient(145deg, var(--gp-hover), transparent 65%);
+}
+
+/* Motion is opt-in at the OS level. Never animate article visibility, scroll
+ * position or lesson progress: those states must remain immediately readable.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-content a,
+  .sidebar-content summary,
+  .right-sidebar a,
+  .studio button,
+  .studio-step-nav button,
+  .gp-actions button,
+  .gp-diagram-toggle,
+  .theme-control,
+  header.header site-search button {
+    transition: background-color var(--gp-motion-fast) var(--gp-ease),
+      border-color var(--gp-motion-standard) var(--gp-ease),
+      color var(--gp-motion-fast) var(--gp-ease),
+      box-shadow var(--gp-motion-standard) var(--gp-ease);
+  }
+  .gp-tile,
+  .sl-link-card,
+  .pagination-links a,
+  .hero .actions a {
+    transition: transform var(--gp-motion-standard) var(--gp-ease),
+      border-color var(--gp-motion-standard) var(--gp-ease),
+      box-shadow var(--gp-motion-standard) var(--gp-ease);
+  }
+  .gp-graph svg > .gp-graph-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  /* Normalize the decorative path with pathLength in the landing markup.
+   * The animation runs once and does not affect instructional diagrams.
+   */
+  .gp-graph svg > .gp-graph-path {
+    animation: gp-branch-reveal 850ms var(--gp-ease) both;
+  }
+  @keyframes gp-branch-reveal {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* Hover elevation is limited to fine pointers to avoid sticky touch hover.
+ * A background gradient supplies reflection without an overlay intercepting clicks.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .studio button:not(:disabled):hover,
+  .studio-step-nav button:not(:disabled):hover,
+  .gp-actions button:not(:disabled):hover,
+  .gp-diagram-toggle:not(:disabled):hover,
+  .theme-control:hover,
+  header.header site-search button:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: inset 0 1px var(--gp-reflection);
+  }
+  .gp-tile:hover,
+  .sl-link-card:hover,
+  .pagination-links a:hover,
+  .hero .actions a:hover {
+    box-shadow: var(--gp-shadow);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gp-tile:hover,
+  .sl-link-card:hover,
+  .pagination-links a:hover,
+  .hero .actions a:hover { transform: translateY(-2px); }
+  .studio button:not(:disabled):active,
+  .studio-step-nav button:not(:disabled):active,
+  .gp-actions button:not(:disabled):active { transform: scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-graph svg > path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* A single reflection travels across primary links on pointer entry. The
+ * pseudo-element is clipped to the pill and cannot intercept interaction.
+ */
+.hero .actions a { position: relative; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero .actions a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 25%, var(--gp-reflection) 50%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 650ms var(--gp-ease);
+  }
+  .hero .actions a:hover::after { transform: translateX(110%); }
+}

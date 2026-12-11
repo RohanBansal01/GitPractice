@@ -218,3 +218,34 @@ test('landscape and enlarged text retain readable layout',async({page})=>{
     await expect(page.locator('[data-gp-diagram-source]:visible')).toHaveCount(0);
   } finally { await context.close(); }
  });
+
+
+// Compare shared tokens across route types and ensure reduced motion leaves the
+// decorative graph fully drawn without changing lesson selection or navigation.
+test('shared visual tokens and reduced motion remain consistent across routes', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const theme of ['dark','light']) {
+    let baseline;
+    for (const route of ['', 'basic-commands/', 'resources/interactive-platforms/']) {
+      await page.goto(base+route);
+      await page.locator('starlight-theme-select select').first().selectOption(theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+      const tokens = await page.evaluate(() => {
+        const style = getComputedStyle(document.documentElement);
+        return ['--sl-color-bg','--gp-panel','--gp-radius-control','--gp-motion-standard'].map(name=>style.getPropertyValue(name).trim());
+      });
+      expect(tokens.every(Boolean)).toBe(true);
+      if (baseline) expect(tokens).toEqual(baseline);
+      else baseline = tokens;
+      if (!route) {
+        const path = page.locator('.gp-graph svg > path');
+        await expect(path).toHaveCSS('animation-name','none');
+        await expect(path).toHaveCSS('stroke-dashoffset','0px');
+      }
+      if (route === 'basic-commands/') {
+        await expect(page.getByRole('button',{name:'Step-by-step mode'})).toHaveAttribute('aria-pressed','true');
+        await expect(page.getByRole('button',{name:'Focus mode'})).toHaveAttribute('aria-pressed','false');
+      }
+    }
+  }
+});
