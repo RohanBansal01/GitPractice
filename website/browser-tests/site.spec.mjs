@@ -263,7 +263,14 @@ test('theme segments preserve automatic preference and exclusive selection', asy
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.reload();
   await expect(auto).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.gp-theme-segments button[aria-pressed=true]')).toHaveCount(1);
-  await expect(page.locator('.gp-native-theme')).toBeHidden();
+  // Starlight renders separate responsive theme controls. Verify exclusivity
+  // within each instance, including the instance hidden at this viewport.
+  const controls = page.locator('.theme-control[data-gp-theme]');
+  expect(await controls.count()).toBeGreaterThan(0);
+  for (const control of await controls.all()) {
+    await expect(control.locator('.gp-theme-segments button[aria-pressed=true]')).toHaveCount(1);
+    await expect(control.locator('.gp-theme-segments button[data-theme-value=auto]')).toHaveAttribute('aria-pressed','true');
+    await expect(control.locator('.gp-native-theme')).toHaveAttribute('hidden','');
+  }
   await expect(page.locator('body')).toHaveCSS('background-color','rgb(16, 21, 30)');
 });
