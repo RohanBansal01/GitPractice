@@ -509,3 +509,11 @@ mobile-starlight-toc a:is([aria-current="true"], [aria-current="location"]) {
   .right-sidebar a::before,
   mobile-starlight-toc a::before { transform: none; transition: none; }
 }
+
+/* Current-section feedback must not interpolate behind the scroll tracker.
+ * Keep motion on the decorative hover layer, not the semantic active border. */
+.sidebar-content a, .right-sidebar a, mobile-starlight-toc a {
+  transition: none;
+}
+.sidebar-content a:active::before, .right-sidebar a:active::before,
+mobile-starlight-toc a:active::before { transition: none; transform: none; opacity: 1; }
