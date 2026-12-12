@@ -524,3 +524,33 @@ mobile-starlight-toc a:active::before { transition: none; transform: none; opaci
 @media (min-width: 72rem) {
   .right-sidebar { width: 20.5rem; max-width: 100%; }
 }
+
+
+/* Keep selected navigation illuminated independently of pointer position.
+ * Inset shadows avoid clipping in scroll containers and do not change layout.
+ * Native aria-current remains the source of truth for persistent selection.
+ */
+:root {
+  --gp-nav-glow: color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
+}
+.sidebar-content a:is(:active, [aria-current="page"]),
+.right-sidebar a:is(:active, [aria-current="true"], [aria-current="location"]),
+mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="location"]) {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  box-shadow: inset 3px 0 var(--sl-color-accent),
+    inset 0 0 0 1px var(--gp-nav-glow), inset 0 0 12px var(--gp-nav-glow);
+  transition: none;
+}
+.sidebar-content a:is(:active, [aria-current="page"])::before,
+.right-sidebar a:is(:active, [aria-current="true"], [aria-current="location"])::before,
+mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="location"])::before {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.sidebar-content summary:active::before {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
