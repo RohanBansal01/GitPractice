@@ -518,11 +518,23 @@ mobile-starlight-toc a:is([aria-current="true"], [aria-current="location"]) {
 .sidebar-content a:active::before, .right-sidebar a:active::before,
 mobile-starlight-toc a:active::before { transition: none; transform: none; opacity: 1; }
 
-/* Reserve the desktop TOC geometry before component hydration. Match the
- * observed Starlight desktop column (20.5rem at the default root font size).
- * Do not override the framework's mobile TOC or focus-mode visibility. */
+/* Anchor the fixed desktop TOC to the viewport rather than its static
+ * flex position, which can change as Starlight's column styles resolve.
+ * Derive its width from the same column formula as TwoColumnContent.astro
+ * (Starlight 0.35.2), accounting for the left navigation when present.
+ * Mobile and focus-mode visibility remain owned by the existing components. */
 @media (min-width: 72rem) {
-  .right-sidebar { width: 20.5rem; max-width: 100%; }
+  [data-has-toc] .right-sidebar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    width: calc(var(--sl-sidebar-width) + (100vw - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
+    max-width: 100%;
+  }
+  [data-has-sidebar][data-has-toc] .right-sidebar {
+    width: calc(var(--sl-sidebar-width) + (100vw - var(--sl-sidebar-width) - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
+  }
 }
 
 
