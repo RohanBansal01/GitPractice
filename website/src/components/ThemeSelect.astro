@@ -42,7 +42,10 @@ import Default from '@astrojs/starlight/components/ThemeSelect.astro';
   document.querySelectorAll<HTMLElement>('[data-gp-theme]').forEach(enhanceTheme);
 </script>
 <style>
-.theme-control { display:flex; align-items:center; min-width:0; }
+/* Reserve the same footprint for the native fallback and enhanced switch. */
+.theme-control { display:flex; align-items:center; min-width:0; width:13rem; }
+.gp-theme-segments { width:100%; }
+@media(max-width:50rem) { .theme-control { width:6.5rem; } }
 .gp-theme-segments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; isolation:isolate; padding:3px; border:1px solid var(--gp-border); border-radius:999px; background:var(--gp-track); }
 .gp-theme-segments[hidden], .gp-native-theme[hidden] { display:none; }
 .gp-theme-segments::before { content:""; position:absolute; inset:3px auto 3px 3px; width:calc((100% - 6px)/3); border-radius:999px; background:var(--gp-selection); box-shadow:inset 0 1px var(--gp-reflection); transform:translateX(calc(var(--gp-selected,0)*100%)); z-index:-1; pointer-events:none; }

@@ -509,3 +509,60 @@ mobile-starlight-toc a:is([aria-current="true"], [aria-current="location"]) {
   .right-sidebar a::before,
   mobile-starlight-toc a::before { transform: none; transition: none; }
 }
+
+/* Current-section feedback must not interpolate behind the scroll tracker.
+ * Keep motion on the decorative hover layer, not the semantic active border. */
+.sidebar-content a, .right-sidebar a, mobile-starlight-toc a {
+  transition: none;
+}
+.sidebar-content a:active::before, .right-sidebar a:active::before,
+mobile-starlight-toc a:active::before { transition: none; transform: none; opacity: 1; }
+
+/* Anchor the fixed desktop TOC to the viewport rather than its static
+ * flex position, which can change as Starlight's column styles resolve.
+ * Derive its width from the same column formula as TwoColumnContent.astro
+ * (Starlight 0.35.2), accounting for the left navigation when present.
+ * Mobile and focus-mode visibility remain owned by the existing components. */
+@media (min-width: 72rem) {
+  [data-has-toc] .right-sidebar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    width: calc(var(--sl-sidebar-width) + (100vw - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
+    max-width: 100%;
+  }
+  [data-has-sidebar][data-has-toc] .right-sidebar {
+    width: calc(var(--sl-sidebar-width) + (100vw - var(--sl-sidebar-width) - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
+  }
+}
+
+
+/* Keep selected navigation illuminated independently of pointer position.
+ * Inset shadows avoid clipping in scroll containers and do not change layout.
+ * Native aria-current remains the source of truth for persistent selection.
+ */
+:root {
+  --gp-nav-glow: color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
+}
+.sidebar-content a:is(:active, [aria-current="page"]),
+.right-sidebar a:is(:active, [aria-current="true"], [aria-current="location"]),
+mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="location"]) {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  box-shadow: inset 3px 0 var(--sl-color-accent),
+    inset 0 0 0 1px var(--gp-nav-glow), inset 0 0 12px var(--gp-nav-glow);
+  transition: none;
+}
+.sidebar-content a:is(:active, [aria-current="page"])::before,
+.right-sidebar a:is(:active, [aria-current="true"], [aria-current="location"])::before,
+mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="location"])::before {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.sidebar-content summary:active::before {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
