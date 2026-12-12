@@ -86,10 +86,15 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
       const section=groups.findIndex(group=>group.some(el=>target && (el===target||el.contains(target))));
       if(section>=0){index=section;render();}
     }
-    document.addEventListener('click',e=>{
-      const a=(e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
-      if(a && a.origin===location.origin && a.pathname===location.pathname && a.search===location.search)revealFragment(a.hash);
-    });
+    // Reveal hidden section blocks before Starlight's link handlers measure
+    // the target. Preserve native fragment navigation and modified clicks.
+    document.addEventListener('click', e => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+      const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href*="#"]') : null;
+      if (a && a.origin === location.origin && a.pathname === location.pathname && a.search === location.search && (!a.target || a.target === '_self')) {
+        revealFragment(a.hash);
+      }
+    }, { capture: true });
     addEventListener('hashchange',()=>revealFragment(location.hash));
     render();revealFragment(location.hash);controls.removeAttribute('inert');
     const bar=studio.querySelector<HTMLElement>('.studio-progress')!;
