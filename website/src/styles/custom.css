@@ -517,3 +517,10 @@ mobile-starlight-toc a:is([aria-current="true"], [aria-current="location"]) {
 }
 .sidebar-content a:active::before, .right-sidebar a:active::before,
 mobile-starlight-toc a:active::before { transition: none; transform: none; opacity: 1; }
+
+/* Reserve the desktop TOC geometry before component hydration. Match the
+ * observed Starlight desktop column (20.5rem at the default root font size).
+ * Do not override the framework's mobile TOC or focus-mode visibility. */
+@media (min-width: 72rem) {
+  .right-sidebar { width: 20.5rem; max-width: 100%; }
+}
