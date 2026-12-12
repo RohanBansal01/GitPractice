@@ -30,9 +30,8 @@
 }
 .site-title { font-weight: 650; }
 .sidebar-content { padding-inline: .8rem; }
-.sidebar-content a { border-radius: .55rem; line-height: 1.45; }
+.sidebar-content a { line-height: 1.45; }
 .sidebar-content a[aria-current='page'] { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-weight: 650; }
-.sidebar-content a:hover { background: var(--sl-color-accent-low); }
 .sidebar-content summary { padding-block: .5rem; }
 .content-panel { border-top: 0; }
 .content-panel + .content-panel { border-top: 0; }
@@ -123,7 +122,6 @@ body { background:var(--sl-color-bg); }
 .sidebar-content { padding:1rem .85rem; }
 .sidebar-content summary { font-size:.8rem; letter-spacing:.035em; }
 .sidebar-content a { font-size:.875rem; padding:.55rem .7rem; }
-.sidebar-content a[aria-current='page'] { box-shadow:inset 3px 0 var(--sl-color-accent); }
 .sl-markdown-content { color:var(--gp-reading); line-height:1.8; font-size:1.0625rem; }
 .sl-markdown-content h2,.sl-markdown-content h3 { color:var(--sl-color-white); }
 .sl-markdown-content h3 { font-size:1.25rem; margin-top:2rem; }
@@ -248,19 +246,6 @@ html[data-theme="dark"] [data-gp-diagram-theme="dark"] { display:block; }
     background: var(--gp-glass);
     backdrop-filter: blur(12px) saturate(115%);
   }
-}
-.sidebar-content a,
-.right-sidebar a {
-  border-radius: .65rem;
-}
-.right-sidebar a:hover,
-.right-sidebar a:focus-visible,
-.sidebar-content summary:hover {
-  background-color: var(--gp-hover);
-}
-.sidebar-content summary { border-radius: .65rem; }
-.sidebar-content a[aria-current='page'] {
-  box-shadow: inset 3px 0 var(--sl-color-accent);
 }
 
 /* Shared control shapes preserve native hit targets, disabled states and focus.
@@ -453,4 +438,74 @@ header.header site-search button { background:var(--gp-track); border:1px solid 
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pagination-links a:hover svg { transform:translateY(-2px); }
   .studio-step-nav button:not(:disabled):hover,.gp-actions button:not(:disabled):hover { background-image:linear-gradient(145deg,var(--gp-sheen),transparent); }
+}
+
+
+/* Navigation glass is decorative: native links, current states and disclosure
+ * controls remain the sole owners of navigation and keyboard interaction.
+ */
+:root {
+  --gp-nav-radius: .85rem;
+  --gp-nav-hover: linear-gradient(110deg, var(--gp-hover), var(--gp-sheen));
+}
+.sidebar-content :is(a, summary),
+.right-sidebar a,
+mobile-starlight-toc a {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--gp-nav-radius);
+}
+.sidebar-content :is(a, summary)::before,
+.right-sidebar a::before,
+mobile-starlight-toc a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--gp-nav-hover);
+  box-shadow: inset 0 1px var(--gp-reflection);
+  opacity: 0;
+  transform: scaleX(.86);
+  transform-origin: left center;
+}
+.sidebar-content :is(a, summary):focus-visible::before,
+.right-sidebar a:focus-visible::before,
+mobile-starlight-toc a:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+.sidebar-content a[aria-current="page"],
+.right-sidebar a:is([aria-current="true"], [aria-current="location"]),
+mobile-starlight-toc a:is([aria-current="true"], [aria-current="location"]) {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  box-shadow: inset 3px 0 var(--sl-color-accent), inset 0 1px var(--gp-reflection);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-content :is(a, summary):hover::before,
+  .right-sidebar a:hover::before,
+  mobile-starlight-toc a:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+  .sidebar-content a:not([aria-current="page"]):hover,
+  .sidebar-content summary:hover,
+  .right-sidebar a:not([aria-current]):hover {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-content :is(a, summary)::before,
+  .right-sidebar a::before,
+  mobile-starlight-toc a::before {
+    transition: transform var(--gp-motion-slow) var(--gp-ease),
+      opacity var(--gp-motion-fast) var(--gp-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-content :is(a, summary)::before,
+  .right-sidebar a::before,
+  mobile-starlight-toc a::before { transform: none; transition: none; }
 }

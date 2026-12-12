@@ -274,3 +274,24 @@ test('theme segments preserve automatic preference and exclusive selection', asy
   }
   await expect(page.locator('body')).toHaveCSS('background-color','rgb(16, 21, 30)');
 });
+
+
+// Check the decorative slide independently of native navigation state.
+test('sidebar glass feedback respects theme and reduced motion', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(base+'branching/');
+  for (const theme of ['Dark','Light']) {
+    await page.getByRole('button',{name:theme+' theme',exact:true}).click();
+    for (const selector of ['.sidebar-content a:visible','.right-sidebar a:visible']) {
+      const link = page.locator(selector).first();
+      await link.hover();
+      await expect.poll(() => link.evaluate(el => getComputedStyle(el,'::before').opacity)).toBe('1');
+      await expect.poll(() => link.evaluate(el => getComputedStyle(el,'::before').pointerEvents)).toBe('none');
+    }
+    await expect(page.locator('.sidebar-content a[aria-current=page]:visible')).toHaveCount(1);
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const link = page.locator('.right-sidebar a:visible').first();
+  await expect.poll(() => link.evaluate(el => getComputedStyle(el,'::before').transitionDuration)).toBe('0s');
+});

@@ -33,3 +33,7 @@ Routine PRs run Chromium at 390 and 1440 with mobile axe checks; full three-brow
 Full audit adds 1920px; captures viewport screenshots at 390 and 1440 (not entire long documents). Inspect long pages by scrolling manually. Routine tests include enlarged text/landscape and guided-reading focus. Lab guardrails: navigation duration <15s and CLS <=0.25; these are coarse regression limits, not field CWV certification. Verify manual/scheduled audit does not deploy. Record actual visual/device/learner evidence before assigning a final score.
 
 See [quality assurance](../quality-assurance.md).
+
+
+## Navigation glass acceptance
+On each route with navigation, check left sidebar links, disclosure headings, desktop table of contents and mobile table of contents in both themes. Hover adjacent rows and verify the glass highlight expands without moving text or changing the selected page. Keyboard focus must remain visible; touch must not require a hover gesture. Verify native current-page and current-section states, fragment navigation in both reading modes, collapsed groups and reduced motion. Decorative layers must not intercept clicks or introduce overflow. The automated sidebar test checks hover rendering and reduced motion; manual visual review remains required.
