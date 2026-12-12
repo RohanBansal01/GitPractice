@@ -1,12 +1,54 @@
 ---
-/**
- * Style the native Starlight theme selector without replacing its event handling,
- * system-theme support or persistence. Keep theme state owned by Starlight.
- */
+/** Retain Starlight as the owner of theme persistence and system preference. */
 import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 ---
-<div class="theme-control"><Default /></div>
+<div class="theme-control" data-gp-theme>
+  <div class="gp-native-theme"><Default /></div>
+  <div class="gp-theme-segments" role="group" aria-label="Color theme" hidden>
+    <button type="button" data-theme-value="dark" aria-label="Dark theme" aria-pressed="false">☾ <span>Dark</span></button>
+    <button type="button" data-theme-value="light" aria-label="Light theme" aria-pressed="false">☀ <span>Light</span></button>
+    <button type="button" data-theme-value="auto" aria-label="Automatic theme" aria-pressed="false">◐ <span>Auto</span></button>
+  </div>
+</div>
+<script>
+  /**
+   * Enhance the native selector with a segmented control. Dispatch its normal
+   * change event rather than duplicating Starlight's persistence or media logic.
+   * Leave the native selector visible if enhancement cannot initialize.
+   */
+  function enhanceTheme(root: HTMLElement) {
+    const select = root.querySelector<HTMLSelectElement>('select');
+    const native = root.querySelector<HTMLElement>('.gp-native-theme');
+    const group = root.querySelector<HTMLElement>('.gp-theme-segments');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-theme-value]'));
+    if (!select || !native || !group || buttons.some(button => !Array.from(select.options).some(option => option.value === button.dataset.themeValue))) return;
+    /** Synchronize selection from the native preference, including Auto. */
+    function sync() {
+      const index = buttons.findIndex(button => button.dataset.themeValue === select!.value);
+      group!.style.setProperty('--gp-selected', String(Math.max(0,index)));
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      select.value = button.dataset.themeValue!;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+    }));
+    select.addEventListener('change', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+    native.hidden = true;
+    group.hidden = false;
+  }
+  document.querySelectorAll<HTMLElement>('[data-gp-theme]').forEach(enhanceTheme);
+</script>
 <style>
-.theme-control { display:flex; align-items:center; min-width: 2.5rem; border-radius: 999px; padding: .15rem .35rem; background: var(--gp-panel); border: 1px solid var(--sl-color-hairline); }
-.theme-control :global(select) { cursor:pointer; }
+.theme-control { display:flex; align-items:center; min-width:0; }
+.gp-theme-segments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; isolation:isolate; padding:3px; border:1px solid var(--gp-border); border-radius:999px; background:var(--gp-track); }
+.gp-theme-segments[hidden], .gp-native-theme[hidden] { display:none; }
+.gp-theme-segments::before { content:""; position:absolute; inset:3px auto 3px 3px; width:calc((100% - 6px)/3); border-radius:999px; background:var(--gp-selection); box-shadow:inset 0 1px var(--gp-reflection); transform:translateX(calc(var(--gp-selected,0)*100%)); z-index:-1; pointer-events:none; }
+.gp-theme-segments button { border:0; background:transparent; color:var(--gp-muted); font:inherit; font-size:.8rem; min-height:36px; padding:0 .55rem; border-radius:999px; cursor:pointer; white-space:nowrap; }
+.gp-theme-segments button[aria-pressed=true] { color:var(--sl-color-accent-high); }
+.gp-theme-segments button:hover { color:var(--sl-color-white); }
+@media (prefers-reduced-motion:no-preference) { .gp-theme-segments::before { transition:transform var(--gp-motion-slow) var(--gp-ease); } }
+@media(max-width:50rem) { .gp-theme-segments button { min-width:30px; min-height:36px; padding:0 .3rem; } .gp-theme-segments button span { display:none; } }
 </style>
