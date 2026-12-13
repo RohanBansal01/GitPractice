@@ -316,3 +316,18 @@ test('desktop tables and TOC links use their available width', async ({ page }) 
   });
   expect(coverage).toBeGreaterThan(0.9);
 });
+
+
+// Explicit TOC navigation must update the semantic selection and glass state.
+test('clicked desktop TOC heading becomes the only current link', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base+'introduction/');
+  const toc = page.locator('.right-sidebar starlight-toc');
+  for (const name of ['Project Overview', 'Repository Structure']) {
+    const link = toc.getByRole('link', { name: new RegExp(name) });
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    await expect(toc.locator('a[aria-current="true"]')).toHaveCount(1);
+    await expect.poll(() => link.evaluate(el => getComputedStyle(el).boxShadow)).not.toBe('none');
+  }
+});

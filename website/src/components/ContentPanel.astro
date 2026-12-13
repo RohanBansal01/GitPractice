@@ -24,6 +24,26 @@ const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)
   <slot />
 </Default>
 <script>
+  // Keep Starlight's current-link state synchronized on explicit navigation.
+  // Its protected setter also updates the internal reference used by the scroll observer.
+  // The integration is pinned to Starlight 0.35.2; avoid mutating aria-current independently.
+  document.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('starlight-toc a[href^="#"], mobile-starlight-toc a[href^="#"]') : null;
+    if (!link) return;
+    const hash = link.hash;
+    const select = () => {
+      for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+        const match = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a')).find(a => a.hash === hash);
+        if (match && 'current' in toc) {
+          (toc as HTMLElement & { current: HTMLAnchorElement }).current = match;
+        }
+      }
+    };
+    select();
+    // Reconcile after native fragment scrolling and the first observer delivery.
+    requestAnimationFrame(() => requestAnimationFrame(select));
+  });
   const studios = document.querySelectorAll<HTMLElement>('[data-studio]');
   const studio = studios[0];
   studios.forEach((element,index)=>{if(index>0)element.remove();});
