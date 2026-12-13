@@ -595,3 +595,11 @@ mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="locatio
   .right-sidebar starlight-toc ul { width: 100%; max-width: none; }
   .right-sidebar starlight-toc a { display: block; width: 100%; overflow-wrap: anywhere; }
 }
+
+
+/* The desktop TOC scrolls independently of the document. Hide only its
+ * scrollbar chrome to avoid adjacent vertical tracks; retain native scrolling. */
+@media (min-width: 72rem) {
+  .right-sidebar { scrollbar-width: none; }
+  .right-sidebar::-webkit-scrollbar { display: none; }
+}
