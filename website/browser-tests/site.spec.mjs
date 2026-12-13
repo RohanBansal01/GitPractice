@@ -295,3 +295,24 @@ test('sidebar glass feedback respects theme and reduced motion', async ({page}) 
   const link = page.locator('.right-sidebar a:visible').first();
   await expect.poll(() => link.evaluate(el => getComputedStyle(el,'::before').transitionDuration)).toBe('0s');
 });
+
+
+// Guard against a full-width table shell containing a narrow internal grid.
+test('desktop tables and TOC links use their available width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/GitPractice/');
+  const table = page.locator('.sl-markdown-content table').first();
+  await expect(table).toBeVisible();
+  const ratio = await table.evaluate(el => {
+    const row = el.querySelector('tr');
+    return row ? row.getBoundingClientRect().width / el.getBoundingClientRect().width : 0;
+  });
+  expect(ratio).toBeGreaterThan(0.95);
+  const toc = page.locator('.right-sidebar starlight-toc');
+  await expect(toc).toBeVisible();
+  const coverage = await toc.evaluate(el => {
+    const link = el.querySelector('a');
+    return link ? link.getBoundingClientRect().width / el.getBoundingClientRect().width : 0;
+  });
+  expect(coverage).toBeGreaterThan(0.9);
+});
