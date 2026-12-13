@@ -566,3 +566,32 @@ mobile-starlight-toc a:is(:active, [aria-current="true"], [aria-current="locatio
   transform: none;
   transition: none;
 }
+
+
+/* Keep the scrollable table box full width while allowing its internal
+ * table grid to expand to the available space. Wide content can still scroll. */
+.sl-markdown-content table > :is(thead, tbody, tfoot) {
+  width: 100%;
+}
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+}
+@media (max-width: 50rem) {
+  .sl-markdown-content table { display: block; overflow-x: auto; }
+}
+
+/* Use the reserved desktop TOC column instead of the native narrow reading
+ * measure. Preserve nested heading indentation and the existing glass states. */
+@media (min-width: 72rem) {
+  .right-sidebar starlight-toc,
+  .right-sidebar starlight-toc nav {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+  .right-sidebar starlight-toc ul { width: 100%; max-width: none; }
+  .right-sidebar starlight-toc a { display: block; width: 100%; overflow-wrap: anywhere; }
+}
