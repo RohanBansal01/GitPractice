@@ -300,8 +300,8 @@ test('sidebar glass feedback respects theme and reduced motion', async ({page}) 
 // Guard against a full-width table shell containing a narrow internal grid.
 test('desktop tables and TOC links use their available width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/GitPractice/');
-  const table = page.locator('.sl-markdown-content table').first();
+  await page.goto(base+'introduction/');
+  const table = page.locator('.sl-markdown-content table').filter({ hasText: 'Learning goal' }).first();
   await expect(table).toBeVisible();
   const ratio = await table.evaluate(el => {
     const row = el.querySelector('tr');
