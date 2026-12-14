@@ -331,3 +331,18 @@ test('clicked desktop TOC heading becomes the only current link', async ({ page 
     await expect.poll(() => link.evaluate(el => getComputedStyle(el).boxShadow)).not.toBe('none');
   }
 });
+
+
+// Keep the sidebar scrollable without displaying a second vertical track.
+test('desktop TOC retains scrolling with hidden scrollbar', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(base+'docs/tickets-and-issue-tracking/');
+  const sidebar = page.locator('.right-sidebar');
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar).toHaveCSS('scrollbar-width','none');
+  const moved = await sidebar.evaluate(el => {
+    el.scrollTop = 100;
+    return el.scrollTop > 0;
+  });
+  expect(moved).toBe(true);
+});
