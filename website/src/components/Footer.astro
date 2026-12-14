@@ -25,7 +25,15 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       }
     }
   };
-  const observer = new ResizeObserver(updateScrollFocus);
+  // Coalesce resize notifications to avoid repeated layout reads for long lessons.
+  let scrollFocusFrame = 0;
+  const observer = new ResizeObserver(() => {
+    if (scrollFocusFrame) return;
+    scrollFocusFrame = requestAnimationFrame(() => {
+      scrollFocusFrame = 0;
+      updateScrollFocus();
+    });
+  });
   scrollRegions.forEach(region => observer.observe(region));
   updateScrollFocus();
   document.fonts.ready.then(updateScrollFocus);
