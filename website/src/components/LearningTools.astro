@@ -5,9 +5,8 @@
  * Storage failures leave completion usable for the current page session.
  */
 import { getCollection } from 'astro:content';
-// Match lesson eligibility in ContentPanel and Footer; exclude non-curriculum routes.
-const excluded = new Set(['introduction','learn','resources','docs','quality-assurance','gitpractice-roadmap','advanced-curriculum','contributing','security','code_of_conduct','discoverability','agents']);
-const lessons = (await getCollection('docs')).map(entry => entry.id.replace(/\/$/, '')).filter(id => id && id !== 'index' && !excluded.has(id) && !id.startsWith('resources/'));
+import { isLessonRoute } from './lesson-routes.mjs';
+const lessons = (await getCollection('docs')).map(entry => entry.id.replace(/\/$/, '')).filter(isLessonRoute);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section data-lessons={JSON.stringify(lessons.map(id => base + id))} class="gp-tools" aria-label="Learning tools">
