@@ -5,9 +5,8 @@
  * Keep route eligibility and CSS state selectors aligned with the footer.
  */
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 import { isLessonPath } from './lesson-routes.mjs';
-const lesson = isLessonPath(Astro.url.pathname, base);
+const lesson = isLessonPath(Astro.url.pathname, import.meta.env.BASE_URL);
 ---
 <Default>
   {lesson && <div class="studio" data-studio>
