@@ -25,6 +25,11 @@ for(const route of routes().sort()) {
       const response=await page.goto(base+route, {waitUntil:'load'});
       expect([200,304]).toContain(response?.status());
       await expect(page.locator('h1')).toHaveCount(1);
+      // Validate published canonical URLs independently of search-engine indexing.
+      const canonical = page.locator('head link[rel="canonical"]');
+      await expect(canonical).toHaveCount(1);
+      await expect(canonical).toHaveAttribute('href', 'https://rohanbansal01.github.io/GitPractice/'+route);
+      await expect(page.locator('head title')).not.toHaveText('');
       // Audit the entire lesson, including sections hidden by the default guided mode.
       const focus=page.locator('[data-studio] [data-focus]').first();
       if(await focus.count())await focus.click();
