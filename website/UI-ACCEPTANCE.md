@@ -30,7 +30,7 @@ Recruit consenting beginners and experienced developers. Ask them to find a firs
 Routine PRs run Chromium at 390 and 1440 with axe checks and viewport captures in both themes; full three-browser, eight-width audit runs weekly or via workflow_dispatch. Full screenshots are captured at 390 and 1440 only. Before design sign-off, manually dispatch the full audit on the candidate branch and review the results. Superseded runs are cancelled. Scheduled audits do not deploy.
 
 ## Final refinement acceptance
-Full audit adds 1920px; captures viewport screenshots at 390 and 1440 (not entire long documents). Inspect long pages by scrolling manually. Routine tests include enlarged text/landscape and guided-reading focus. Lab guardrails: navigation duration <10s and CLS <=0.25; these are coarse regression limits, not field CWV certification. Verify manual/scheduled audit does not deploy. Record actual visual/device/learner evidence before assigning a final score.
+Full audit adds 1920px; captures viewport screenshots at 390 and 1440 (not entire long documents). Inspect long pages by scrolling manually. Routine tests include enlarged text/landscape and guided-reading focus. Lab guardrails: navigation duration <10s and CLS <=0.10; these are coarse regression limits, not field CWV certification. Verify manual/scheduled audit does not deploy. Record actual visual/device/learner evidence before assigning a final score.
 
 See [quality assurance](../quality-assurance.md).
 
@@ -39,4 +39,7 @@ See [quality assurance](../quality-assurance.md).
 On each route with navigation, check left sidebar links, disclosure headings, desktop table of contents and mobile table of contents in both themes. Hover adjacent rows and verify the glass highlight expands without moving text or changing the selected page. Keyboard focus must remain visible; touch must not require a hover gesture. Verify native current-page and current-section states, fragment navigation in both reading modes, collapsed groups and reduced motion. Decorative layers must not intercept clicks or introduce overflow. The automated sidebar test checks hover rendering and reduced motion; manual visual review remains required.
 
 ## Quality hardening evidence
-Routine CI captures every route at mobile and desktop widths in both themes. These captures are review artifacts, not approved visual baselines. Lab CLS above 0.10 or LCP above 2.5 seconds is reported separately from the release gate. Manual device, screen reader, learner and field performance sign-off remains outstanding until actual evidence is recorded.
+Routine CI captures every route at mobile and desktop widths in both themes. These captures are review artifacts, not approved visual baselines. Lab CLS above 0.10 fails the representative-route release test; LCP above 2.5 seconds remains diagnostic. Manual device, screen reader, learner and field performance sign-off remains outstanding until actual evidence is recorded.
+
+## Release evidence checklist
+Use [release evidence](RELEASE-EVIDENCE.md) to record actual review results. Do not approve screenshots solely because CI generated them.
