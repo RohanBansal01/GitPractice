@@ -6,14 +6,23 @@ from build_starlight import ROOT, PATHS, slug
 class Page(HTMLParser):
     """Collect headings, links and fragment targets from the actual publish artifact."""
     def __init__(self, html):
-        """Parse a complete HTML string and populate heading, link and ID collections."""
+        """Parse a complete HTML string and populate heading, link and ID collections.
+
+        Args:
+            html: Generated page markup to parse immediately.
+        """
         super().__init__()
         self.h1 = 0
         self.links = []
         self.ids = set()
         self.feed(html)
     def handle_starttag(self, tag, attrs):
-        """Collect explicit IDs, legacy named anchors and navigation references."""
+        """Collect explicit IDs, legacy named anchors and navigation references.
+
+        Args:
+            tag: Element name supplied by HTMLParser.
+            attrs: Attribute name/value pairs supplied by HTMLParser.
+        """
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.add(attributes["id"])

@@ -1,5 +1,6 @@
 /** Laboratory regression budgets for representative routes, not field Core Web Vitals. */
 import {test,expect} from '@playwright/test';
+// Attach route-specific diagnostics before enforcing navigation and layout-shift budgets.
 test('laboratory performance evidence',async({page,browserName},info)=>{
   test.skip(browserName!=='chromium','Chromium performance observer coverage');
   // Install observers before page scripts so initial rendering shifts are included.

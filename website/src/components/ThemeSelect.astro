@@ -15,6 +15,7 @@ import Default from '@astrojs/starlight/components/ThemeSelect.astro';
    * Enhance the native selector with a segmented control. Dispatch its normal
    * change event rather than duplicating Starlight's persistence or media logic.
    * Leave the native selector visible if enhancement cannot initialize.
+   * @param root - One responsive theme-control instance containing the native selector.
    */
   function enhanceTheme(root: HTMLElement) {
     const select = root.querySelector<HTMLSelectElement>('select');

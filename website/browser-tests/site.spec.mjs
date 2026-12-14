@@ -37,6 +37,7 @@ test('mobile layout and accessibility report', async ({page}, info) => {
   expect(results.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>v.id)).toEqual([]);
 });
 
+// Exercise the landing page at narrow and desktop widths before following its primary learning action.
 test('premium learning page navigation and responsive layout', async ({page}, info) => {
   await page.goto(base);
   await expect(page.getByRole('heading',{level:1})).toHaveText('Master Git. Understand GitHub.');
@@ -57,6 +58,7 @@ test('premium learning page navigation and responsive layout', async ({page}, in
   await expect(page).toHaveURL(/\/basic-commands\/$/);
 });
 
+// Keep the complete project guide reachable independently of the landing page.
 test('root homepage retains access to the full README', async ({page}) => {
   await page.goto(base);
   await page.getByRole('link',{name:'Read the complete project guide',exact:false}).click();
@@ -64,6 +66,7 @@ test('root homepage retains access to the full README', async ({page}) => {
   await expect(page.getByRole('heading',{name:'Project Overview',exact:false}).first()).toBeVisible();
 });
 
+// Detect missing local scripts or styles on direct navigation; ignore canceled requests during navigation.
 test('cold navigation renders styled lessons without refresh', async ({page},info) => {
   const failures = [];
   page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321') && ['stylesheet','script'].includes(r.request().resourceType()) && r.status()>=400) failures.push(r.url()+': '+r.status());});
@@ -80,6 +83,7 @@ test('cold navigation renders styled lessons without refresh', async ({page},inf
   }
   expect(failures).toEqual([]);
 });
+// Compare heading and header geometry to catch sticky-header overlap.
 test('homepage heading is not covered by header', async ({page})=>{
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
@@ -90,6 +94,7 @@ test('homepage heading is not covered by header', async ({page})=>{
   }
 });
 
+// Verify exclusive mode state, section navigation and reset to the default mode on reload.
 test('lesson studio defaults to guided reading and keeps modes exclusive',async ({page})=>{
  await page.goto(base+'basic-commands/');
  const studio=page.locator('[data-studio]').first();
@@ -120,6 +125,7 @@ test('lesson studio defaults to guided reading and keeps modes exclusive',async 
  await expect(step).toHaveAttribute('aria-pressed','true');
 });
 
+// Exercise lesson and resource layouts across breakpoints and capture both mobile themes.
 test('responsive lessons have no duplicate heading borders or page overflow', async ({page}, info) => {
   for (const width of [320,375,390,430,768,1440]) {
     await page.setViewportSize({width,height:844});
@@ -143,6 +149,7 @@ test('responsive lessons have no duplicate heading borders or page overflow', as
   }
 });
 
+// Seed stale progress entries to verify filtering and the absence of controls on excluded routes.
 test('completion ignores obsolete and non-lesson routes', async ({page}) => {
   await page.goto(base+'basic-commands/');
   await page.evaluate(()=>localStorage.setItem('gitpractice-completed-v1',JSON.stringify(['/GitPractice/playground','/GitPractice/security'])));
@@ -160,6 +167,7 @@ test('completion ignores obsolete and non-lesson routes', async ({page}) => {
 });
 
 
+// Use actual keyboard input on an overflowing code block rather than testing tabindex alone.
 test('overflowing terminal blocks support keyboard scrolling', async ({page}) => {
   await page.setViewportSize({width:390,height:900});
   await page.goto('/GitPractice/repository-management/');
@@ -178,6 +186,7 @@ test('overflowing terminal blocks support keyboard scrolling', async ({page}) =>
 });
 
 
+// Ensure section navigation transfers focus to the newly visible heading.
 test('guided reading moves keyboard focus to the next section',async({page})=>{
   await page.goto(base+'basic-commands/');
   await expect(page.getByRole('button',{name:'Step-by-step mode'})).toHaveAttribute('aria-pressed','true');
@@ -186,6 +195,7 @@ test('guided reading moves keyboard focus to the next section',async({page})=>{
   await expect(page.locator('[data-section-status]')).toContainText('Section 2');
   expect(await page.evaluate(()=>document.activeElement?.matches('h2, .sl-heading-wrapper'))).toBe(true);
 });
+// Exercise a short landscape viewport with enlarged root text without page-level overflow.
 test('landscape and enlarged text retain readable layout',async({page})=>{
   await page.setViewportSize({width:844,height:390});
   await page.goto(base+'basic-commands/');
@@ -194,6 +204,7 @@ test('landscape and enlarged text retain readable layout',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });
 
+// Verify the diagram/source toggle and theme refresh without requiring manual initial rendering.
  test('Mermaid diagrams render automatically and source remains optional', async ({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(base+'gitpractice-roadmap/');
@@ -209,6 +220,7 @@ test('landscape and enlarged text retain readable layout',async({page})=>{
   await expect(group.locator('.mermaid svg:visible')).toBeVisible();
  });
 
+// Use a separate script-disabled context to verify static SVG publication.
  test('published diagrams are visible without JavaScript', async ({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
   try {

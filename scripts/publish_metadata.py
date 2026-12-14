@@ -13,14 +13,23 @@ REPO = "https://github.com/RohanBansal01/GitPractice"
 class Metadata(HTMLParser):
     """Collect canonical URLs, description values and title counts for one HTML page."""
     def __init__(self, html):
-        """Parse HTML immediately so callers can assert metadata cardinality."""
+        """Parse HTML immediately so callers can assert metadata cardinality.
+
+        Args:
+            html: Generated page markup to inspect.
+        """
         super().__init__()
         self.canonical = []
         self.descriptions = []
         self.titles = 0
         self.feed(html)
     def handle_starttag(self, tag, attrs):
-        """Record only tags relevant to canonical and search metadata validation."""
+        """Record only tags relevant to canonical and search metadata validation.
+
+        Args:
+            tag: Element name supplied by HTMLParser.
+            attrs: Attribute name/value pairs supplied by HTMLParser.
+        """
         a = dict(attrs)
         if tag == "title":
             self.titles += 1
