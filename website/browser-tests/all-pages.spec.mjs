@@ -42,12 +42,12 @@ for(const route of routes().sort()) {
         await expect(page.locator('a[href="/GitPractice/playground/"]')).toHaveCount(0);
         await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
         await page.evaluate(()=>window.scrollTo(0,0));
-        if((full && [390,1440].includes(width)) || (!full && width===390)) {
+        if([390,1440].includes(width)) {
           const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
           await info.attach('axe-'+width+'-'+theme,{body:JSON.stringify(result.violations,null,2),contentType:'application/json'});
           expect.soft(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
         }
-        if(full && [390,1440].includes(width)) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png'),fullPage:false,animations:'disabled'});
+        if([390,1440].includes(width)) await page.screenshot({path:info.outputPath(width+'-'+theme+'.png'),fullPage:false,animations:'disabled'});
       }
     }
     expect(errors).toEqual([]);
