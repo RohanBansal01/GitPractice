@@ -4,10 +4,11 @@
  * Published pages use pre-rendered SVGs; local builds fall back to Mermaid at runtime.
  * Keep data attributes synchronized with prerender-diagrams.mjs and custom.css.
  */
+import { isLessonPath } from './lesson-routes.mjs';
 import LearningTools from './LearningTools.astro';
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
-{!Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/,'') !== '/GitPractice' && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname) && <LearningTools />}
+{isLessonPath(Astro.url.pathname, import.meta.env.BASE_URL) && <LearningTools />}
 <Default />
 <div class="gp-author"><span>Created and maintained by <strong>Rohan Bansal</strong></span><a href="https://github.com/RohanBansal01">@RohanBansal01</a><span>· MIT licensed</span><a href="https://github.com/RohanBansal01/GitPractice">Star GitPractice</a></div>
 <script>
@@ -24,7 +25,15 @@ import Default from '@astrojs/starlight/components/Footer.astro';
       }
     }
   };
-  const observer = new ResizeObserver(updateScrollFocus);
+  // Coalesce resize notifications to avoid repeated layout reads for long lessons.
+  let scrollFocusFrame = 0;
+  const observer = new ResizeObserver(() => {
+    if (scrollFocusFrame) return;
+    scrollFocusFrame = requestAnimationFrame(() => {
+      scrollFocusFrame = 0;
+      updateScrollFocus();
+    });
+  });
   scrollRegions.forEach(region => observer.observe(region));
   updateScrollFocus();
   document.fonts.ready.then(updateScrollFocus);

@@ -35,9 +35,13 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
       const data=await page.evaluate(()=>({ ...window.gpMetrics,navigation:performance.getEntriesByType('navigation')[0]?.toJSON(),resources:performance.getEntriesByType('resource').length}));
       // Preserve evidence before assertions so failed budgets retain route-specific diagnostics.
       await info.attach('lab-'+width+'-'+(route.replaceAll('/','-')||'home'),{body:JSON.stringify(data,null,2),contentType:'application/json'});
-      expect.soft(data.navigation?.duration,route+' @ '+width).toBeLessThan(15000);
+      expect.soft(data.navigation?.duration,route+' @ '+width).toBeLessThan(10000);
       if(data.cls>0.25) console.error('CLS evidence',route,width,JSON.stringify(data.shifts));
       expect.soft(data.cls,route+' @ '+width).toBeLessThanOrEqual(0.25);
+      // Report the stricter experience target separately from the existing release gate.
+      if (data.cls > 0.1 || (data.lcp !== null && data.lcp > 2500)) {
+        console.warn('Core Web Vitals lab target missed', route, width, JSON.stringify({cls:data.cls,lcp:data.lcp}));
+      }
     }
   }
 });
