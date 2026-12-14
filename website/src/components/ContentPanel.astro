@@ -31,6 +31,7 @@ const lesson = isLessonPath(Astro.url.pathname, import.meta.env.BASE_URL);
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('starlight-toc a[href^="#"], mobile-starlight-toc a[href^="#"]') : null;
     if (!link) return;
     const hash = link.hash;
+    /** Synchronize matching desktop and mobile TOC links through Starlight's selection setter. */
     const select = () => {
       for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
         const match = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a')).find(a => a.hash === hash);
@@ -96,7 +97,10 @@ const lesson = isLessonPath(Astro.url.pathname, import.meta.env.BASE_URL);
     function move(delta:number){index=Math.max(0,Math.min(groups.length-1,index+delta));render();const heading=groups[index]?.[0]?.querySelector<HTMLElement>('h2') || groups[index]?.[0];if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}}
     prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
     focus.addEventListener('click',()=>selectMode('focus'));
-    /** Reveal the section containing a same-page fragment before native anchor scrolling. */
+    /**
+     * Reveal the section containing a same-page fragment before native anchor scrolling.
+     * @param hash - URL fragment including its leading #; malformed or unknown IDs are ignored.
+     */
     function revealFragment(hash: string){
       if(mode!=='step'||!hash)return;
       let id: string;
