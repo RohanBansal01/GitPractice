@@ -6,8 +6,8 @@
  */
 import Default from '@astrojs/starlight/components/ContentPanel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// Keep route eligibility aligned with Footer.astro and LearningTools.astro.
-const lesson = !Astro.url.pathname.includes('/resources/') && !/\/(404(?:\.html)?|playground)\/?$/.test(Astro.url.pathname) && Astro.url.pathname !== base && !/\/(learn|introduction|contributing|security|code_of_conduct|discoverability|agents|resources|docs|quality-assurance|gitpractice-roadmap|advanced-curriculum)\/?$/.test(Astro.url.pathname);
+import { isLessonPath } from './lesson-routes.mjs';
+const lesson = isLessonPath(Astro.url.pathname, base);
 ---
 <Default>
   {lesson && <div class="studio" data-studio>
