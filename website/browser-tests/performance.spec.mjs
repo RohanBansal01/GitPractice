@@ -36,9 +36,9 @@ test('laboratory performance evidence',async({page,browserName},info)=>{
       // Preserve evidence before assertions so failed budgets retain route-specific diagnostics.
       await info.attach('lab-'+width+'-'+(route.replaceAll('/','-')||'home'),{body:JSON.stringify(data,null,2),contentType:'application/json'});
       expect.soft(data.navigation?.duration,route+' @ '+width).toBeLessThan(10000);
-      if(data.cls>0.25) console.error('CLS evidence',route,width,JSON.stringify(data.shifts));
-      expect.soft(data.cls,route+' @ '+width).toBeLessThanOrEqual(0.25);
-      // Report the stricter experience target separately from the existing release gate.
+      if(data.cls>0.10) console.error('CLS evidence',route,width,JSON.stringify(data.shifts));
+      expect.soft(data.cls,route+' @ '+width).toBeLessThanOrEqual(0.10);
+      // Report experience target misses alongside the enforced CLS gate.
       if (data.cls > 0.1 || (data.lcp !== null && data.lcp > 2500)) {
         console.warn('Core Web Vitals lab target missed', route, width, JSON.stringify({cls:data.cls,lcp:data.lcp}));
       }

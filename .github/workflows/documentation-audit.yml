@@ -1,7 +1,9 @@
-# Render inventoried examples independently of the website; external URL probes are manual and advisory.
+# Render inventoried examples independently of the website; external URL probes are scheduled or manual and advisory.
 name: Extended documentation audit
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
   pull_request:
     paths:
       - '**.md'
@@ -49,7 +51,7 @@ jobs:
           path: audit-output/
   # Network availability is variable; keep URL probes out of mandatory PR checks.
   external-links:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
